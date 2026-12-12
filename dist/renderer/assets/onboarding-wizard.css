@@ -1,0 +1,457 @@
+/* Neptune Music - Gelişmiş İlk Açılış Kurulum Rehberi (Onboarding & AI Setup Wizard) */
+
+.onboarding-wizard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(10, 24, 48, 0.92) 0%, rgba(3, 7, 15, 0.98) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  padding: 24px;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  user-select: none;
+}
+
+.onboarding-wizard-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.onboarding-wizard-overlay[hidden] {
+  display: none !important;
+}
+
+/* Arka plan kozmik ışık küreleri */
+.wizard-bg-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  animation: wizardAuroraPulse 8s ease-in-out infinite alternate;
+}
+
+.wizard-bg-aurora-1 {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: 20%;
+  background: radial-gradient(circle, #42b8ff 0%, rgba(66, 184, 255, 0) 70%);
+}
+
+.wizard-bg-aurora-2 {
+  width: 520px;
+  height: 520px;
+  bottom: -150px;
+  right: 15%;
+  background: radial-gradient(circle, #2563eb 0%, rgba(37, 99, 235, 0) 70%);
+  animation-delay: -4s;
+}
+
+@keyframes wizardAuroraPulse {
+  0% { transform: scale(0.9) translate(0, 0); opacity: 0.25; }
+  100% { transform: scale(1.15) translate(20px, -20px); opacity: 0.45; }
+}
+
+/* Ana İçerik Kapsayıcısı */
+.wizard-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin: auto;
+}
+
+/* Başlık ve İlerleme Çubuğu */
+.wizard-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wizard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(66, 184, 255, 0.12);
+  border: 1px solid rgba(66, 184, 255, 0.3);
+  color: #42b8ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 0 16px rgba(66, 184, 255, 0.2);
+}
+
+.wizard-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.wizard-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(220, 230, 245, 0.72);
+  max-width: 580px;
+  line-height: 1.5;
+}
+
+/* Adım Göstergesi (Dots & Bar) */
+.wizard-steps-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.wizard-step-dot {
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: all 0.35s ease;
+}
+
+.wizard-step-dot.is-active {
+  background: #42b8ff;
+  box-shadow: 0 0 12px rgba(66, 184, 255, 0.6);
+  width: 44px;
+}
+
+.wizard-step-dot.is-completed {
+  background: rgba(66, 184, 255, 0.5);
+}
+
+/* 3'lü Podyum Kart Sahnesi (Center-Stage Layout) */
+.wizard-podium {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 14px 6px;
+  box-sizing: border-box;
+}
+
+/* Standart Yan Kartlar */
+.wizard-card {
+  flex: 1;
+  max-width: 265px;
+  min-height: 330px;
+  background: rgba(14, 25, 44, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  opacity: 0.85;
+  transform: scale(0.96);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.wizard-card:hover {
+  opacity: 1;
+  transform: scale(0.99) translateY(-4px);
+  border-color: rgba(66, 184, 255, 0.35);
+  background: rgba(18, 33, 58, 0.65);
+}
+
+.wizard-card.is-selected {
+  border-color: #42b8ff !important;
+  background: rgba(22, 42, 74, 0.75) !important;
+  box-shadow: 0 0 24px rgba(66, 184, 255, 0.35), inset 0 0 15px rgba(66, 184, 255, 0.12) !important;
+  opacity: 1 !important;
+}
+
+/* TAM ORTADA VE DAHA BÜYÜK: ÖNERİLEN SEÇENEK KARTI */
+.wizard-card.is-recommended {
+  max-width: 330px;
+  min-height: 390px;
+  background: linear-gradient(180deg, rgba(20, 38, 68, 0.82) 0%, rgba(12, 24, 44, 0.9) 100%);
+  border: 2px solid rgba(66, 184, 255, 0.55);
+  box-shadow: 0 0 40px rgba(66, 184, 255, 0.28), inset 0 0 24px rgba(66, 184, 255, 0.1);
+  opacity: 1;
+  transform: scale(1.08) translateY(-6px);
+  z-index: 2;
+  padding: 28px 24px;
+}
+
+.wizard-card.is-recommended:hover {
+  transform: scale(1.11) translateY(-10px);
+  border-color: #6ed1ff;
+  box-shadow: 0 0 50px rgba(66, 184, 255, 0.45), inset 0 0 30px rgba(66, 184, 255, 0.18);
+}
+
+.wizard-card.is-recommended.is-selected {
+  border-color: #70d6ff !important;
+  box-shadow: 0 0 55px rgba(66, 184, 255, 0.55), inset 0 0 32px rgba(66, 184, 255, 0.22) !important;
+}
+
+/* Önerilen Rozeti */
+.wizard-recommended-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+}
+
+/* Kart İçerikleri */
+.wizard-card-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: #42b8ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.wizard-card.is-recommended .wizard-card-icon-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: rgba(66, 184, 255, 0.14);
+  border-color: rgba(66, 184, 255, 0.35);
+  box-shadow: 0 0 20px rgba(66, 184, 255, 0.25);
+  margin-top: 6px;
+}
+
+.wizard-card-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+}
+
+.wizard-card.is-recommended .wizard-card-icon-wrap svg {
+  width: 34px;
+  height: 34px;
+}
+
+.wizard-card-title {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.wizard-card.is-recommended .wizard-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #e0f2fe;
+}
+
+.wizard-card-specs {
+  font-size: 11px;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wizard-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(220, 230, 245, 0.65);
+}
+
+.wizard-card.is-recommended .wizard-card-desc {
+  font-size: 13px;
+  color: rgba(224, 242, 254, 0.85);
+  line-height: 1.6;
+}
+
+/* Seçim Gösterge Rozeti */
+.wizard-card-radio {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.wizard-radio-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.wizard-card.is-selected .wizard-radio-circle {
+  border-color: #42b8ff;
+  background: #42b8ff;
+  box-shadow: 0 0 10px rgba(66, 184, 255, 0.5);
+}
+
+.wizard-card.is-selected .wizard-card-radio {
+  color: #42b8ff;
+}
+
+.wizard-radio-circle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #030712;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.wizard-card.is-selected .wizard-radio-circle::after {
+  opacity: 1;
+}
+
+/* Ek Seçenek Kutusu (Örn: Model Ön İndirme) */
+.wizard-extra-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: rgba(220, 230, 245, 0.8);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wizard-extra-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(66, 184, 255, 0.3);
+}
+
+.wizard-extra-option input {
+  accent-color: #42b8ff;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Butonlar ve Alt Çubuk */
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 820px;
+  padding-top: 6px;
+}
+
+.wizard-btn {
+  padding: 11px 26px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  border: none;
+  outline: none;
+}
+
+.wizard-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wizard-btn.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.wizard-btn.secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.wizard-btn.primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+}
+
+.wizard-btn.primary:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+  box-shadow: 0 6px 25px rgba(14, 165, 233, 0.6);
+  transform: translateY(-1px);
+}
+
+.wizard-btn.skip {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  padding: 8px 14px;
+}
+
+.wizard-btn.skip:hover {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+}
+
+/* Küçük Ekranlar / Mobil Uyumluluk */
+@media (max-width: 890px) {
+  .wizard-podium {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wizard-card,
+  .wizard-card.is-recommended {
+    max-width: 100%;
+    min-height: auto;
+    width: 100%;
+    transform: none !important;
+  }
+}

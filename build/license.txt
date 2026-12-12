@@ -1,0 +1,14 @@
+NEPTUNE MUSIC - YASAL BİLGİLENDİRME VE HUKUKİ SORUMLULUK REDDİ
+
+1. KAPSAM VE NİTELİK
+Neptune Music, bağımsız ve açık kaynaklı bir kişisel medya oynatıcı ve yerel kütüphane yönetim yazılımıdır. Uygulama kendi sunucularında veya altyapısında hiçbir telifli ses, video veya medya dosyası barındırmaz, depolamaz, dağıtmaz ya da yayınlamaz.
+
+2. ÜÇÜNCÜ TARAF PLATFORMLAR VE SON KULLANICI SORUMLULUĞU
+Üçüncü taraf platformlardan (YouTube, Spotify vb.) gerçekleştirilen içerik çözümleme, akış ve yerel önbellekleme/indirme işlemleri; tamamen son kullanıcının kendi talebi, kişisel arşivleme ve çevrimdışı dinleme ihtiyacı doğrultusunda, kullanıcının yerel cihazı ve kişisel ağ bağlantısı üzerinden yürütülmektedir.
+Erişilen veya indirilen materyallerin fikri mülkiyet haklarına, telif mevzuatına ve ilgili üçüncü taraf platformların hizmet şartlarına uyum sağlama yükümlülüğü münferiden son kullanıcıya aittir.
+
+3. SORUMLULUK SINIRLAMASI (AS-IS)
+Bu yazılım "olduğu gibi" (AS-IS) sağlanmakta olup; yazılımın kullanımından, üçüncü taraf kaynaklara erişimden veya yasal düzenlemelere aykırı kişisel eylemlerden kaynaklanabilecek doğrudan, dolaylı, maddi veya manevi hiçbir hukuki ve cezai sorumluluk Neptune Music geliştiricilerine ve katkıda bulunanlara yüklenemez.
+
+KURULUM VE KULLANIM ŞARTLARININ KABULÜ:
+Bu kurulumu tamamlayarak yukarıda belirtilen şartları ve sorumlulukları peşinen kabul etmiş sayılırsınız. Şartları kabul etmiyorsanız veya pas geçmek istiyorsanız lütfen kuruluma devam etmeyiniz ve kurulumu iptal ediniz.

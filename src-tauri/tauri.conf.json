@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Neptune Music",
+  "mainBinaryName": "Neptune Music",
+  "version": "10.0.0",
+  "identifier": "com.neptune.music",
+  "build": {
+    "frontendDist": ".frontend",
+    "beforeBuildCommand": "node scripts/prepare-resources.js"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "freezePrototype": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "publisher": "Neptune Music",
+    "shortDescription": "Neptune Music",
+    "licenseFile": "../build/license.txt",
+    "resources": {
+      "resources/ort/": "ort/",
+      "../node_modules/ffmpeg-static/ffmpeg.exe": "bin/ffmpeg.exe",
+      "../node_modules/yt-dlp-exec/bin/yt-dlp.exe": "bin/yt-dlp.exe",
+      "../vendor/": "vendor/"
+    },
+    "fileAssociations": [
+      { "ext": ["mp3"], "name": "MP3 Ses Dosyasi", "description": "MP3 Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["ogg"], "name": "OGG Vorbis Ses Dosyasi", "description": "OGG Vorbis Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["wav"], "name": "WAV Ses Dosyasi", "description": "WAV Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["flac"], "name": "FLAC Ses Dosyasi", "description": "FLAC Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["m4a"], "name": "M4A Ses Dosyasi", "description": "M4A Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["aac"], "name": "AAC Ses Dosyasi", "description": "AAC Ses Dosyasi", "role": "Viewer" },
+      { "ext": ["opus"], "name": "Opus Ses Dosyasi", "description": "Opus Ses Dosyasi", "role": "Viewer" }
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "windows/hooks.nsh",
+        "languages": ["Turkish", "English", "German", "French", "Spanish", "Italian", "Russian", "Japanese", "Korean", "SimpChinese"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Neptune penceresinin olay dinleme izni. Uygulama komutları ipc_invoke üzerinden doğrulanır.",
+  "windows": ["main", "splash", "mini", "lyrics-overlay"],
+  "permissions": ["core:event:default"]
+}

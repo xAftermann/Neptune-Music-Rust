@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: file:; connect-src 'self' http://ipc.localhost" />
+<title>Neptune Music — Mini</title>
+  <script type="module" crossorigin src="./assets/mini-DuLKFpgq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-Dezn_h7o.js">
+  <link rel="stylesheet" crossorigin href="./assets/mini-BkajKD6e.css">
+</head>
+<body>
+  <div class="mini-card">
+    <div class="mini-drag">
+      <img id="mini-cover" src="" alt="" draggable="false" />
+      <div class="mini-text">
+        <div id="mini-title" class="mini-title">—</div>
+        <div id="mini-artist" class="mini-artist">—</div>
+      </div>
+      <button id="mini-close-btn" class="mini-close-btn" title="Kapat">✕</button>
+    </div>
+    <div class="mini-controls">
+      <button id="mini-shuffle-btn" title="Karışık Çal">
+        <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04z"/></svg>
+      </button>
+      <button id="mini-prev-btn" title="Önceki">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M6 6h2v12H6z"/><path fill="currentColor" d="M18 6 9 12l9 6z"/></svg>
+      </button>
+      <button id="mini-play-btn" title="Oynat/Duraklat">
+        <svg id="mini-play-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        <svg id="mini-pause-icon" viewBox="0 0 24 24" width="18" height="18" hidden><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button id="mini-next-btn" title="Sonraki">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M16 6h2v12h-2z"/><path fill="currentColor" d="M6 6l9 6-9 6z"/></svg>
+      </button>
+      <button id="mini-repeat-btn" title="Tekrar">
+        <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>
+        <span id="mini-repeat-one-badge" class="mini-repeat-one-badge" hidden>1</span>
+      </button>
+    </div>
+    <div class="mini-volume-row">
+      <button id="mini-volume-down-btn" title="Sesi Kıs">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M5 9v6h4l5 5V4l-5 5H5z"/></svg>
+      </button>
+      <button id="mini-volume-up-btn" title="Sesi Aç">
+        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M5 9v6h4l5 5V4l-5 5H5z"/><path fill="currentColor" d="M16.5 12a4.5 4.5 0 0 0-2-3.74v7.48a4.5 4.5 0 0 0 2-3.74z"/><path fill="currentColor" d="M19 12a7 7 0 0 0-4-6.32v2.13A5 5 0 0 1 17 12a5 5 0 0 1-2 4.19v2.13A7 7 0 0 0 19 12z"/></svg>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

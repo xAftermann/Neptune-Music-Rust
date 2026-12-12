@@ -1,0 +1,35 @@
+# Git Attributes configuration for Neptune Music
+# Normalize line endings to LF for repository text files
+* text=auto eol=lf
+
+# CRITICAL: Vendor Python environment, wheels, and runtime must remain byte-for-byte exact.
+# Git will NOT alter line endings in vendor directory, preventing pip RECORD SHA-256 hash mismatches.
+vendor/** -text
+vendor/** eol=lf
+*.dist-info/** -text
+*.dist-info/** eol=lf
+*.py -text
+*.py eol=lf
+
+# Binary asset rules
+*.pyd binary
+*.dll binary
+*.exe binary
+*.wasm binary
+*.node binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Kaynak arsivine (source zip) dahil edilmeyecek gereksiz ve dahili dosyalar
+GEMINI.md export-ignore
+BLUETOOTH-REMOTE.md export-ignore
+NEPTUNE_API_VIBE_CODER_GUIDE.txt export-ignore
+.agents/** export-ignore
+.build-tools/** export-ignore
+.github/** export-ignore

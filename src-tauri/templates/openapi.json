@@ -1,0 +1,911 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Neptune Music Local API",
+    "description": "Neptune Music masaüstü uygulamasını dışarıdan kontrol etmek için gelişmiş HTTP, WebSocket, SSE ve Web RPC arayüzü.",
+    "version": "1.3.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:__PORT__"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Ayarlar > Yerel API kısmında verilen erişim anahtarı"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/ping": {
+      "get": {
+        "summary": "API Bağlantı Kontrolü",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Gerçek Zamanlı Durum Akışı (SSE)",
+        "description": "Server-Sent Events üzerinden anlık oynatıcı durumu gönderir.",
+        "responses": {
+          "200": {
+            "description": "Event Stream"
+          }
+        }
+      }
+    },
+    "/api/ws": {
+      "get": {
+        "summary": "Gerçek Zamanlı Çift Yönlü WebSocket Bağlantısı",
+        "description": "ws://127.0.0.1:port/api/ws üzerinden anlık komut gönderme ve olay dinleme.",
+        "responses": {
+          "101": {
+            "description": "Switching Protocols to WebSocket"
+          }
+        }
+      }
+    },
+    "/api/now-playing": {
+      "get": {
+        "summary": "Zengin Anlık Oynatıcı ve Şarkı Özeti",
+        "responses": {
+          "200": {
+            "description": "Şarkı, süre, ses seviyesi, efektler ve canlı sözler"
+          }
+        }
+      }
+    },
+    "/api/playback": {
+      "get": {
+        "summary": "Güncel Oynatıcı Durumunu Al",
+        "responses": {
+          "200": {
+            "description": "Oynatıcı durumu"
+          }
+        }
+      }
+    },
+    "/api/playback/{command}": {
+      "post": {
+        "summary": "Oynatma Komutu Gönder",
+        "parameters": [
+          {
+            "name": "command",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "play, pause, playpause, next, prev, stop, mute, volumeUp, volumeDown, seek, volume, speed, shuffle, repeat, 8d"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          }
+        }
+      }
+    },
+    "/api/playback/cover": {
+      "get": {
+        "summary": "Çalan Şarkının Albüm Kapağını Doğrudan Görsel Olarak Al",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Görsel içeriği (image/png, image/jpeg, image/svg+xml)"
+          }
+        }
+      }
+    },
+    "/api/playback/fx": {
+      "get": {
+        "summary": "Audio FX ve Efekt Durumunu Al",
+        "responses": {
+          "200": {
+            "description": "FX modu, özel slider değerleri, 8D durumu"
+          }
+        }
+      },
+      "post": {
+        "summary": "Audio FX Modunu ve Slider Değerlerini Ayarla",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string"
+                  },
+                  "custom": {
+                    "type": "object"
+                  },
+                  "eightD": {
+                    "type": "boolean"
+                  },
+                  "eightDStyle": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Güncellendi"
+          }
+        }
+      }
+    },
+    "/api/playback/fx/reset": {
+      "post": {
+        "summary": "Audio FX Efektlerini Varsayılana Sıfırla",
+        "responses": {
+          "200": {
+            "description": "Sıfırlandı"
+          }
+        }
+      }
+    },
+    "/api/playback/eq": {
+      "get": {
+        "summary": "10 Bant Ekolayzer Ayarlarını Getir",
+        "responses": {
+          "200": {
+            "description": "Ekolayzer profili ve kazanç değerleri"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ekolayzer Profilini veya Bant Kazançlarını Ayarla",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "preset": {
+                    "type": "string"
+                  },
+                  "gains": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Güncellendi"
+          }
+        }
+      }
+    },
+    "/api/play": {
+      "post": {
+        "summary": "Belirli Şarkıyı/Listeyi Çal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trackId": {
+                    "type": "string"
+                  },
+                  "playlistId": {
+                    "type": "string"
+                  },
+                  "shuffle": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          }
+        }
+      }
+    },
+    "/api/play/search": {
+      "post": {
+        "summary": "Şarkı/Sanatçı Arayıp Doğrudan Çal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Başlatıldı"
+          }
+        }
+      }
+    },
+    "/api/lyrics/live": {
+      "get": {
+        "summary": "Milisaniye Hassasiyetinde Canlı Senkronize Söz Satırları",
+        "responses": {
+          "200": {
+            "description": "O anki satır, sonraki satır ve zaman damgaları"
+          }
+        }
+      }
+    },
+    "/api/library": {
+      "get": {
+        "summary": "Kütüphanedeki Şarkıları Getir",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Şarkı listesi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Kütüphaneye Şarkı Ekle",
+        "description": "URL ile (YouTube/Spotify) veya şarkı adı ile ekleme.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "artist": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Eklendi"
+          }
+        }
+      }
+    },
+    "/api/playlists": {
+      "get": {
+        "summary": "Tüm Çalma Listelerini Getir",
+        "responses": {
+          "200": {
+            "description": "Listeler"
+          }
+        }
+      },
+      "post": {
+        "summary": "Yeni Liste Oluştur",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Oluşturuldu"
+          }
+        }
+      }
+    },
+    "/api/queue": {
+      "get": {
+        "summary": "Mevcut Kuyruğu Getir",
+        "responses": {
+          "200": {
+            "description": "Kuyruk durumu"
+          }
+        }
+      },
+      "post": {
+        "summary": "Kuyruğa Şarkı Ekle",
+        "description": "Şarkıyı listenin sonuna veya hemen sıradaki konuma ekler.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trackId": {
+                    "type": "string"
+                  },
+                  "next": {
+                    "type": "boolean",
+                    "description": "true ise 'Sıradaki Çal' olarak ekler."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          }
+        }
+      }
+    },
+    "/api/queue/clear": {
+      "post": {
+        "summary": "Çalma Kuyruğunu Temizle",
+        "responses": {
+          "200": {
+            "description": "Temizlendi"
+          }
+        }
+      }
+    },
+    "/api/share/{code}": {
+      "get": {
+        "summary": "Paylaşım Kodunu Çöz ve Önizle",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste meta verileri ve şarkılar"
+          }
+        }
+      }
+    },
+    "/api/share/export/{playlistId}": {
+      "post": {
+        "summary": "Çalma Listesi İçin Paylaşım Kodu Üret",
+        "parameters": [
+          {
+            "name": "playlistId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Üretilen güvenli paylaşım kodu"
+          }
+        }
+      }
+    },
+    "/api/share/import": {
+      "post": {
+        "summary": "Paylaşım Kodundan Çalma Listesi Oluştur",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Liste oluşturuldu"
+          }
+        }
+      }
+    },
+    "/api/discord-rpc/activity": {
+      "get": {
+        "summary": "Discord Rich Presence Aktivite Nesnesini Al (Web RPC)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Discord Web, PreMiD veya botlar için aktivite nesnesi"
+          }
+        }
+      },
+      "post": {
+        "summary": "Discord Web Aktivitesini Özel Olarak Güncelle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Güncellendi"
+          }
+        }
+      }
+    },
+    "/api/discord-rpc/status": {
+      "get": {
+        "summary": "Discord RPC (Masaüstü, Web ve Bot Gateway) Durumu",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "RPC bağlantı durumları"
+          }
+        }
+      }
+    },
+    "/api/discord-rpc/userscript.js": {
+      "get": {
+        "summary": "Discord Web Tampermonkey Eklenti Scripti",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Hazır JavaScript userscript kodu"
+          }
+        }
+      }
+    },
+    "/overlay": {
+      "get": {
+        "summary": "OBS Studio Canlı Yayın Katmanı (Transparent Browser Source)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "HTML OBS widget sayfası"
+          }
+        }
+      }
+    },
+    "/api/app/start": {
+      "post": {
+        "summary": "Uygulamayı Arka Planda (veya Ekranda) Başlat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "show": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Başlatıldı"
+          }
+        }
+      }
+    },
+    "/api/window/{action}": {
+      "post": {
+        "summary": "Pencere Kontrolü",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "show",
+                "hide",
+                "minimize",
+                "focus"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uygulandı"
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "summary": "Spotify biçimli kullanıcı profili",
+        "description": "Spotify Web API /v1/me ile aynı alanlar; kimlik doğrulayan araçlar için.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player": {
+      "get": {
+        "summary": "Spotify biçimli oynatıcı durumu",
+        "description": "Çalan şarkı, cihaz, karıştırma ve tekrar durumu. Çalan şarkı yoksa 204 döner.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/currently-playing": {
+      "get": {
+        "summary": "Spotify biçimli şu an çalan",
+        "description": "item (track), progress_ms, is_playing, timestamp ve context alanları. Çalan şarkı yoksa 204 döner. progress_ms, son bildirimden bu yana geçen süre kadar ilerletilir.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/devices": {
+      "get": {
+        "summary": "Cihaz listesi",
+        "description": "Tek cihaz döner: Neptune Music.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/recently-played": {
+      "get": {
+        "summary": "Son çalınanlar",
+        "description": "Dinleme geçmişinden items listesi (limit 1-50, varsayılan 20).",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/play": {
+      "put": {
+        "summary": "Çalmayı devam ettir",
+        "description": "Gövdesiz çağrı devam ettirir. uris (neptune:track:<kimlik>) ilk şarkıyı çalar, kalanları kuyruğa ekler; context_uri (neptune:playlist:<kimlik veya ad>) listeyi başlatır, offset.uri veya offset.position desteklenir; position_ms konuma sarar. Spotify adresleri 400 döner.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/pause": {
+      "put": {
+        "summary": "Duraklat",
+        "description": "Çalmayı duraklatır.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/next": {
+      "post": {
+        "summary": "Sonraki şarkı",
+        "description": "Sıradaki şarkıya geçer.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/previous": {
+      "post": {
+        "summary": "Önceki şarkı",
+        "description": "Önceki şarkıya geçer.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/seek": {
+      "put": {
+        "summary": "Konuma sar",
+        "description": "Sorgu parametresi: position_ms (milisaniye).",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/volume": {
+      "put": {
+        "summary": "Ses düzeyi",
+        "description": "Sorgu parametresi: volume_percent (0-100).",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/shuffle": {
+      "put": {
+        "summary": "Karışık çalma",
+        "description": "Sorgu parametresi: state=true|false.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/repeat": {
+      "put": {
+        "summary": "Tekrar kipi",
+        "description": "Sorgu parametresi: state=track|context|off. context yalnızca çalma listesinden çalarken geçerlidir; kütüphaneden çalarken track olur.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          }
+        }
+      }
+    },
+    "/v1/me/player/queue": {
+      "get": {
+        "summary": "Kuyruk",
+        "description": "currently_playing ve sıradaki şarkılar.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
+        }
+      },
+      "post": {
+        "summary": "Kuyruğa ekle",
+        "description": "Sorgu parametresi: uri=neptune:track:<kimlik>. Şarkıyı kuyruğun sonuna ekler.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "summary": "Kütüphanede ara",
+        "description": "Sorgu parametreleri: q, type (yalnızca track sonuç verir), limit (1-50), offset.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
+        }
+      }
+    },
+    "/v1/tracks/{id}": {
+      "get": {
+        "summary": "Tek şarkı",
+        "description": "Neptune şarkı kimliğiyle Spotify track nesnesi döner.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
+        }
+      }
+    },
+    "/v1/tracks": {
+      "get": {
+        "summary": "Birden çok şarkı",
+        "description": "Sorgu parametresi: ids (virgülle ayrılmış, en fazla 50). Bulunamayan kimlik için null döner.",
+        "responses": {
+          "200": {
+            "description": "Başarılı"
+          },
+          "204": {
+            "description": "Başarılı, gövde yok (Spotify gibi)"
+          },
+          "400": {
+            "description": "Geçersiz parametre"
+          },
+          "404": {
+            "description": "Bulunamadı"
+          }
+        }
+      }
+    }
+  }
+}

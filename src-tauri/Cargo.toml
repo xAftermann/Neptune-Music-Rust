@@ -1,0 +1,100 @@
+[package]
+name = "neptune-music"
+version = "10.0.0"
+description = "Neptune Music: Rust arka uçlu açık kaynak masaüstü müzik oynatıcısı"
+edition = "2021"
+rust-version = "1.85"
+default-run = "neptune-music"
+
+[lib]
+name = "neptune_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "neptune-music"
+path = "src/main.rs"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "image-ico", "devtools"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+rfd = { version = "0.15", default-features = false, features = ["tokio", "common-controls-v6"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "brotli", "deflate"] }
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower-http = { version = "0.6", features = ["cors"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+parking_lot = "0.12"
+anyhow = "1"
+log = "0.4"
+regex = "1"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+rand = "0.9"
+sha2 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+flate2 = "1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "6"
+sys-locale = "0.3"
+percent-encoding = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+lopdf = "0.36"
+rusty-leveldb = "3"
+notify = "8"
+sysinfo = "0.35"
+whatlang = "0.16"
+rustfft = "6"
+ort = { version = "=2.0.0-rc.9", default-features = false, features = ["directml", "load-dynamic", "ndarray", "half"] }
+ort-sys = "=2.0.0-rc.9"
+ndarray = "0.16"
+half = "2"
+nnnoiseless = { version = "0.5", default-features = false }
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = ["Win32_Graphics_Dxgi", "Win32_Graphics_Gdi", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-core = "0.62"
+webview2-com = "0.39"
+winreg = "0.55"
+windows-sys = { version = "0.60", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Threading",
+  "Win32_System_Pipes",
+  "Win32_System_IO",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Com",
+  "Win32_UI_Shell",
+] }
+
+[profile.release]
+codegen-units = 4
+lto = "thin"
+opt-level = 3
+panic = "unwind"
+strip = "debuginfo"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2

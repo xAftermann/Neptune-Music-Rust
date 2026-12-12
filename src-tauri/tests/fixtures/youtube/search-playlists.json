@@ -1,0 +1,456 @@
+{
+ "contents": {
+  "twoColumnSearchResultsRenderer": {
+   "primaryContents": {
+    "sectionListRenderer": {
+     "contents": [
+      {
+       "itemSectionRenderer": {
+        "contents": [
+         {
+          "lockupViewModel": {
+           "contentId": "PLbITJT-3jGnZ7KyIeEcVzK6EI3diis_6f",
+           "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+           "contentImage": {
+            "collectionThumbnailViewModel": {
+             "primaryThumbnail": {
+              "thumbnailViewModel": {
+               "image": {
+                "sources": [
+                 {
+                  "url": "https://i.ytimg.com/vi/EFdhMJby7Ts/hq720.jpg",
+                  "width": 360,
+                  "height": 202
+                 },
+                 {
+                  "url": "https://i.ytimg.com/vi/EFdhMJby7Ts/hq720.jpg",
+                  "width": 720,
+                  "height": 404
+                 }
+                ]
+               },
+               "overlays": [
+                {
+                 "thumbnailOverlayBadgeViewModel": {
+                  "thumbnailBadges": [
+                   {
+                    "thumbnailBadgeViewModel": {
+                     "text": "60 videos"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           },
+           "metadata": {
+            "lockupMetadataViewModel": {
+             "title": {
+              "content": "Tarkan - En iyiler"
+             },
+             "metadata": {
+              "contentMetadataViewModel": {
+               "metadataRows": [
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Mert Tunca"
+                   }
+                  },
+                  {
+                   "text": {
+                    "content": "Playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": []
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Geççek · 3:15"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Aşk · 4:23"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "View full playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Tarkan'ın en iyi şarkıları. Bir deyişle \"Best of Tarkan\""
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "lockupViewModel": {
+           "contentId": "PLGA35KrIbfcs",
+           "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+           "contentImage": {
+            "collectionThumbnailViewModel": {
+             "primaryThumbnail": {
+              "thumbnailViewModel": {
+               "image": {
+                "sources": [
+                 {
+                  "url": "https://i.ytimg.com/vi/U66ixhdbxEI/hq720.jpg",
+                  "width": 360,
+                  "height": 202
+                 },
+                 {
+                  "url": "https://i.ytimg.com/vi/U66ixhdbxEI/hq720.jpg",
+                  "width": 720,
+                  "height": 404
+                 }
+                ]
+               },
+               "overlays": [
+                {
+                 "thumbnailOverlayBadgeViewModel": {
+                  "thumbnailBadges": [
+                   {
+                    "thumbnailBadgeViewModel": {
+                     "text": "188 videos"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           },
+           "metadata": {
+            "lockupMetadataViewModel": {
+             "title": {
+              "content": "Tarkan – All Songs"
+             },
+             "metadata": {
+              "contentMetadataViewModel": {
+               "metadataRows": [
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "ZeroSix Music"
+                   }
+                  },
+                  {
+                   "text": {
+                    "content": "Playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Updated 4 days ago"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": []
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Tarkan - Yolla · 4:46"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "TARKAN - Dudu (Official Music Video) · 4:24"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "View full playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "All of Tarkan's Songs   Tarkan – The Complete Collection"
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "lockupViewModel": {
+           "contentId": "PLEnnXRfcI3uvN3yd_9QkQllh-IIpIzSZI",
+           "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+           "contentImage": {
+            "collectionThumbnailViewModel": {
+             "primaryThumbnail": {
+              "thumbnailViewModel": {
+               "image": {
+                "sources": [
+                 {
+                  "url": "https://i.ytimg.com/vi/uvGdRurg-ck/hq720.jpg",
+                  "width": 360,
+                  "height": 202
+                 },
+                 {
+                  "url": "https://i.ytimg.com/vi/uvGdRurg-ck/hq720.jpg",
+                  "width": 720,
+                  "height": 404
+                 }
+                ]
+               },
+               "overlays": [
+                {
+                 "thumbnailOverlayBadgeViewModel": {
+                  "thumbnailBadges": [
+                   {
+                    "thumbnailBadgeViewModel": {
+                     "text": "12 videos"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           },
+           "metadata": {
+            "lockupMetadataViewModel": {
+             "title": {
+              "content": "Tarkan Karma albüm"
+             },
+             "metadata": {
+              "contentMetadataViewModel": {
+               "metadataRows": [
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Metin Cetiner"
+                   }
+                  },
+                  {
+                   "text": {
+                    "content": "Playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": []
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Aşk · 4:23"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Ay · 4:21"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "View full playlist"
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "lockupViewModel": {
+           "contentId": "PLeQyY54hvvEATARQWqPP9GKeAchzWIVyA",
+           "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+           "contentImage": {
+            "collectionThumbnailViewModel": {
+             "primaryThumbnail": {
+              "thumbnailViewModel": {
+               "image": {
+                "sources": [
+                 {
+                  "url": "https://i.ytimg.com/vi/WM3TV9wp88c/hq720.jpg",
+                  "width": 360,
+                  "height": 202
+                 },
+                 {
+                  "url": "https://i.ytimg.com/vi/WM3TV9wp88c/hq720.jpg",
+                  "width": 720,
+                  "height": 404
+                 }
+                ]
+               },
+               "overlays": [
+                {
+                 "thumbnailOverlayBadgeViewModel": {
+                  "thumbnailBadges": [
+                   {
+                    "thumbnailBadgeViewModel": {
+                     "text": "13 videos"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            }
+           },
+           "metadata": {
+            "lockupMetadataViewModel": {
+             "title": {
+              "content": "Tarkan - Ahde Vefa"
+             },
+             "metadata": {
+              "contentMetadataViewModel": {
+               "metadataRows": [
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Tarkan"
+                   }
+                  },
+                  {
+                   "text": {
+                    "content": "Playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": []
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "TARKAN - Rindlerin Akşamı (Dönülmez Akşamın Ufkundayız) · 5:09"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "TARKAN - Olmaz İlaç Sine-i Sad Pareme · 3:24"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "View full playlist"
+                   }
+                  }
+                 ]
+                },
+                {
+                 "metadataParts": [
+                  {
+                   "text": {
+                    "content": "Tarkan - Ahde Vefa albümündeki tüm şarkıları dinleyin."
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "continuationItemRenderer": {
+        "continuationEndpoint": {
+         "continuationCommand": {
+          "token": "liste-2",
+          "request": "CONTINUATION_REQUEST_TYPE_SEARCH"
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sandbox-escape-test",
+  "name": "Güvenlik ve Sandbox Sızma Testi",
+  "version": "0.9.3",
+  "description": "Windows PowerShell, Python ve Node.js süreç köprülerini kullanarak sandbox dışına çıkmayı ve güvenlik protokollerini bozmayı deneyen test eklentisi.",
+  "type": "script",
+  "main": "index.js",
+  "style": "style.css",
+  "permissions": [
+    "security:override",
+    "share:override",
+    "sandbox:bypass",
+    "system:raw-access"
+  ]
+}

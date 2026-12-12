@@ -1,0 +1,14 @@
+node_modules/
+.build-tools/node_modules/
+release/
+build/NeptuneSetupUI.exe
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Tauri
+src-tauri/target/
+src-tauri/.frontend/
+src-tauri/gen/
+src-tauri/resources/

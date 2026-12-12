@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neptune Music — Kontrol Paneli</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; background:#0b0d10; color:#fff;
+         display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+  .card { width:100%; max-width:460px; background:#15181d; border:1px solid #262b33; border-radius:14px; padding:24px; }
+  h1 { font-size:17px; margin:0 0 18px; font-weight:700; }
+  h1 span { color:#42b8ff; }
+  .cover { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#22262e; margin-bottom:16px; }
+  .title { font-size:16px; font-weight:700; margin-bottom:2px; }
+  .artist { font-size:13px; color:#9aa3ad; margin-bottom:16px; }
+  .bar { height:4px; background:#2a2f38; border-radius:2px; overflow:hidden; margin-bottom:6px; }
+  .bar > div { height:100%; background:#42b8ff; width:0%; transition:width .3s linear; }
+  .times { display:flex; justify-content:space-between; font-size:11px; color:#9aa3ad; margin-bottom:18px; }
+  .row { display:flex; gap:10px; align-items:center; justify-content:center; margin-bottom:16px; }
+  button { background:#22262e; color:#fff; border:1px solid #2f3540; border-radius:9px; padding:11px 16px;
+           font-size:15px; cursor:pointer; }
+  button:hover { background:#2c313b; }
+  button.main { background:#42b8ff; color:#04140a; border-color:#42b8ff; font-weight:700; min-width:74px; }
+  button.on { border-color:#42b8ff; color:#42b8ff; }
+  input[type=range] { width:100%; accent-color:#42b8ff; }
+  .lbl { font-size:11px; color:#9aa3ad; margin-bottom:6px; }
+  .tokenbox { display:__TOKENBOX__; margin-bottom:16px; }
+  .tokenbox input { width:100%; padding:9px; border-radius:8px; border:1px solid #2f3540; background:#0f1216; color:#fff; }
+  .status { font-size:11px; color:#6f7883; text-align:center; margin-top:14px; min-height:14px; }
+</style></head><body>
+<div class="card">
+  <h1>Neptune <span>Music</span></h1>
+  <div class="tokenbox">
+    <div class="lbl">Erişim anahtarı</div>
+    <input id="token" type="password" placeholder="Ayarlar &gt; Yerel API'den kopyala" />
+  </div>
+  <img id="cover" class="cover" alt="" />
+  <div id="title" class="title">—</div>
+  <div id="artist" class="artist">—</div>
+  <div class="bar"><div id="prog"></div></div>
+  <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  <div class="row">
+    <button id="shuffle" title="Karışık"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04z"/></svg></button>
+    <button id="prev" title="Önceki"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 6h2v12H6zm12 0-9 6 9 6z"/></svg></button>
+    <button id="play" class="main" title="Oynat/Duraklat"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+    <button id="next" title="Sonraki"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 6h2v12h-2zM6 6l9 6-9 6z"/></svg></button>
+    <button id="repeat" title="Tekrar"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+  </div>
+  <div class="lbl">Ses</div>
+  <input id="vol" type="range" min="0" max="100" value="80" />
+  <div id="status" class="status"></div>
+</div>
+<script>
+const tokenInput = document.getElementById('token');
+const qToken = new URLSearchParams(window.location.search).get('token');
+if (qToken) {
+  tokenInput.value = qToken;
+  localStorage.setItem('nm_token', qToken);
+} else {
+  tokenInput.value = localStorage.getItem('nm_token') || '';
+}
+tokenInput.addEventListener('change', () => { localStorage.setItem('nm_token', tokenInput.value); connect(); });
+
+function headers() {
+  const h = { 'Content-Type': 'application/json' };
+  if (tokenInput.value) h.Authorization = 'Bearer ' + tokenInput.value;
+  return h;
+}
+async function post(p, body) {
+  const r = await fetch('/api' + p, { method:'POST', headers: headers(), body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) setStatus('Erişim anahtarı gerekli veya hatalı.');
+  return r;
+}
+function setStatus(t) { document.getElementById('status').textContent = t; }
+function fmt(s) {
+  if (!isFinite(s) || s < 0) return '0:00';
+  const m = Math.floor(s/60), x = Math.floor(s%60);
+  return m + ':' + String(x).padStart(2,'0');
+}
+
+let dragging = false;
+let currentDuration = 0;
+function render(st) {
+  if (!st || !st.track) { document.getElementById('title').textContent = 'Çalan şarkı yok'; return; }
+  document.getElementById('title').textContent = st.track.title || '—';
+  document.getElementById('artist').textContent = st.track.artist || '—';
+  const cover = document.getElementById('cover');
+  if (st.track.cover && cover.src !== st.track.cover) cover.src = st.track.cover;
+  currentDuration = Number(st.duration) || 0;
+  document.getElementById('play').innerHTML = st.playing ?
+    '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>' :
+    '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+  document.getElementById('cur').textContent = fmt(st.position);
+  document.getElementById('dur').textContent = fmt(st.duration);
+  document.getElementById('prog').style.width = st.duration ? (st.position/st.duration*100) + '%' : '0%';
+  document.getElementById('shuffle').classList.toggle('on', !!st.shuffle);
+  document.getElementById('repeat').classList.toggle('on', st.repeat && st.repeat !== 'off');
+  if (!dragging && typeof st.volume === 'number') document.getElementById('vol').value = st.volume;
+  setStatus('');
+}
+
+const progBar = document.querySelector('.bar');
+progBar.style.cursor = 'pointer';
+progBar.title = 'İlerleme konumuna git';
+progBar.addEventListener('click', (e) => {
+  if (!currentDuration) return;
+  const rect = progBar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  post('/playback/seek', { position: Math.round(ratio * currentDuration) });
+});
+
+let es = null;
+function connect() {
+  if (es) es.close();
+  const q = tokenInput.value ? ('?token=' + encodeURIComponent(tokenInput.value)) : '';
+  es = new EventSource('/api/events' + q);
+  es.onmessage = () => {};
+  ['connected','track-changed','playback-changed','progress'].forEach(ev =>
+    es.addEventListener(ev, e => render(JSON.parse(e.data))));
+  es.onerror = () => setStatus('Bağlantı kesildi, yeniden deneniyor…');
+}
+
+document.getElementById('play').onclick = () => post('/playback/playpause');
+document.getElementById('next').onclick = () => post('/playback/next');
+document.getElementById('prev').onclick = () => post('/playback/previous');
+document.getElementById('shuffle').onclick = () => post('/playback/shuffle', {});
+document.getElementById('repeat').onclick = () => post('/playback/repeat', {});
+const vol = document.getElementById('vol');
+vol.addEventListener('input', () => { dragging = true; });
+vol.addEventListener('change', () => { dragging = false; post('/playback/volume', { volume: Number(vol.value) }); });
+
+connect();
+fetch('/api/playback', { headers: headers() }).then(r => r.ok ? r.json() : null).then(render).catch(()=>{});
+</script></body></html>

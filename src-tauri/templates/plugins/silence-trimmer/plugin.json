@@ -1,0 +1,67 @@
+{
+  "id": "silence-trimmer",
+  "name": "Sessizlik Kesici",
+  "version": "1.4.2",
+  "description": "Şarkıların başındaki ve sonundaki hiç ses olmayan boş kısımları algılayıp otomatik atlar.",
+  "author": "XaeonN",
+  "type": "script",
+  "main": "index.js",
+  "style": "style.css",
+  "permissions": [
+    "playback",
+    "audioFx",
+    "ui"
+  ],
+  "settings": {
+    "skipIntro": {
+      "type": "boolean",
+      "label": "Baştaki Sessizliği Atla",
+      "description": "Şarkı başladığında girişteki ses olmayan boşluğu hızlıca atlar.",
+      "default": true
+    },
+    "trimOutro": {
+      "type": "boolean",
+      "label": "Sondaki Sessizliği Kes",
+      "description": "Şarkı bittiğinde arkadaki uzun sessiz kuyruğu kesip sonraki şarkıya geçer.",
+      "default": true
+    },
+    "threshold": {
+      "type": "select",
+      "label": "Sessizlik Algılama Hassasiyeti",
+      "description": "Hangi ses seviyesinin altının sessizlik sayılacağını belirler.",
+      "default": "normal",
+      "options": [
+        {
+          "value": "high",
+          "label": "Yüksek (-52 dB / Çok Sessiz)"
+        },
+        {
+          "value": "normal",
+          "label": "Normal (-44 dB / Önerilen)"
+        },
+        {
+          "value": "low",
+          "label": "Düşük (-36 dB / Hızlı Kesme)"
+        }
+      ]
+    },
+    "maxIntroSkip": {
+      "type": "range",
+      "label": "Maksimum Intro Atlama (sn)",
+      "description": "Şarkı başında en fazla kaç saniye taranabilir.",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 15
+    },
+    "outroSilenceWait": {
+      "type": "range",
+      "label": "Sondaki Sessizlik Bekleme (sn)",
+      "description": "Sonda kaç saniye kesintisiz sessizlik olunca geçiş yapılsın.",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "default": 2
+    }
+  }
+}

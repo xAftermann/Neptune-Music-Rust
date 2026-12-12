@@ -1,0 +1,23 @@
+#xaeonn-trim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 8px;
+  user-select: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+#xaeonn-trim-pill.trimming {
+  background: rgba(16, 185, 129, 0.32);
+  border-color: #10b981;
+  color: #ecfdf5;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}

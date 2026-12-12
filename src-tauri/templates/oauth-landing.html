@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Neptune Music - Discord Girişi</title>
+  <style>
+    body {
+      background: #0b0e17;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #151a29;
+      border: 1px solid rgba(88, 101, 242, 0.4);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    h2 { color: #5865f2; margin: 0 0 12px 0; }
+    p { color: #94a3b8; font-size: 0.95rem; line-height: 1.5; margin: 0 0 20px 0; }
+    .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .status-badge.loading { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .status-badge.success { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .status-badge.error { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .invite-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 20px;
+      background: #5865f2;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .invite-btn:hover { background: #4752c4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Neptune Music</h2>
+    <p id="desc">Discord yetkilendirmesi işleniyor, lütfen bekleyin...</p>
+    <div id="badge" class="status-badge loading">Doğrulanıyor...</div>
+    <div id="action-wrap" style="display:none;"></div>
+  </div>
+  <script>
+    const hash = window.location.hash.slice(1);
+    const params = new URLSearchParams(hash || window.location.search);
+    const token = params.get('access_token');
+    const error = params.get('error');
+
+    const badge = document.getElementById('badge');
+    const desc = document.getElementById('desc');
+    const actionWrap = document.getElementById('action-wrap');
+
+    if (token) {
+      fetch('/api/callback?token=' + encodeURIComponent(token))
+        .then(r => r.json().then(data => ({ status: r.status, data })))
+        .then(res => {
+          if (res.data.ok) {
+            badge.className = 'status-badge success';
+            badge.textContent = 'Giriş Başarılı!';
+            desc.textContent = 'Discord hesabınız doğrulandı. Bu sekmeyi kapatıp Neptune Music uygulamasına dönebilirsiniz.';
+            setTimeout(() => window.close(), 3000);
+          } else if (res.data.notInGuild) {
+            badge.className = 'status-badge error';
+            badge.textContent = 'Sunucuda Bulunamadınız';
+            desc.textContent = 'Giriş yapabilmek için Neptune Discord sunucumuzda bulunmanız gerekmektedir. Lütfen aşağıdaki butona tıklayarak sunucumuza katılın ve ardından tekrar giriş yapın.';
+            actionWrap.style.display = 'block';
+            actionWrap.innerHTML = '<a class="invite-btn" href="https://discord.gg/6dAdB9UCun" target="_blank">Neptune Discord Sunucusuna Katıl</a>';
+          } else {
+            badge.className = 'status-badge error';
+            badge.textContent = 'Hata Oluştu';
+            desc.textContent = res.data.error || 'Bilinmeyen bir hata oluştu.';
+          }
+        })
+        .catch(err => {
+          badge.className = 'status-badge error';
+          badge.textContent = 'Bağlantı Hatası';
+          desc.textContent = err.message;
+        });
+    } else if (error) {
+      badge.className = 'status-badge error';
+      badge.textContent = 'Yetkilendirme Reddedildi';
+      desc.textContent = 'Discord erişim isteği iptal edildi.';
+    } else {
+      badge.className = 'status-badge loading';
+      badge.textContent = 'Bekleniyor...';
+      desc.textContent = 'Yetkilendirme parametreleri bekleniyor.';
+    }
+  </script>
+</body>
+</html>

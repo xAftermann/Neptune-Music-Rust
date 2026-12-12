@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Neptune Music</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @keyframes errorModalEnter {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(245, 158, 11, 0.2), 0 0 4px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.45), 0 0 8px rgba(245, 158, 11, 0.7); }
+    }
+    body {
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, #070a12 75%);
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.2);
+      animation: errorModalEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 42px;
+      padding: 0 16px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-app-region: drag;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #38bdf8;
+    }
+    .brand svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 2;
+    }
+    .close-btn {
+      -webkit-app-region: no-drag;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .close-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+    .content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .header-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fbbf24;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .header-text {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .header-text h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .header-text p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    details {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    summary {
+      cursor: pointer;
+      color: #38bdf8;
+      font-weight: 500;
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    summary:hover {
+      text-decoration: underline;
+    }
+    .detail-container {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    pre {
+      padding: 10px;
+      background: #030712;
+      border-radius: 6px;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(15, 23, 42, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .btn-copy {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .btn-copy:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #1d4ed8);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Neptune Music</span>
+    </div>
+    <button class="close-btn" id="btn-close-top">X</button>
+  </div>
+  <div class="content">
+    <div class="header-box">
+      <div class="icon-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="header-text">
+        <h3 id="error-title">{{TITLE}}</h3>
+        <p id="error-message">{{MESSAGE}}</p>
+      </div>
+    </div>
+    {{DETAIL_BLOCK}}
+  </div>
+  <div class="footer">
+    <button class="btn btn-copy" id="btn-copy-all" title="Hata metnini ve ayrıntıları panoya kopyala">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Metni Kopyala</span>
+    </button>
+    <button class="btn btn-secondary" id="btn-restart">Yeniden Başlat</button>
+    <button class="btn btn-primary" id="btn-close">Tamam</button>
+  </div>
+  <script>
+    document.getElementById('btn-close-top')?.addEventListener('click', () => { window.location.href = 'neptune-action://close'; });
+    document.getElementById('btn-close')?.addEventListener('click', () => { window.location.href = 'neptune-action://close'; });
+    document.getElementById('btn-restart')?.addEventListener('click', () => {
+      window.location.href = 'neptune-action://restart';
+    });
+    const copyBtn = document.getElementById('btn-copy-all');
+    copyBtn?.addEventListener('click', () => {
+      const fullErrorText = ['[Neptune Music Hatası]', document.getElementById('error-title').textContent, document.getElementById('error-message').textContent, document.getElementById('detail-text')?.textContent || ''].filter(Boolean).join('\n').trim();
+      navigator.clipboard.writeText(fullErrorText).then(() => {
+        const span = copyBtn.querySelector('span');
+        if (span) span.textContent = 'Kopyalandı';
+        copyBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+        copyBtn.style.color = '#34d399';
+        copyBtn.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+        setTimeout(() => {
+          if (span) span.textContent = 'Metni Kopyala';
+          copyBtn.style.background = '';
+          copyBtn.style.color = '';
+          copyBtn.style.borderColor = '';
+        }, 2200);
+      }).catch(() => {});
+    });
+  </script>
+</body>
+</html>

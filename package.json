@@ -1,0 +1,44 @@
+{
+  "name": "neptune-music",
+  "version": "10.0.0",
+  "description": "Open-source Windows desktop music player and local library with YouTube playback, Spotify metadata import, 8D audio, lyrics, and offline AI tools. Built with Rust and Tauri.",
+  "keywords": [
+    "music-player",
+    "desktop-music-player",
+    "open-source",
+    "rust",
+    "tauri",
+    "windows",
+    "local-music-player",
+    "spotify-alternative",
+    "youtube-audio",
+    "8d-audio",
+    "lyrics",
+    "whisper",
+    "offline-ai"
+  ],
+  "bin": {
+    "neptune": "bin/neptune.js",
+    "neptune-music": "bin/neptune.js"
+  },
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.js",
+    "postinstall": "node scripts/bootstrap.js",
+    "start": "node scripts/start.js",
+    "dev": "node scripts/start.js --dev",
+    "test": "node --test --require ./tests/helpers/isolate-user-data.js tests/*.test.js",
+    "test:rust": "node scripts/test-rust.js",
+    "dist": "node build/dist.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
+    "ffmpeg-static": "^5.2.0",
+    "onnxruntime-node": "1.21.0",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "allowScripts": {
+    "onnxruntime-node@1.21.0": true
+  }
+}

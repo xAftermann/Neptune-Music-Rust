@@ -1,0 +1,88 @@
+#nav-errors {
+  background: #410b0b;
+  border: 1px solid #8f2020;
+  color: #ffdada;
+}
+#nav-errors[hidden],
+#nav-errors[style*="display: none"] {
+  display: none !important;
+}
+#view-errors[hidden],
+#view-errors[style*="display: none"] {
+  display: none !important;
+}
+#nav-errors.error-pulse {
+  animation: errorPulse 1.2s ease-in-out infinite;
+}
+@keyframes errorPulse {
+  0%, 100% {
+    background: #410b0b;
+    box-shadow: 0 0 0 rgba(190, 25, 25, 0);
+  }
+  50% {
+    background: #781515;
+    box-shadow: 0 0 16px rgba(220, 30, 30, 0.8);
+  }
+}
+#view-errors .error-card {
+  background: #260909;
+  border: 1px solid #681818;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+#view-errors .error-source {
+  color: #ff8585;
+  font-weight: 700;
+}
+#view-errors .error-time {
+  color: #a88888;
+  font-size: 12px;
+  margin-left: 8px;
+}
+#view-errors .error-message {
+  color: #ffe8e8;
+  margin-top: 7px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#view-errors details {
+  color: #c9a5a5;
+  margin-top: 8px;
+  font-size: 12px;
+}
+#view-errors details summary {
+  cursor: pointer;
+}
+#view-errors details pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 180px;
+  overflow: auto;
+}
+#view-errors .error-card {
+  user-select: text;
+  -webkit-user-select: text;
+}
+#view-errors .error-copy-btn {
+  margin-top: 10px;
+  padding: 5px 12px;
+  background: rgba(255, 133, 133, 0.12);
+  border: 1px solid rgba(255, 133, 133, 0.3);
+  border-radius: 6px;
+  color: #ffb4b4;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#view-errors .error-copy-btn:hover {
+  background: rgba(255, 133, 133, 0.25);
+  color: #fff;
+  border-color: rgba(255, 133, 133, 0.55);
+}

@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: file:; media-src 'self' https: file: http://127.0.0.1:*; connect-src 'self' https: http://127.0.0.1:* http://ipc.localhost;" />
+<title>Neptune Music</title>
+  <script src="./assets/frame-budget.js"></script>
+  <script type="module" crossorigin src="./assets/main-BO-Tg4de.js"></script>
+  <script defer src="./assets/track-video-background.js"></script>
+  <script defer src="./assets/lyrics-video-background.js"></script>
+  <script defer src="./assets/lyrics-overlay-settings.js"></script>
+  <script defer src="./assets/scrobble-settings.js"></script>
+  <script defer src="./assets/stats-export.js"></script>
+  <script defer src="./assets/auto-backup-settings.js"></script>
+  <script defer src="./assets/sidebar-customization.js"></script>
+  <script defer src="./assets/streaming-lyrics.js"></script>
+  <script defer src="./assets/beta-center.js"></script>
+  <script defer src="./assets/lyrics-editor.js"></script>
+  <script defer src="./assets/library-editor.js"></script>
+  <script defer src="./assets/ai-settings.js"></script>
+  <script defer src="./assets/library-advanced.js"></script>
+  <script defer src="./assets/stream-playback-fallback.js"></script>
+  <script defer src="./assets/media-playback-recovery.js"></script>
+  <script defer src="./assets/error-notifications.js"></script>
+  <script defer src="./assets/runtime-observability.js"></script>
+  <script defer src="./assets/ambient-animations.js"></script>
+  <script defer src="./assets/audio-effects.js"></script>
+  <script defer src="./assets/waveform-enhancer.js"></script>
+  <script defer src="./assets/volume-animator.js"></script>
+  <script defer src="./assets/game-mode.js"></script>
+  <script defer src="./assets/gpu-saver.js"></script>
+  <script defer src="./assets/smart-audio-engine.js"></script>
+  <script defer src="./assets/audio-visualizer.js"></script>
+  <script defer src="./assets/chameleon-theme.js"></script>
+  <script defer src="./assets/neptune-wrapped.js"></script>
+  <script defer src="./assets/library-doctor.js"></script>
+  <script defer src="./assets/share-center.js"></script>
+  <script defer src="./assets/discord-auth.js"></script>
+  <script defer src="./assets/settings-manager.js"></script>
+  <script defer src="./assets/local-audio-open.js"></script>
+  <script defer src="./assets/mini-media-sandbox.js"></script>
+  <script defer src="./assets/auto-updater-ui.js"></script>
+  <script defer src="./assets/ytdlp-settings.js"></script>
+  <script defer src="./assets/media-session.js"></script>
+  <link rel="stylesheet" href="./assets/share-center.css">
+  <link rel="stylesheet" href="./assets/discord-auth.css">
+  <link rel="stylesheet" href="./assets/settings-manager.css">
+  <link rel="stylesheet" href="./assets/error-notifications.css">
+  <link rel="stylesheet" href="./assets/accessibility.css">
+  <link rel="stylesheet" href="./assets/ambient-motion.css">
+  <link rel="stylesheet" href="./assets/features.css">
+  <link rel="stylesheet" href="./assets/beta-center.css">
+  <link rel="stylesheet" href="./assets/beat-stage.css">
+  <link rel="stylesheet" href="./assets/onboarding-wizard.css">
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-Dezn_h7o.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-DjtVsxBe.css">
+  <!-- disclaimer-accepted sınıfını ilk çizimden önce ekler; defer verilmemelidir. -->
+  <script src="./assets/disclaimer-precheck.js"></script>
+</head>
+<body>
+  <div id="startup-splash" class="startup-splash">
+    <div class="startup-splash-backdrop"></div>
+    <div class="startup-splash-card">
+      <div class="startup-splash-header">
+        <div class="startup-splash-logo-wrap">
+          <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="11" fill="#42b8ff"/><path d="M9.5 8.5v7l6-3.5z" fill="#000"/></svg>
+        </div>
+        <div class="startup-splash-title-wrap">
+          <div class="startup-splash-brand">Neptune <span class="accent-text">Music</span></div>
+          <div class="startup-splash-version-tag">v26.2</div>
+        </div>
+      </div>
+
+      <div class="startup-disclaimer-box">
+        <div class="startup-disclaimer-badge">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="legal.splashBadge">Hukuki Bildirim</span>
+        </div>
+        <h3 class="startup-disclaimer-title" data-i18n="legal.title">Yasal Bilgilendirme ve Sorumluluk Reddi</h3>
+        <div class="startup-disclaimer-text">
+          <p data-i18n="legal.p1">Neptune Music, bağımsız ve açık kaynaklı bir kişisel medya oynatıcı ve kütüphane yönetim arayüzüdür. Uygulama kendi sunucularında hiçbir telifli ses, video veya medya dosyası barındırmaz, dağıtmaz veya yayınlamaz.</p>
+          <p data-i18n="legal.p2">Üçüncü taraf platformlardan (YouTube, Spotify vb.) yapılan içerik çözümleme ve yerel önbellekleme işlemleri tamamen kullanıcının kendi talebi, kişisel arşivleme/çevrimdışı erişim ihtiyacı ve yerel ağ bağlantısı üzerinden gerçekleşir. İndirilen veya işlenen içeriklerin telif hakları ile ilgili platformların kullanım koşullarına uyum sorumluluğu münhasıran son kullanıcıya aittir.</p>
+          <p data-i18n="legal.p3">Bu yazılım "olduğu gibi" (AS-IS) sunulmaktadır; geliştiriciler yanlış kullanımdan doğabilecek doğrudan veya dolaylı hiçbir hukuki/teknik sorumluluğu kabul etmez.</p>
+        </div>
+      </div>
+
+      <div class="startup-splash-footer">
+        <div class="startup-splash-loading-indicator" id="startup-loading-indicator">
+          <div class="startup-loading-spinner"></div>
+          <span class="startup-loading-text" id="startup-loading-status" data-i18n="legal.loadingStatus">Sistem ve ses motoru hazırlanıyor...</span>
+        </div>
+        <div class="startup-splash-actions" id="startup-splash-actions" hidden>
+          <button type="button" class="startup-decline-btn" id="startup-decline-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span data-i18n="legal.declineBtn">Reddet ve Kurulumu İptal Et</span>
+          </button>
+          <button type="button" class="startup-accept-btn" id="startup-accept-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="legal.acceptBtn">Kabul Ediyorum ve Başlat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <video id="bg-video" autoplay loop muted playsinline src="https://pub-007342be1d9a49f2901b1ffbbb15fade.r2.dev/background.mp4"></video>
+  <img id="bg-image" alt="" hidden draggable="false" />
+  <div class="bg-overlay"></div>
+  <div id="ambient-aura" class="ambient-aura"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#42b8ff"/><path d="M9.5 8.5v7l6-3.5z" fill="#000"/></svg>
+        Neptune <span>Music</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span data-i18n="nav.home">Ana Sayfa</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M10 7l4 2-4 2V7z"/></svg>
+          <span data-i18n="nav.library">Kütüphane</span>
+        </button>
+        <button class="nav-item" data-view="playlists">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="16" y2="18"/><circle cx="4" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/></svg>
+          <span data-i18n="nav.playlists">Çalma Listeleri</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Ayarlar</span>
+        </button>
+        <button class="nav-item" id="nav-lyrics" data-view="lyrics" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span data-i18n="nav.lyrics">Sözler</span>
+        </button>
+        <button class="nav-item" data-view="identify">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4"/><path d="M6 6v12"/><path d="M10 3v18"/><path d="M14 8v8"/><path d="M18 5v14"/><path d="M22 10v4"/></svg>
+          <span data-i18n="nav.identify">Şarkı Tanı</span>
+        </button>
+        <button class="nav-item" id="nav-share" data-view="share">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-i18n="nav.share">Paylaşım Merkezi</span>
+        </button>
+        <button class="nav-item" id="nav-toolkit" data-view="toolkit" hidden style="display: none !important;">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span data-i18n="nav.toolkit">İsveç Çakısı</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-discord-wrapper" id="sidebar-discord-wrapper">
+        <div class="sidebar-discord-card" id="sidebar-discord-card"></div>
+      </div>
+
+      <div class="add-panel" id="add-panel" hidden>
+        <h3 data-i18n="addPanel.title">Linkten Ekle</h3>
+        <textarea id="url-input" rows="2" placeholder="YouTube, Spotify veya Deezer linki yapıştır..." data-i18n-placeholder="addPanel.placeholder"></textarea>
+        <p class="settings-hint" data-i18n="addPanel.batchHint">Birden fazla link eklemek için her birini ayrı satıra yapıştır.</p>
+        <button id="add-btn" data-i18n="addPanel.button">Ekle ve İndir</button>
+        <div id="add-status" class="add-status"></div>
+      </div>
+
+      <button id="ear-time-btn" class="folder-btn">
+        <span data-i18n="earTime.button">Kulak Süresi</span>
+      </button>
+
+      <div id="sidebar-app-version" class="sidebar-app-version" aria-label="Uygulama Sürümü" data-i18n-aria="ui.appVersion">R10</div>
+
+      <button id="open-folder-btn" class="folder-btn" hidden style="display: none;">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+        <span data-i18n="openFolderBtn">Müzik Klasörünü Aç</span>
+      </button>
+    </aside>
+
+    <div id="sidebar-resizer" class="sidebar-resizer"></div>
+
+    <main class="main">
+      <header class="topbar" id="topbar">
+        <input id="search-input" type="text" placeholder="Sesleri keşfet..." data-i18n-placeholder="search.placeholder" />
+        <div class="topbar-drag">
+          <div id="topbar-quote-ticker" class="topbar-quote-ticker" role="status" aria-live="polite">
+            <span id="topbar-quote-text" class="topbar-quote-text is-visible"></span>
+          </div>
+        </div>
+        <div class="titlebar-controls">
+          <div class="obs-stealth-slot">
+            <button id="obs-stealth-btn" type="button" class="obs-stealth-btn" aria-pressed="false" title="Video Kaydından Gizle (OBS Koruması)" data-i18n-title="obsGuard.toggleTitle">
+              <span class="obs-stealth-aura" aria-hidden="true"></span>
+              <span class="obs-stealth-ring" aria-hidden="true"></span>
+              <span class="obs-stealth-avatar">
+                <img id="obs-stealth-img-static" class="obs-stealth-img obs-stealth-img-static" src="./assets/obs-eye-static.png" alt="" draggable="false" />
+                <img id="obs-stealth-img-active" class="obs-stealth-img obs-stealth-img-active" src="./assets/woldan.gif" alt="" draggable="false" />
+              </span>
+            </button>
+          </div>
+          <button id="titlebar-discord" class="titlebar-btn titlebar-discord" title="Discord Sunucusuna Katıl" aria-label="Discord sunucusuna katıl" data-i18n-title="ui.joinDiscord" data-i18n-aria="ui.joinDiscord">
+            <svg viewBox="0 0 245 240" width="15" height="15"><path fill="currentColor" d="M104.4 103.9c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1.1-6.1-4.5-11.1-10.2-11.1zm38.6 0c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1s-4.5-11.1-10.2-11.1z"/><path fill="currentColor" d="M189.5 20h-134C44.5 20 35 29.5 35 41.3v135.4c0 11.8 9.5 21.3 21.3 21.3h113.4l-5.3-18.5 12.8 11.9 12.1 11.2 21.5 19V41.3c0-11.8-9.5-21.3-21.3-21.3zM155 158.4s-3.6-4.3-6.6-8.1c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.5-14.5 4.3-9.6 1.8-18.4 1.3-25.9-.1-5.7-1.1-10.6-2.7-14.7-4.3-2.3-.9-4.8-2-7.3-3.4-.3-.2-.6-.3-.9-.5-.2-.1-.3-.2-.4-.3-1.8-1-2.8-1.7-2.8-1.7s4.8 8 17.5 11.8c-3 3.8-6.7 8.3-6.7 8.3-22.1-.7-30.5-15.2-30.5-15.2 0-32.2 14.4-58.3 14.4-58.3 14.4-10.8 28.1-10.5 28.1-10.5l1 1.2c-18 5.2-26.3 13.1-26.3 13.1s2.2-1.2 5.9-2.9c10.7-4.7 19.2-6 22.7-6.3.6-.1 1.1-.2 1.7-.2 6.1-.8 13-1 20.2-.2 9.5 1.1 19.7 3.9 30.1 9.6 0 0-7.9-7.5-24.9-12.7l1.4-1.6s13.7-.3 28.1 10.5c0 0 14.4 26.1 14.4 58.3 0-.1-8.4 14.4-30.5 15.1z"/></svg>
+          </button>
+          <button id="titlebar-min" class="titlebar-btn" title="Küçült" aria-label="Pencereyi küçült" data-i18n-title="ui.minimize" data-i18n-aria="ui.minimizeAria" tabindex="-1">
+            <svg viewBox="0 0 12 12" width="12" height="12"><rect x="1" y="5.5" width="10" height="1.4" fill="currentColor"/></svg>
+          </button>
+          <button id="titlebar-max" class="titlebar-btn" title="Büyüt" aria-label="Pencereyi büyüt veya eski boyuta getir" data-i18n-title="ui.maximize" data-i18n-aria="ui.maximizeAria" tabindex="-1">
+            <svg viewBox="0 0 12 12" width="11" height="11"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+          <button id="titlebar-close" class="titlebar-btn titlebar-close" title="Kapat" aria-label="Uygulamayı kapat" data-i18n-title="ui.close" data-i18n-aria="ui.closeAppAria" tabindex="-1">
+            <svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="view-home">
+        <div id="history-section" hidden>
+          <div class="view-header">
+            <h2 data-i18n="history.title">Son Çalınanlar</h2>
+          </div>
+          <div id="history-grid" class="track-grid"></div>
+        </div>
+
+        <div class="view-header">
+          <h2 id="home-title" data-i18n="home.defaultTitle">Sana Özel Öneriler</h2>
+          <button id="reco-refresh-btn" class="folder-btn" data-i18n="home.refresh">Yenile</button>
+        </div>
+        <div id="reco-status" class="reco-status" data-i18n="home.preparing">Öneriler hazırlanıyor...</div>
+        <div id="reco-grid" class="track-grid"></div>
+      </section>
+
+      <section class="content" id="view-library" hidden>
+        <div class="view-header">
+          <h2 id="content-title" data-i18n="library.title">Kütüphanen</h2>
+          <div class="view-header-actions">
+            <button id="open-local-files-btn" class="folder-btn" title="Bilgisayardan Ses Dosyası Aç (MP3, OGG, WAV...)" data-i18n-title="ui.openLocalFileTitle" data-i18n="ui.openLocalFile">Ses Dosyası Aç</button>
+            <select id="library-sort-select" class="folder-btn library-sort-select" title="Sıralama Seçenekleri" aria-label="Kütüphane Sıralaması" data-i18n-title="ui.sortOptions" data-i18n-aria="ui.librarySort">
+              <option value="default" data-i18n="library.sortDefault">Sıralama: Varsayılan</option>
+              <option value="recent" data-i18n="library.sortRecent">Son Eklenenler</option>
+              <option value="plays" data-i18n="library.sortPlays">En Çok Çalınanlar</option>
+              <option value="title" data-i18n="library.sortTitle">Şarkı Adı (A-Z)</option>
+              <option value="artist" data-i18n="library.sortArtist">Sanatçı (A-Z)</option>
+              <option value="duration" data-i18n="library.sortDuration">Süreye Göre</option>
+            </select>
+            <button id="batch-select-toggle-btn" class="folder-btn batch-toggle-btn" title="Çoklu Seçim Modu" data-i18n-title="ui.batchSelectTitle" data-i18n="library.batchSelect">Çoklu Seç</button>
+            <button id="library-duplicates-btn" class="folder-btn" title="Aynı şarkının yinelenen kopyalarını bul" data-i18n-title="ui.duplicatesTitle" data-i18n="library.duplicatesBtn">Yinelenenleri Bul</button>
+            <button id="favorites-filter-btn" title="Sadece Favoriler" data-i18n-title="library.favoritesOnly" class="toggle-btn">♥</button>
+          </div>
+        </div>
+        <div id="library-duplicates-panel" class="spotify-import-row" hidden style="flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 12px;"></div>
+        <p class="settings-hint" data-i18n="library.dropHint">Desteklenen ses dosyalarını (MP3, OGG, WAV, FLAC, M4A, AAC, OPUS) buraya sürükleyip bırakarak veya "Ses Dosyası Aç" butonuyla ekleyebilirsin.</p>
+        <div id="track-grid" class="track-grid"></div>
+        <div id="library-batch-bar" class="library-batch-bar" hidden>
+          <div class="batch-bar-left">
+            <span class="batch-bar-badge" id="batch-selected-count">0</span>
+            <span class="batch-bar-label" data-i18n="library.batchSelected">şarkı seçildi</span>
+          </div>
+          <div class="batch-bar-actions">
+            <button id="batch-play-next-btn" class="folder-btn" data-i18n="library.batchPlayNext">Sıradaki Çal</button>
+            <button id="batch-add-queue-btn" class="folder-btn" data-i18n="library.batchQueue">Kuyruğa Ekle</button>
+            <button id="batch-add-playlist-btn" class="folder-btn" data-i18n="library.batchPlaylist">Listeye Ekle</button>
+            <button id="batch-favorite-btn" class="folder-btn" data-i18n="library.batchFavorite">Favorilere Al</button>
+            <button id="batch-delete-btn" class="folder-btn danger" data-i18n="library.batchDelete">Sil</button>
+            <button id="batch-select-all-btn" class="folder-btn" data-i18n="library.batchSelectAll">Tümünü Seç</button>
+            <button id="batch-cancel-btn" class="titlebar-btn" title="Kapat" data-i18n-title="ui.close">✕</button>
+          </div>
+        </div>
+        <div id="empty-state" class="empty-state" hidden data-i18n="library.empty">
+          Henüz şarkı yok. Sol taraftan bir YouTube veya Spotify linki ekle.
+        </div>
+      </section>
+
+      <section class="content" id="view-playlists" hidden>
+        <div id="playlist-list-view">
+          <div class="view-header">
+            <h2 data-i18n="playlists.smartTitle">Akıllı Listeler</h2>
+            <div class="view-header-actions">
+              <button id="smart-rule-toggle-btn" class="folder-btn" data-i18n="playlists.newSmartRule">+ Akıllı Kural</button>
+            </div>
+          </div>
+          <div id="smart-rule-drawer" class="spotify-import-row" hidden style="flex-wrap: wrap; gap: 8px; margin-bottom: 14px;"></div>
+          <div id="smart-playlist-grid" class="track-grid smart-playlist-grid"></div>
+
+          <div class="view-header" style="margin-top: 32px;">
+            <h2 data-i18n="playlists.title">Çalma Listelerim</h2>
+            <div class="view-header-actions">
+              <button id="import-spotify-btn" class="folder-btn" data-i18n="playlists.importSpotify">Spotify / Deezer Listesi İçe Aktar</button>
+              <button id="create-playlist-btn" class="folder-btn" data-i18n="playlists.newList">+ Yeni Liste</button>
+            </div>
+          </div>
+          <div id="spotify-import-row" class="spotify-import-row" hidden>
+            <input type="text" id="spotify-import-input" placeholder="Spotify veya Deezer çalma listesi / albüm linkini yapıştır..." data-i18n-placeholder="playlists.spotifyPlaceholder" />
+            <button id="spotify-import-confirm-btn" class="folder-btn" data-i18n="playlists.importConfirm">İçe Aktar</button>
+            <button id="spotify-import-cancel-btn" class="folder-btn" data-i18n="playlists.importCancel">İptal</button>
+          </div>
+          <div id="import-status" class="reco-status" hidden></div>
+          <div id="playlist-grid" class="track-grid"></div>
+          <div id="playlist-empty-state" class="empty-state" hidden data-i18n="playlists.empty">
+            Henüz çalma listen yok. "+ Yeni Liste" ile ilkini oluştur.
+          </div>
+
+          <div class="view-header" style="margin-top: 32px;">
+            <h2 data-i18n="playlists.othersTitle">Başkalarının Çalma Listeleri</h2>
+          </div>
+          <p class="settings-hint" data-i18n="playlists.othersHint">YouTube'da herkese açık çalma listelerini ara, beğendiğini tek tıkla kendi kütüphanene aktar.</p>
+          <div class="spotify-import-row">
+            <input type="text" id="yt-playlist-search-input" placeholder="phonk, rahatlatıcı müzikler..." data-i18n-placeholder="playlists.othersSearchPlaceholder" />
+            <button id="yt-playlist-search-btn" class="folder-btn" data-i18n="playlists.search">Ara</button>
+          </div>
+          <div id="yt-playlist-status" class="reco-status" hidden></div>
+          <div id="yt-playlist-results-grid" class="track-grid"></div>
+        </div>
+
+        <div id="playlist-detail-view" hidden>
+          <div class="view-header">
+            <div class="view-header-left">
+              <button id="playlist-back-btn" class="folder-btn" data-i18n="playlists.back">← Geri</button>
+              <h2 id="playlist-detail-title"></h2>
+            </div>
+            <div class="view-header-actions">
+              <button id="playlist-play-all-btn" class="folder-btn" data-i18n="playlists.playAll">Tümünü Çal</button>
+              <button id="playlist-cover-btn" class="folder-btn" data-i18n="playlists.changeCover">Kapak Değiştir</button>
+              <button id="playlist-delete-btn" class="folder-btn" data-i18n="playlists.delete">Listeyi Sil</button>
+            </div>
+          </div>
+          <p class="settings-hint" data-i18n="playlists.dragHint">Sırasını değiştirmek için şarkıları sürükleyip bırakabilirsin.</p>
+          <div id="playlist-tracks-grid" class="track-grid"></div>
+          <div id="playlist-detail-empty" class="empty-state" hidden data-i18n="playlists.detailEmpty">
+            Bu listede henüz şarkı yok. Kütüphane sekmesinden şarkı ekleyebilirsin.
+          </div>
+        </div>
+
+        <div id="smart-playlist-detail-view" hidden>
+          <div class="view-header">
+            <div class="view-header-left">
+              <button id="smart-playlist-back-btn" class="folder-btn" data-i18n="playlists.back">← Geri</button>
+              <h2 id="smart-playlist-detail-title"></h2>
+            </div>
+            <div class="view-header-actions">
+              <button id="smart-playlist-play-all-btn" class="folder-btn" data-i18n="playlists.playAll">Tümünü Çal</button>
+            </div>
+          </div>
+          <div id="smart-playlist-tracks-grid" class="track-grid"></div>
+          <div id="smart-playlist-detail-empty" class="empty-state" hidden data-i18n="playlists.detailEmpty">
+            Bu listede henüz şarkı yok. Kütüphane sekmesinden şarkı ekleyebilirsin.
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="view-identify" hidden>
+        <div class="view-header identify-header">
+          <div>
+            <h2 data-i18n="identify.title">Şarkı Tanı</h2>
+            <p class="identify-subtitle" data-i18n="identify.subtitle">Bir link ya da hatırladığın sözlerden şarkıyı bul</p>
+          </div>
+        </div>
+
+        <div class="identify-grid">
+          <div class="identify-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="identify.fromLink.title">Sosyal Medya Linkinden Bul</h3>
+            </div>
+            <p class="settings-hint" data-i18n="identify.fromLink.hint">TikTok, YouTube, Instagram veya Spotify linkini yapıştır, Neptune Music videoda/gönderide kullanılan şarkıyı bulmaya çalışsın.</p>
+            <div class="identify-input-row">
+              <input type="text" id="identify-link-input" data-i18n-placeholder="identify.fromLink.placeholder" placeholder="TikTok/YouTube/Instagram/Spotify linki yapıştır..." />
+              <button id="identify-link-btn" class="folder-btn" data-i18n="identify.fromLink.button">Bul</button>
+            </div>
+            <div id="identify-link-status" class="reco-status" hidden></div>
+            <div id="identify-link-results" class="identify-results"></div>
+          </div>
+
+          <div class="identify-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="identify.fromLyrics.title">Sözlerden Bul</h3>
+            </div>
+            <p class="settings-hint" data-i18n="identify.fromLyrics.hint">Hatırladığın bir söz parçasını yaz, hangi şarkı olabileceğini bulmaya çalışalım.</p>
+            <div class="identify-input-row">
+              <input type="text" id="identify-lyrics-input" data-i18n-placeholder="identify.fromLyrics.placeholder" placeholder="Hatırladığın sözleri buraya yaz..." />
+              <button id="identify-lyrics-btn" class="folder-btn" data-i18n="playlists.search">Ara</button>
+            </div>
+            <div id="identify-lyrics-status" class="reco-status" hidden></div>
+            <div id="identify-lyrics-results" class="identify-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="view-toolkit" hidden style="display: none !important;">
+        <div class="view-header identify-header">
+          <div>
+            <h2 data-i18n="toolkit.title">İsveç Çakısı</h2>
+            <p class="identify-subtitle" data-i18n="toolkit.subtitle">Kütüphaneden bağımsız, ek medya araçları</p>
+          </div>
+        </div>
+
+        <div class="identify-grid toolkit-grid">
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.download.title">Evrensel İndirici</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.download.hint">YouTube, TikTok, Instagram, Facebook veya X linkini yapıştır; video (mp4) ya da yalnızca ses (mp3) olarak indir.</p>
+            <div class="identify-input-row">
+              <input type="text" id="toolkit-download-input" data-i18n-placeholder="toolkit.download.placeholder" placeholder="Video linki yapıştır..." />
+              <select id="toolkit-download-format">
+                <option value="mp4">MP4</option>
+                <option value="mp3">MP3</option>
+              </select>
+              <button id="toolkit-download-btn" class="folder-btn" data-i18n="toolkit.download.button">İndir</button>
+            </div>
+            <div id="toolkit-download-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.compress.title">Video Sıkıştırma</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.compress.hint">Bir mp4 dosyası seç, kaliteyi büyük ölçüde koruyarak boyutunu küçült.</p>
+            <button id="toolkit-compress-btn" class="folder-btn" data-i18n="toolkit.compress.button">Dosya Seç ve Sıkıştır</button>
+            <div id="toolkit-compress-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.gif.title">Video → GIF</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.gif.hint">Bir video dosyası seç, belirttiğin aralıktan kaliteli bir GIF üretsin.</p>
+            <div class="identify-input-row">
+              <label class="toolkit-inline-label" data-i18n="toolkit.gif.start">Başlangıç (sn)</label>
+              <input type="number" id="toolkit-gif-start" min="0" value="0" step="1" />
+              <label class="toolkit-inline-label" data-i18n="toolkit.gif.duration">Süre (sn)</label>
+              <input type="number" id="toolkit-gif-duration" min="1" max="30" value="3" step="1" />
+            </div>
+            <button id="toolkit-gif-btn" class="folder-btn" data-i18n="toolkit.gif.button">Dosya Seç ve GIF Yap</button>
+            <div id="toolkit-gif-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.audio.title">Ses Format Çevirici</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.audio.hint">Bir ses dosyası seç, istediğin formata çevir.</p>
+            <div class="identify-input-row">
+              <select id="toolkit-audio-format">
+                <option value="mp3">MP3</option>
+                <option value="ogg">OGG</option>
+                <option value="flac">FLAC</option>
+                <option value="wav">WAV</option>
+                <option value="m4a">M4A</option>
+              </select>
+              <button id="toolkit-audio-btn" class="folder-btn" data-i18n="toolkit.audio.button">Dosya Seç ve Çevir</button>
+            </div>
+            <div id="toolkit-audio-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.mrpack.title">mrpack → Zip</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.mrpack.hint">Bir Minecraft .mrpack dosyasını .zip olarak yeniden paketler.</p>
+            <button id="toolkit-mrpack-btn" class="folder-btn" data-i18n="toolkit.mrpack.button">Dosya Seç ve Dönüştür</button>
+            <div id="toolkit-mrpack-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.82-1h12l.93 1H5.12z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.image.title">Resim Sıkıştırma</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.image.hint">Bir resim seç (jpg/png/webp), kaliteyi büyük ölçüde koruyarak boyutunu küçült.</p>
+            <button id="toolkit-image-btn" class="folder-btn" data-i18n="toolkit.image.button">Dosya Seç ve Sıkıştır</button>
+            <div id="toolkit-image-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.pdf.title">PDF Birleştirme</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.pdf.hint">Birden fazla PDF dosyası seç, sırasıyla tek bir PDF olarak birleştir.</p>
+            <button id="toolkit-pdf-btn" class="folder-btn" data-i18n="toolkit.pdf.button">Dosyaları Seç ve Birleştir</button>
+            <div id="toolkit-pdf-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.pycompile.title">Python Derleyici</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.pycompile.hint">Bir .py veya .pyw dosyasını, Python kurulu olmayan bilgisayarlarda da çalışan bağımsız bir .exe'ye derler (PyInstaller, yerel/API'siz).</p>
+            <label class="format-option toolkit-checkbox-option">
+              <input type="checkbox" id="toolkit-pycompile-console" />
+              <div><strong data-i18n="toolkit.pycompile.console">Konsol penceresi göster</strong><span data-i18n="toolkit.pycompile.consoleDesc">Kapalıysa arka planda sessizce çalışır (GUI uygulamaları için).</span></div>
+            </label>
+            <button id="toolkit-pycompile-btn" class="folder-btn" data-i18n="toolkit.pycompile.button">Dosya Seç ve Derle</button>
+            <div id="toolkit-pycompile-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6z"/></svg>
+          </div>
+
+          <div class="identify-card toolkit-card">
+            <div class="identify-card-head">
+              <h3 data-i18n="toolkit.batcompile.title">Bat/Cmd Derleyici</h3>
+            </div>
+            <p class="settings-hint" data-i18n="toolkit.batcompile.hint">Bir .bat veya .cmd betiğini bağımsız bir .exe'ye paketler (yerel/API'siz).</p>
+            <button id="toolkit-batcompile-btn" class="folder-btn" data-i18n="toolkit.batcompile.button">Dosya Seç ve Derle</button>
+            <div id="toolkit-batcompile-status" class="reco-status" hidden></div>
+            <div class="toolkit-card-icon-bg"></div>
+            <svg class="toolkit-card-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V8h16zM7.5 16l3.5-3.5L7.5 9l1-1L13 12l-4.5 4.5zM14 15h5v1.5h-5z"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="view-share" hidden>
+        <div class="view-header share-header">
+          <div>
+            <h2 data-i18n="share.title">Paylaşım Merkezi</h2>
+            <p class="share-subtitle" data-i18n="share.subtitle">Şifrelenmiş ve doğrulanmış güvenlik kodlarıyla çalma listesi ve tek şarkı paylaşımı</p>
+          </div>
+          <div class="share-security-badge" id="share-security-global-badge">
+            <svg viewBox="0 0 24 24" class="share-shield-icon"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            <span data-i18n="share.zeroThreatBadge">Sıfır Güvenlik Tehdidi Koruması</span>
+          </div>
+        </div>
+
+        <div class="share-tabs">
+          <button class="share-tab-btn active" id="share-tab-export-btn" data-tab="export">
+            <svg viewBox="0 0 24 24" class="tab-icon"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            <span data-i18n="share.tabExport">Paylaş (Kod / Dosya Oluştur)</span>
+          </button>
+          <button class="share-tab-btn" id="share-tab-import-btn" data-tab="import">
+            <svg viewBox="0 0 24 24" class="tab-icon"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span data-i18n="share.tabImport">İçe Aktar (Kod / Dosya Al)</span>
+          </button>
+          <button class="share-tab-btn" id="share-tab-history-btn" data-tab="history">
+            <svg viewBox="0 0 24 24" class="tab-icon"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            <span data-i18n="share.tabHistory">Paylaşım Geçmişi &amp; Kayıtlar</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: EXPORT (KOD OLUŞTUR) -->
+        <div class="share-tab-content active" id="share-content-export">
+          <div class="share-card">
+            <div class="share-card-header">
+              <span class="share-step-pill" data-i18n="share.step1">1. Adım</span>
+              <h3 data-i18n="share.exportStep1Title">Paylaşım Türünü ve İçeriğini Seçin</h3>
+            </div>
+
+            <div class="share-mode-selector">
+              <button type="button" class="share-mode-pill active" id="share-mode-playlist-btn" data-mode="playlist" data-i18n="share.modePlaylist">Çalma Listesi Paylaş</button>
+              <button type="button" class="share-mode-pill" id="share-mode-track-btn" data-mode="track" data-i18n="share.modeTrack">Tek Şarkı Paylaş</button>
+            </div>
+
+            <div id="share-export-playlist-section">
+              <div class="share-select-row">
+                <select id="share-playlist-select" class="share-select">
+                  <option value="" data-i18n="share.selectPlaylistPlaceholder">Çalma listesi seçin...</option>
+                </select>
+                <button id="share-generate-btn" class="share-action-btn primary" data-i18n="share.generatePlaylistBtn" disabled>Paylaşım Kodu Oluştur</button>
+              </div>
+              <div id="share-playlist-preview" class="share-preview-box" hidden>
+                <div class="share-preview-meta">
+                  <span id="share-preview-title" class="preview-title"></span>
+                  <span id="share-preview-count" class="preview-badge"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="share-export-track-section" hidden>
+              <div class="share-select-row">
+                <select id="share-track-select" class="share-select">
+                  <option value="" data-i18n="share.selectTrackPlaceholder">Kütüphaneden şarkı seçin...</option>
+                </select>
+                <button type="button" id="share-now-playing-btn" class="share-action-btn secondary" title="Şu an çalan şarkıyı hızlıca seç" data-i18n="share.nowPlayingBtn" data-i18n-title="share.nowPlayingTitle">Şu An Çalan Şarkı</button>
+                <button id="share-generate-track-btn" class="share-action-btn primary" data-i18n="share.generateTrackBtn" disabled>Şarkı Kodu Oluştur</button>
+              </div>
+              <div id="share-track-preview" class="share-preview-box" hidden>
+                <div class="share-preview-meta">
+                  <span id="share-track-preview-title" class="preview-title"></span>
+                  <span id="share-track-preview-meta" class="preview-badge"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="share-metadata-inputs-grid">
+              <div class="share-input-group">
+                <label for="share-author-input" data-i18n="share.authorLabel">Paylaşan / Sanatçı Adı (Opsiyonel):</label>
+                <input type="text" id="share-author-input" class="folder-input" placeholder="Adınız veya Discord kullanıcı adınız..." data-i18n-placeholder="share.authorPlaceholder" maxlength="60" />
+              </div>
+              <div class="share-input-group">
+                <label for="share-genre-input" data-i18n="share.genreLabel">Müzik Türü / Kategori (Opsiyonel):</label>
+                <input type="text" id="share-genre-input" class="folder-input" placeholder="Örn: Türkçe Rock, Akustik, Lo-Fi, Hip-Hop..." data-i18n-placeholder="share.genrePlaceholder" maxlength="50" />
+              </div>
+              <div class="share-input-group full-width">
+                <label for="share-desc-input" data-i18n="share.descLabel">Açıklama / Liste Notu (Opsiyonel):</label>
+                <textarea id="share-desc-input" rows="2" class="folder-input" placeholder="Listeniz veya parçanız hakkında özel bir not ekleyin..." data-i18n-placeholder="share.descPlaceholder" maxlength="300"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="share-card" id="share-export-result-card" hidden>
+            <div class="share-card-header">
+              <span class="share-step-pill" data-i18n="share.step2">2. Adım</span>
+              <h3 data-i18n="share.exportStep2Title">Güvenli Paylaşım Kodunuz Hazır</h3>
+            </div>
+            <p class="share-hint" data-i18n="share.exportHint">Bu kodu kopyalayıp dilediğiniz kişiye gönderebilir, Discord'a yapıştırabilir veya dosya olarak indirebilirsiniz.</p>
+            <div class="share-code-box">
+              <textarea id="share-generated-code" class="share-code-textarea" readonly rows="3"></textarea>
+            </div>
+            <div class="share-export-actions-row">
+              <button id="share-copy-code-btn" class="share-action-btn copy-btn">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                <span id="share-copy-btn-text" data-i18n="share.copyCodeBtn">Kodu Kopyala</span>
+              </button>
+              <button id="share-copy-social-btn" class="share-action-btn secondary">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm4-7.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                <span id="share-copy-social-btn-text" data-i18n="share.copySocialBtn">Discord / Sosyal Metni Kopyala</span>
+              </button>
+              <button id="share-export-file-btn" class="share-action-btn secondary">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span data-i18n="share.exportFileBtn">Dosya Olarak İndir (.neptuneplay)</span>
+              </button>
+            </div>
+            <div class="share-security-notice">
+              <svg viewBox="0 0 24 24" class="notice-shield"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-6h-2v6zm0-8h2V7h-2v2z"/></svg>
+              <span data-i18n="share.securityNotice">Güvenlik Garantisi: Kod yalnızca liste ve şarkı başlıklarını içerir. Hiçbir çalıştırılabilir dosya (.exe, .bat), komut ya da kişisel veri paylaşılmaz.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: IMPORT (KODU İÇE AKTAR) -->
+        <div class="share-tab-content" id="share-content-import">
+          <div class="share-card">
+            <div class="share-card-header">
+              <span class="share-step-pill" data-i18n="share.step1">1. Adım</span>
+              <h3 data-i18n="share.importStep1Title">Paylaşım Kodunu veya Dosyasını Yükleyin</h3>
+            </div>
+            <div class="share-import-tools-row">
+              <button type="button" id="share-paste-btn" class="share-action-btn secondary">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M19 2h-4.18C14.4 0.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z"/></svg>
+                <span data-i18n="share.pasteBtn">Panodan Yapıştır</span>
+              </button>
+              <button type="button" id="share-import-file-dialog-btn" class="share-action-btn secondary">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+                <span data-i18n="share.selectFileBtn">Dosya Seç (.neptuneplay / .json)</span>
+              </button>
+            </div>
+            <p class="share-hint" data-i18n="share.importHint">Almış olduğunuz "NEPTUNE-PL-v1..." veya "NEPTUNE-TR-v1..." kodunu yapıştırın veya .neptuneplay dosyasını bu alana sürükleyip bırakın:</p>
+            <div class="share-input-row">
+              <textarea id="share-import-input" class="share-code-textarea share-dropzone" placeholder="NEPTUNE-PL-v1.XXXXXX... veya NEPTUNE-TR-v1.XXXXXX... kodunu yapıştırın veya dosyayı sürükleyin" data-i18n-placeholder="share.importInputPlaceholder" rows="3"></textarea>
+            </div>
+            <div class="share-actions-row">
+              <button id="share-validate-btn" class="share-action-btn primary">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                <span data-i18n="share.validateBtn">Güvenlik Denetimi ve İncele</span>
+              </button>
+              <button id="share-clear-import-btn" class="share-action-btn secondary" data-i18n="share.clearBtn">Temizle</button>
+            </div>
+            <div id="share-import-status" class="share-status-message" hidden></div>
+          </div>
+
+          <div class="share-card" id="share-import-result-card" hidden>
+            <div class="share-card-header">
+              <span class="share-step-pill" data-i18n="share.step2">2. Adım</span>
+              <h3 data-i18n="share.importStep2Title">Güvenlik Raporu ve Liste Önizlemesi</h3>
+            </div>
+            <div class="share-verified-badge" id="share-verified-badge">
+              <svg viewBox="0 0 24 24" class="verified-icon"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+              <div>
+                <strong data-i18n="share.verifiedTitle">Güvenlik Denetimi: 0 Tehdit - Doğrulanmış Veri</strong>
+                <p data-i18n="share.verifiedDesc">SHA-256 veri bütünlüğü onaylandı. Zararlı betik, yürütülebilir uzantı veya dosya sızması bulunmuyor.</p>
+              </div>
+            </div>
+            <div class="share-import-meta-box">
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="share.metaTitle">Başlık:</span>
+                <span id="share-import-meta-title" class="meta-value"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="share.metaAuthor">Paylaşan:</span>
+                <span id="share-import-meta-author" class="meta-value"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="share.metaGenre">Müzik Türü:</span>
+                <span id="share-import-meta-genre" class="meta-value"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="share.metaCount">Şarkı Sayısı:</span>
+                <span id="share-import-meta-count" class="meta-value"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="share.metaDuration">Toplam Süre:</span>
+                <span id="share-import-meta-duration" class="meta-value"></span>
+              </div>
+            </div>
+            <div id="share-import-stats-box" class="share-stats-pills" hidden>
+              <!-- Dinamik istatistik ve on yıllık dönem rozetleri -->
+            </div>
+
+            <!-- Hedef Konum Seçimi -->
+            <div class="share-target-destination-box">
+              <label class="destination-title" data-i18n="share.destTitle">Hedef Konum:</label>
+              <div class="destination-options">
+                <label class="destination-radio-label">
+                  <input type="radio" name="share-target-type" id="share-target-new-radio" value="new" checked />
+                  <span data-i18n="share.destNew">Yeni Çalma Listesi Olarak Ekle</span>
+                </label>
+                <label class="destination-radio-label">
+                  <input type="radio" name="share-target-type" id="share-target-existing-radio" value="existing" />
+                  <span data-i18n="share.destExisting">Mevcut Çalma Listesine Ekle</span>
+                </label>
+              </div>
+              <div id="share-target-new-input-wrap" class="destination-input-group">
+                <input type="text" id="share-target-new-name" class="folder-input" placeholder="Oluşturulacak Çalma Listesi Adı..." data-i18n-placeholder="share.destNewPlaceholder" />
+              </div>
+              <div id="share-target-existing-select-wrap" class="destination-input-group" hidden>
+                <select id="share-target-existing-select" class="share-select">
+                  <option value="" data-i18n="share.destSelectPlaceholder">Hedef çalma listesi seçin...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="share-preview-tracks-container">
+              <div class="share-preview-header-bar">
+                <h4 data-i18n="share.previewHeader">İçerik Önizlemesi ve Şarkı Seçimi:</h4>
+                <div class="share-preview-search-box">
+                  <svg viewBox="0 0 24 24" class="preview-search-icon"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                  <input type="text" id="share-preview-search-input" placeholder="Şarkı, sanatçı veya albüm ara..." data-i18n-placeholder="share.previewSearchPlaceholder" />
+                </div>
+                <div class="share-selection-badge" id="share-selection-count-badge" data-i18n="share.allSelected">Tümü Seçili</div>
+              </div>
+              <div class="share-preview-table-wrap">
+                <table class="share-preview-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 32px">
+                        <input type="checkbox" id="share-select-all-checkbox" checked title="Tümünü Seç / Kaldır" data-i18n-title="share.selectAllTitle" />
+                      </th>
+                      <th style="width: 32px">#</th>
+                      <th data-i18n="share.colTitle">Şarkı Adı</th>
+                      <th data-i18n="share.colArtist">Sanatçı</th>
+                      <th data-i18n="share.colAlbum">Albüm</th>
+                      <th style="width: 90px" data-i18n="share.colGenreYear">Tür/Yıl</th>
+                      <th style="width: 70px; text-align: right" data-i18n="share.colDuration">Süre</th>
+                    </tr>
+                  </thead>
+                  <tbody id="share-preview-table-body">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="share-import-actions">
+              <button id="share-confirm-import-btn" class="share-action-btn success">
+                <svg viewBox="0 0 24 24" class="btn-icon"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span id="share-confirm-import-btn-text" data-i18n="share.confirmImportBtn">Seçilenleri Kütüphaneme Ekle</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HISTORY (GEÇMİŞ & KAYITLAR) -->
+        <div class="share-tab-content" id="share-content-history">
+          <div class="share-card">
+            <div class="share-card-header share-history-header">
+              <div>
+                <span class="share-step-pill" data-i18n="share.historyLogPill">Kayıt Defteri</span>
+                <h3 data-i18n="share.historyTitle">Paylaşım ve İçe Aktarma Geçmişi</h3>
+              </div>
+              <button id="share-clear-history-btn" class="share-action-btn secondary small" data-i18n="share.clearHistoryBtn">Geçmişi Temizle</button>
+            </div>
+            <p class="share-hint" data-i18n="share.historyHint">Daha önce ürettiğiniz paylaşım kodları ve içe aktardığınız listeler burada güvenle saklanır. Kodu tekrar kopyalayabilir ya da içeriğini inceleyebilirsiniz.</p>
+            <div id="share-history-empty" class="share-history-empty" hidden>
+              <svg viewBox="0 0 24 24" class="history-empty-icon"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+              <p data-i18n="share.historyEmpty">Henüz kaydedilmiş bir paylaşım geçmişiniz bulunmuyor.</p>
+            </div>
+            <div id="share-history-list" class="share-history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="view-settings" hidden>
+        <h2 data-i18n="settings.title">Ayarlar</h2>
+
+        <div class="settings-toolbar">
+          <div class="settings-search-box">
+            <svg class="settings-search-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="settings-search-input" placeholder="Ayarlarda ara... (örn: ses kalitesi, ekolayzer, discord, dil, kısayol)" data-i18n-placeholder="settings.searchPlaceholder" autocomplete="off" />
+            <button type="button" id="settings-search-clear-btn" class="settings-search-clear" title="Aramayı Temizle" data-i18n-title="settings.searchClear" hidden>&times;</button>
+          </div>
+          <div class="settings-category-bar">
+            <button type="button" class="settings-cat-btn active" data-category="all">
+              <span data-i18n="settings.cat.all">Tümü</span>
+              <span class="settings-cat-count" id="count-all">18</span>
+            </button>
+            <button type="button" class="settings-cat-btn" data-category="audio">
+              <span data-i18n="settings.cat.audio">Ses & Oynatma</span>
+              <span class="settings-cat-count" id="count-audio">5</span>
+            </button>
+            <button type="button" class="settings-cat-btn" data-category="appearance">
+              <span data-i18n="settings.cat.appearance">Görünüm & Tema</span>
+              <span class="settings-cat-count" id="count-appearance">2</span>
+            </button>
+            <button type="button" class="settings-cat-btn" data-category="discord">
+              <span data-i18n="settings.cat.discord">Discord & Profil</span>
+              <span class="settings-cat-count" id="count-discord">2</span>
+            </button>
+            <button type="button" class="settings-cat-btn" data-category="ai">
+              <span data-i18n="settings.cat.ai">Yapay Zeka & Sözler</span>
+              <span class="settings-cat-count" id="count-ai">3</span>
+            </button>
+            <button type="button" class="settings-cat-btn" data-category="system">
+              <span data-i18n="settings.cat.system">Sistem & Araçlar</span>
+              <span class="settings-cat-count" id="count-system">7</span>
+            </button>
+          </div>
+          <div id="settings-search-summary" class="settings-search-summary" hidden>
+            <span id="settings-search-summary-text"></span>
+          </div>
+        </div>
+
+        <div id="settings-empty-results" class="settings-empty-state" hidden>
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <h4 data-i18n="settings.emptyTitle">Eşleşen ayar bulunamadı</h4>
+          <p id="settings-empty-query-text" data-i18n="settings.emptyDesc">Aradığınız kriterlere uygun bir ayar veya özellik bulunamadı.</p>
+          <button type="button" id="settings-empty-reset-btn" class="folder-btn" data-i18n="settings.emptyResetBtn">Tüm Ayarları Göster</button>
+        </div>
+
+        <div class="settings-panel" data-category="audio" data-keywords="format opus flac mp3 m4a ses indirme kalitesi kayipsiz">
+          <h3 data-i18n="settings.format.title">İndirme Kalitesi / Format</h3>
+          <p class="settings-hint" data-i18n="settings.format.hint">
+            Yeni eklenen şarkılar bu formatta indirilir. Opus, YouTube'un kendi
+            kaynak formatı olduğu için kalite kaybı olmadan en küçük dosyayı verir.
+          </p>
+          <div class="format-options" id="format-options">
+            <label class="format-option">
+              <input type="radio" name="format" value="opus" />
+              <div><strong data-i18n="format.opus.name">Opus</strong><span data-i18n="format.opus.desc">Küçük boyut, kayıpsız-eşdeğer kalite (varsayılan)</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="format" value="flac" />
+              <div><strong data-i18n="format.flac.name">FLAC</strong><span data-i18n="format.flac.desc">Gerçek kayıpsız, çok daha büyük dosya</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="format" value="mp3" />
+              <div><strong data-i18n="format.mp3.name">MP3</strong><span data-i18n="format.mp3.desc">En geniş cihaz uyumluluğu, yüksek kalite</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="format" value="m4a" />
+              <div><strong data-i18n="format.m4a.name">M4A / AAC</strong><span data-i18n="format.m4a.desc">Apple cihazlarla iyi uyum, yüksek kalite</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="audio" data-keywords="ekolayzer eq bas tiz ses tonu equalizer kulaklik profil rock pop caz fps">
+          <h3 data-i18n="settings.eq.title">Ekolayzer</h3>
+          <p class="settings-hint" data-i18n="settings.eq.hint">
+            Çalarken ses tonunu değiştirir; indirilen dosyayı etkilemez, anında uygulanır.
+          </p>
+          <div class="format-options" id="eq-options">
+            <label class="format-option">
+              <input type="radio" name="eq" value="flat" />
+              <div><strong data-i18n="eq.flat.name">Düz</strong><span data-i18n="eq.flat.desc">Ekolayzer etkisi yok (varsayılan)</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="bass" />
+              <div><strong data-i18n="eq.bass.name">Bas Vurgulu</strong><span data-i18n="eq.bass.desc">Derin ve güçlü bas</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="vocal" />
+              <div><strong data-i18n="eq.vocal.name">Vokal</strong><span data-i18n="eq.vocal.desc">Sesi öne çıkarır</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="treble" />
+              <div><strong data-i18n="eq.treble.name">Tiz Vurgulu</strong><span data-i18n="eq.treble.desc">Daha parlak, net tizler</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="rock" />
+              <div><strong data-i18n="eq.rock.name">Rock</strong><span data-i18n="eq.rock.desc">Güçlü bas ve tiz, hafif kısık orta</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="pop" />
+              <div><strong data-i18n="eq.pop.name">Pop</strong><span data-i18n="eq.pop.desc">Dengeli, hafif parlak ton</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="classical" />
+              <div><strong data-i18n="eq.classical.name">Klasik</strong><span data-i18n="eq.classical.desc">Doğal ton, hafif tiz zenginliği</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="hyperx" />
+              <div><strong data-i18n="eq.hyperx.name">HyperX Cloud II / III</strong><span data-i18n="eq.hyperx.desc">Dengeli oyun ve müzik profili, net üst frekanslar</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="logitech" />
+              <div><strong data-i18n="eq.logitech.name">Logitech G Pro X</strong><span data-i18n="eq.logitech.desc">Doğal vokal, temiz orta frekans ve netlik</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="steelseries" />
+              <div><strong data-i18n="eq.steelseries.name">SteelSeries Arctis</strong><span data-i18n="eq.steelseries.desc">Geniş dinamik aralık ve sıcak ses alanı</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="razer" />
+              <div><strong data-i18n="eq.razer.name">Razer BlackShark</strong><span data-i18n="eq.razer.desc">Vurgulu bas ve temiz tiz dengesi</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="fps" />
+              <div><strong data-i18n="eq.fps.name">FPS Adım ve Konum Sesleri</strong><span data-i18n="eq.fps.desc">1-4 kHz ayak ve hareket sesi vurgusu</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="basscannon" />
+              <div><strong data-i18n="eq.basscannon.name">Derin Bas (Sub-Bass)</strong><span data-i18n="eq.basscannon.desc">Güçlendirilmiş alt bas vuruşları</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="spatial" />
+              <div><strong data-i18n="eq.spatial.name">Geniş Sahne ve Akustik</strong><span data-i18n="eq.spatial.desc">Açık oda hissi ve genişletilmiş ses sahnesi</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eq" value="custom" />
+              <div><strong data-i18n="eq.custom.name">Özel</strong><span data-i18n="eq.custom.desc">Kendi 10 bantlı ekolayzerini ayarla</span></div>
+            </label>
+          </div>
+          <div id="eq-custom-bands" class="eq-custom-bands" hidden></div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="audio" data-keywords="8d ses stili surround donus yankili konser salonu derin bas efekt">
+          <h3 data-i18n="settings.eightD.title">8D Ses Stili</h3>
+          <p class="settings-hint" data-i18n="settings.eightD.hint">
+            "8D Ses" düğmesine bastığında hangi efektin uygulanacağını belirler. Stili değiştirdiğinde, daha önce üretilmiş 8D dosyaları bir sonraki çalışta yeni stille yeniden oluşturulur.
+          </p>
+          <div class="format-options" id="eightd-style-options">
+            <label class="format-option">
+              <input type="radio" name="eightd-style" value="pure" />
+              <div><strong data-i18n="eightD.pure.name">Sade Döngü</strong><span data-i18n="eightD.pure.desc">Yankı yok — ses sadece etrafında döner (varsayılan)</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eightd-style" value="echo" />
+              <div><strong data-i18n="eightD.echo.name">Yankılı</strong><span data-i18n="eightD.echo.desc">Dönüşe hafif, kısa bir yankı katar</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eightd-style" value="hall" />
+              <div><strong data-i18n="eightD.hall.name">Konser Salonu</strong><span data-i18n="eightD.hall.desc">Uzun yankı — en derin/geniş his</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eightd-style" value="deep" />
+              <div><strong data-i18n="eightD.deep.name">Derin Bas</strong><span data-i18n="eightD.deep.desc">Bas vurgulu, biraz daha yavaş dönüş</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="eightd-style" value="fast" />
+              <div><strong data-i18n="eightD.fast.name">Hızlı Dönüş</strong><span data-i18n="eightD.fast.desc">Yankısız, daha hızlı dönen versiyon</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="audio" data-keywords="sarki gecisi crossfade kesintisiz gecis silence skip sessizlik atla loudness normalization ses dengeleme kompresor">
+          <h3 data-i18n="settings.crossfade.title">Şarkı Geçişi</h3>
+          <label class="format-option">
+            <input type="checkbox" id="crossfade-toggle" />
+            <div><strong data-i18n="crossfade.name">Crossfade (Kesintisiz Geçiş)</strong><span id="crossfade-desc">Şarkı biterken bir sonrakine ~4 saniyede yumuşakça geçer.</span></div>
+          </label>
+          <div class="appearance-row">
+            <label for="crossfade-duration-slider" data-i18n="settings.crossfade.duration">Geçiş Süresi</label>
+            <input type="range" id="crossfade-duration-slider" min="2" max="10" step="1" value="4" />
+            <span id="crossfade-duration-value">4sn</span>
+          </div>
+          <label class="format-option">
+            <input type="checkbox" id="silence-skip-toggle" checked />
+            <div><strong data-i18n="crossfade.silenceSkip.name">Sessizlikleri Otomatik Atla (Silence Skip)</strong><span data-i18n="crossfade.silenceSkip.desc">Şarkıların başındaki ve sonundaki ölü sessizlikleri otomatik atlayarak kesintisiz akış sağlar.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="loudness-normalization-toggle" />
+            <div><strong data-i18n="crossfade.loudnessNorm.name">Ses Dengeleme (Loudness Normalization)</strong><span data-i18n="crossfade.loudnessNorm.desc">Farklı kaynaklardaki ani ses sıçramalarını dinamik kompresörle otomatik dengeler.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" id="playback-speed-settings" data-category="audio" data-keywords="oynatma hizi sarki hizi speed playback rate hizlandirma yavaslatma akilli hiz tempo">
+          <h3 id="speed-settings-title" data-i18n="speed.title">Oynatma Hızı</h3>
+          <p class="settings-hint" id="speed-settings-hint" data-i18n="speed.hint">Hız tercihlerinin yalnızca seçtiğin şarkıya mı, yoksa bütün şarkılara mı uygulanacağını belirle.</p>
+          <div class="format-options">
+            <label class="format-option">
+              <input type="radio" name="playback-rate-mode" value="perTrack" checked />
+              <div><strong id="speed-mode-track-title" data-i18n="speed.trackTitle">Şarkıya Özel Hız (Önerilen)</strong><span id="speed-mode-track-desc" data-i18n="speed.trackDesc">Her şarkı kendi hızını hatırlar ve yeniden çaldığında aynı hız kullanılır.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="playback-rate-mode" value="global" />
+              <div><strong id="speed-mode-global-title" data-i18n="speed.globalTitle">Tüm Şarkılarda Aynı Hız</strong><span id="speed-mode-global-desc" data-i18n="speed.globalDesc">Seçtiğin tek hız bütün şarkılarda kullanılır.</span></div>
+            </label>
+          </div>
+          <div class="appearance-row speed-global-row">
+            <label for="global-playback-rate" id="speed-global-label" data-i18n="speed.globalLabel">Genel Oynatma Hızı</label>
+            <input id="global-playback-rate" type="range" min="0.5" max="2" step="0.05" value="1" />
+            <output id="global-playback-rate-value">1×</output>
+          </div>
+          <label class="format-option">
+            <input type="checkbox" id="smart-playback-rate-toggle" />
+            <div><strong id="smart-speed-title" data-i18n="speed.smartTitle">Akıllı Hız Önerileri</strong><span id="smart-speed-desc" data-i18n="speed.smartDesc">Tercihlerinden ve parçanın özelliklerinden hızlı, yerel bir hız önerisi üretir. Varsayılan olarak kapalıdır.</span></div>
+          </label>
+          <label class="format-option smart-speed-child">
+            <input type="checkbox" id="smart-playback-rate-always-toggle" />
+            <div><strong id="smart-speed-always-title" data-i18n="speed.alwaysTitle">Akıllı Öneriyi Otomatik Uygula</strong><span id="smart-speed-always-desc" data-i18n="speed.alwaysDesc">Her şarkı başladığında önerilen hızı kendiliğinden kullanır.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="discord" data-keywords="discord rich presence rpc durum dinliyor kapak sozler sunucu butonu">
+          <h3 data-i18n="settings.discord.title">Discord</h3>
+          <div class="discord-row">
+            <label class="format-option discord-main-option">
+              <input type="checkbox" id="discord-rpc-toggle" />
+              <div><strong data-i18n="discord.name">Discord Rich Presence</strong><span data-i18n="discord.desc">Discord'da "&lt;şarkı&gt; dinliyor" durumunu, kapak resmini ve sözleri gösterir.</span></div>
+            </label>
+            <button id="discord-expand-btn" class="carousel-arrow-btn discord-expand-btn" title="Ayrıntılar" data-i18n-title="ui.details">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>
+            </button>
+          </div>
+          <div id="discord-sub-options" class="discord-sub-options" hidden>
+            <label class="format-option">
+              <input type="checkbox" id="discord-lyrics-toggle" />
+              <div><strong data-i18n="discord.lyrics.name">Şarkı Sözlerini Canlı Göster</strong><span data-i18n="discord.lyrics.desc">Durumda o an söylenen sözü gösterir.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-ai-lyrics-toggle" />
+              <div><strong data-i18n="discord.aiLyrics.name">AI ile Çıkarılan Sözleri Göster</strong><span data-i18n="discord.aiLyrics.desc">Resmi sözü bulunamayan şarkılarda yapay zeka ile üretilen altyazıları Discord durumunda gösterir.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-app-toggle" />
+              <div><strong data-i18n="discord.app.name">Neptune Music'te Dinlediğini Göster</strong><span data-i18n="discord.app.desc">"NeptuneMusic ile dinleniyor" ibaresini ekler.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-elapsed-toggle" />
+              <div><strong data-i18n="discord.elapsed.name">Dinlenen Süreyi Göster</strong><span data-i18n="discord.elapsed.desc">Şarkının kaçıncı saniyesinde olduğunu gösteren zaman çubuğu.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-cover-toggle" />
+              <div><strong data-i18n="discord.cover.name">Kapak Fotoğrafını Göster</strong><span data-i18n="discord.cover.desc">Şarkının albüm/kapak resmini durumda büyük görsel olarak gösterir.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-server-button-toggle" />
+              <div><strong data-i18n="discord.serverButton.name">Discord Sunucusu Butonunu Göster</strong><span data-i18n="discord.serverButton.desc">Durumda "Neptune Music Discord Sunucusu" butonu gösterir.</span></div>
+            </label>
+            <label class="format-option">
+              <input type="checkbox" id="discord-playlist-toggle" />
+              <div><strong data-i18n="discord.playlist.name">Çalma Listesi Adını Göster</strong><span data-i18n="discord.playlist.desc">Bir çalma listesinden dinlerken listenin adını durumda gösterir.</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" id="settings-discord-profile-section" data-category="discord" data-keywords="discord giris profil ozellestirme oauth login banner avatar bio biyografi rozetler oturum ac yetkilendir">
+          <h3 data-i18n="discordAuth.title">Discord Girişi ve Profil Özelleştirme</h3>
+          <p class="settings-hint" data-i18n="discordAuth.hint">Discord hesabınızı bağlayarak profil kartınızı, banner'ınızı ve biyografinizi Neptune Music içerisinde sergileyebilirsiniz. Bu işlem tamamen opsiyoneldir.</p>
+
+          <div id="discord-profile-settings-preview" class="discord-settings-preview-wrap"></div>
+
+          <div id="discord-login-form-panel" class="discord-login-form">
+            <div class="discord-server-warning-box">
+              <div class="discord-warning-header">
+                <svg viewBox="0 0 24 24" class="discord-warning-icon"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                <h4 data-i18n="discordAuth.warnTitle">Önemli: Discord Sunucumuzda Yoksan Giriş Yapamayabilirsin</h4>
+              </div>
+              <p data-i18n="discordAuth.warnDesc">Giriş yapabilmek için Neptune resmi Discord topluluk sunucumuzda (Neptune #opensrc) bulunmanız gerekmektedir. Sunucuda yoksanız giriş yetkilendirmesi başarısız olur.</p>
+              <div class="discord-server-warning-actions">
+                <button type="button" id="discord-join-server-btn" class="discord-server-join-btn">
+                  <svg viewBox="0 0 24 24" class="discord-mini-icon"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                  <span data-i18n="discordAuth.joinBtn">Neptune Discord Sunucusuna Katıl</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="discord-oauth-card">
+              <div class="discord-oauth-info">
+                <h4 data-i18n="discordAuth.oauthTitle">Tek Tıkla Discord Yetkilendirmesi</h4>
+                <p data-i18n="discordAuth.oauthDesc">Açılacak resmi Discord penceresinde "Yetkilendir"e basarak Neptune COMEBACK uygulamasını hesabınıza bağlayabilirsiniz. Kullanıcı ID veya Bot Tokeni girmenize gerek yoktur.</p>
+              </div>
+              <div class="discord-login-actions">
+                <button type="button" id="discord-oauth-login-btn" class="discord-primary-auth-btn">
+                  <svg viewBox="0 0 24 24" class="discord-mini-icon"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                  <span data-i18n="discordAuth.oauthBtn">Discord ile Giriş Yap (Yetkilendir)</span>
+                </button>
+                <button type="button" id="discord-rpc-login-btn" class="folder-btn secondary" data-i18n="discordAuth.rpcBtn">Masaüstü Uygulamasından Bağlan</button>
+              </div>
+            </div>
+            <div id="discord-login-status" class="share-status-message" hidden></div>
+          </div>
+
+          <div id="discord-logged-in-controls" class="discord-logged-in-controls" hidden>
+            <div class="discord-options-grid">
+              <label class="format-option">
+                <input type="checkbox" id="discord-show-profile-toggle" checked />
+                <div><strong data-i18n="discordAuth.showProfileName">Sol Menüde Profil Kartını Göster</strong><span data-i18n="discordAuth.showProfileDesc">Uygulamanın sol çubuğunda profilinizi sergiler.</span></div>
+              </label>
+              <label class="format-option">
+                <input type="checkbox" id="discord-startup-ask-toggle" checked />
+                <div><strong data-i18n="discordAuth.startupAskName">Açılışta Giriş Yapmayı Sor</strong><span data-i18n="discordAuth.startupAskDesc">Çıkış yapıldığında her program açılışında giriş yapmak isteyip istemediğinizi sorar.</span></div>
+              </label>
+            </div>
+
+            <div class="discord-logged-actions">
+              <button id="discord-refresh-profile-btn" class="folder-btn" data-i18n="discordAuth.refreshBtn">Profili Yenile</button>
+              <button id="discord-logout-btn" class="folder-btn danger" data-i18n="discordAuth.logoutBtn">Çıkış Yap</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="appearance" data-keywords="gorunum tema vurgu rengi kart boyutu kose yuvarlakligi arka plan videosu medya karartma arayuz sesleri">
+          <div class="appearance-row">
+            <h3 style="margin:0;" data-i18n="settings.appearance.title">Görünüm</h3>
+            <button id="reset-appearance-btn" class="folder-btn" data-i18n="settings.appearance.reset">Her Şeyi Varsayılana Sıfırla</button>
+          </div>
+          <p class="settings-hint" data-i18n="settings.appearance.hint">Uygulamanın rengini, kart boyutunu, köşe yuvarlaklığını ve arka planını özelleştir.</p>
+
+          <div class="appearance-row">
+            <label for="accent-color-picker" data-i18n="appearance.accentColor">Vurgu Rengi</label>
+            <input type="color" id="accent-color-picker" value="#42b8ff" />
+          </div>
+
+          <div class="format-options" id="card-size-options">
+            <label class="format-option">
+              <input type="radio" name="card-size" value="140" />
+              <div><strong data-i18n="cardSize.small.name">Küçük Kartlar</strong><span data-i18n="cardSize.small.desc">Daha fazla şarkı aynı anda görünür</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="card-size" value="170" />
+              <div><strong data-i18n="cardSize.medium.name">Orta Kartlar</strong><span data-i18n="cardSize.medium.desc">Varsayılan boyut</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="card-size" value="210" />
+              <div><strong data-i18n="cardSize.large.name">Büyük Kartlar</strong><span data-i18n="cardSize.large.desc">Kapak resimleri daha belirgin</span></div>
+            </label>
+          </div>
+
+          <div class="format-options" id="radius-options">
+            <label class="format-option">
+              <input type="radio" name="corner-radius" value="sharp" />
+              <div><strong data-i18n="radius.sharp.name">Keskin Köşeler</strong><span data-i18n="radius.sharp.desc">Köşeler düz, minimal görünüm</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="corner-radius" value="normal" />
+              <div><strong data-i18n="radius.normal.name">Normal Köşeler</strong><span data-i18n="radius.normal.desc">Varsayılan yuvarlaklık</span></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="corner-radius" value="round" />
+              <div><strong data-i18n="radius.round.name">Yuvarlak Köşeler</strong><span data-i18n="radius.round.desc">Daha yumuşak, oval görünüm</span></div>
+            </label>
+          </div>
+
+          <label class="format-option">
+            <input type="checkbox" id="background-video-toggle" />
+            <div><strong data-i18n="appearance.bgVideo.name">Arka Plan Videosu</strong><span data-i18n="appearance.bgVideo.desc">Ana içerik alanının arkasında dönen loop video.</span></div>
+          </label>
+
+          <div class="appearance-row">
+            <label data-i18n="appearance.bgBuiltinPicker">Hazır Arka Plan Videosu</label>
+            <div class="bg-carousel">
+              <button id="bg-carousel-prev" class="carousel-arrow-btn" title="Önceki" data-i18n-title="ui.previous">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15.5 5 8 12l7.5 7 1.4-1.4L10.8 12l6.1-5.6z"/></svg>
+              </button>
+              <span id="bg-carousel-label" class="bg-carousel-label">Video 1</span>
+              <button id="bg-carousel-next" class="carousel-arrow-btn" title="Sonraki" data-i18n-title="ui.next">
+                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="m8.5 19 7.5-7-7.5-7L7.1 6.4 13.2 12l-6.1 5.6z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="appearance-row">
+            <label for="background-dim-slider" data-i18n="appearance.bgDim">Arka Plan Karartma</label>
+            <input type="range" id="background-dim-slider" min="0" max="90" value="68" />
+          </div>
+
+          <div class="appearance-row">
+            <label data-i18n="appearance.bgMedia">Arka Plan Medyası</label>
+            <div class="appearance-row-actions">
+              <button id="change-background-btn" class="folder-btn" data-i18n="appearance.changeBg">Video/Fotoğraf Seç</button>
+              <button id="reset-background-btn" class="folder-btn" data-i18n="appearance.resetBg">Varsayılana Dön</button>
+            </div>
+          </div>
+
+          <label class="format-option">
+            <input type="checkbox" id="ui-sounds-toggle" />
+            <div><strong data-i18n="appearance.uiSounds.name">Arayüz Sesleri</strong><span data-i18n="appearance.uiSounds.desc">Öğelerin üzerine gelirken ve tıklarken kısa sesler çalar.</span></div>
+          </label>
+
+          <label class="format-option">
+            <input type="checkbox" id="chameleon-theme-toggle" />
+            <div><strong data-i18n="appearance.chameleonTheme.name">Albüm Kapağına Duyarlı Renkler</strong><span data-i18n="appearance.chameleonTheme.desc">Oynatılan şarkının kapak görselindeki canlı tonları arayüz vurgu rengine otomatik uygular.</span></div>
+          </label>
+
+          <label class="format-option">
+            <input type="checkbox" id="visualizer-toggle" />
+            <div><strong data-i18n="appearance.visualizer.name">Ses Reaktif Görselleştirici</strong><span data-i18n="appearance.visualizer.desc">Alt oynatıcı çubuğunda canlı müzik ritmine duyarlı görselleştirici dalgası.</span></div>
+          </label>
+
+          <div class="appearance-row" id="visualizer-style-row">
+            <label data-i18n="appearance.visualizerStyle.title">Görselleştirici Stili</label>
+            <select id="visualizer-style-select" class="folder-btn" style="padding: 6px 12px; font-size: 0.82rem;">
+              <option value="bars" data-i18n="appearance.visualizerStyle.bars">Spektrum Çubukları</option>
+              <option value="wave" data-i18n="appearance.visualizerStyle.wave">Akışkan Dalga</option>
+              <option value="circular" data-i18n="appearance.visualizerStyle.circular">Dairesel Radyal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" id="beat-stage-settings-panel" data-category="appearance" data-keywords="ritim sahnesi beat stage elektro gitar davul bas dj canli grup sahne bpm animasyon band drummer guitar">
+          <h3 data-i18n="beatStage.title">Ritim Sahnesi</h3>
+          <p class="settings-hint" data-i18n="beatStage.hint">Alt oynatıcı çubuğunda şarkının vuruşlarına, hızına (BPM) ve bölümlerine milisaniye senkronlu elektro gitar, davul, bas ve DJ performansı sergiler.</p>
+
+          <label class="format-option">
+            <input type="checkbox" id="beat-stage-enabled-toggle" checked />
+            <div><strong data-i18n="beatStage.enabled.name">Ritim Sahnesini Göster</strong><span data-i18n="beatStage.enabled.desc">Sol alt oynatıcı çubuğunda şarkının ritmine senkron canlı müzik grubunu çalıştırır.</span></div>
+          </label>
+
+          <label class="format-option">
+            <input type="checkbox" id="beat-stage-show-bpm-toggle" checked />
+            <div><strong data-i18n="beatStage.showBpm.name">Kompakt Sahnede BPM Göster</strong><span data-i18n="beatStage.showBpm.desc">Küçük sahne yuvasının sağ üst köşesinde anlık tempo (BPM) değerini gösterir.</span></div>
+          </label>
+
+          <div class="appearance-row">
+            <label for="beat-stage-style-select" data-i18n="beatStage.styleLabel">Sahne Kadrosu ve Stili</label>
+            <select id="beat-stage-style-select" class="folder-btn" style="padding: 6px 12px; font-size: 0.82rem;">
+              <option value="auto" data-i18n="beatStage.style.auto">Otomatik (Şarkıya Göre Kadro)</option>
+              <option value="rock" data-i18n="beatStage.style.rock">Rock / Metal (Elektro Gitar, Davul, Bas)</option>
+              <option value="electronic" data-i18n="beatStage.style.electronic">Elektronik (DJ Pikap, Synth, Davul)</option>
+              <option value="hiphop" data-i18n="beatStage.style.hiphop">Hip-Hop / 808 (DJ, Bas, Davul)</option>
+              <option value="acoustic" data-i18n="beatStage.style.acoustic">Akustik / Lo-Fi (Akustik Gitar, Cajon, Bas)</option>
+            </select>
+          </div>
+
+          <div class="appearance-row">
+            <label for="beat-stage-sensitivity-slider" data-i18n="beatStage.sensitivityLabel">Vuruş ve Ritim Hassasiyeti</label>
+            <input type="range" id="beat-stage-sensitivity-slider" min="0.5" max="1.5" step="0.05" value="1" />
+            <span id="beat-stage-sensitivity-value">1.00x</span>
+          </div>
+
+          <label class="format-option">
+            <input type="checkbox" id="beat-stage-ai-toggle" />
+            <div><strong data-i18n="beatStage.ai.name">Yapay Zekâ Enstrüman ve Tür Tespiti (İsteğe Bağlı)</strong><span data-i18n="beatStage.ai.desc">AudioSet modeliyle şarkıdaki gerçek enstrümanları tanır ve sahne kadrosunu otomatik kurar (~95 MB yerel model).</span></div>
+          </label>
+
+          <div class="beat-stage-ai-actions">
+            <button type="button" id="beat-stage-preload-ai-btn" class="folder-btn" data-i18n="beatStage.preloadAiBtn">AI Modelini İndir / Hazırla</button>
+            <button type="button" id="beat-stage-clear-cache-btn" class="folder-btn" data-i18n="beatStage.clearCacheBtn">Ritim Önbelleğini Temizle</button>
+            <span id="beat-stage-ai-status" class="beat-stage-status-note"></span>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="dil language turkce ingilizce turkish english arayuz macarca rusca hungarian russian magyar русский">
+          <h3 data-i18n="settings.language.title">Dil</h3>
+          <p class="settings-hint" data-i18n="settings.language.hint">Uygulama arayüzünün dilini değiştirir.</p>
+          <div class="format-options" id="language-options">
+            <label class="format-option">
+              <input type="radio" name="language" value="tr" />
+              <div><strong data-i18n="language.tr">Türkçe</strong></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="language" value="en" />
+              <div><strong data-i18n="language.en">English</strong></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="language" value="hu" />
+              <div><strong data-i18n="language.hu">Magyar</strong></div>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="language" value="ru" />
+              <div><strong data-i18n="language.ru">Русский</strong></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="ekstra ozellikler medya tuslari loudness normalizasyon sistem tepsisi tray baslangicta otomatik acilma oyun modu isim temizleyici gpu tasarrufu arka plan animasyon durdurma pencere ortusme yan ekran">
+          <h3 data-i18n="settings.extras.title">Ekstra Özellikler</h3>
+          <label class="format-option">
+            <input type="checkbox" id="lyrics-view-toggle" />
+            <div><strong data-i18n="extras.lyricsView.name">Şarkı Sözleri Sekmesi</strong><span data-i18n="extras.lyricsView.desc">Kenar çubuğunda senkron sözleri gösteren bir "Sözler" sekmesi ekler.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="media-keys-toggle" />
+            <div><strong data-i18n="extras.mediaKeys.name">Medya Tuşları</strong><span data-i18n="extras.mediaKeys.desc">Klavyendeki medya tuşlarıyla (ve boşluk/ok tuşlarıyla) çalmayı kontrol et.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="loudness-toggle" />
+            <div><strong data-i18n="extras.loudness.name">Ses Seviyesi Normalizasyonu</strong><span data-i18n="extras.loudness.desc">Yeni indirilen şarkıların ses seviyesini birbirine yaklaştırır, şarkılar arası ani ses zıplamasını azaltır.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="close-to-tray-toggle" />
+            <div><strong data-i18n="extras.closeToTray.name">Kapatınca Sistem Tepsisine Küçült</strong><span data-i18n="extras.closeToTray.desc">Kapat butonuna basınca program tamamen kapanmaz, sistem tepsisinde çalışmaya devam eder.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="single-instance-toggle" />
+            <div><strong data-i18n="extras.singleInstance.name">Birden Fazla Açılmayı Engelle</strong><span data-i18n="extras.singleInstance.desc">Programın birden fazla kopyasının açılmasını engeller; yeni açılan pencereler mevcut programa yönlendirilir.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="start-on-boot-toggle" />
+            <div><strong data-i18n="extras.startOnBoot.name">Başlangıçta Otomatik Açıl</strong><span data-i18n="extras.startOnBoot.desc">Windows açıldığında program arka planda başlar ve sistem tepsisinde 7/24 API komutlarını dinler.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="resume-playback-toggle" />
+            <div><strong data-i18n="extras.resume.name">Kaldığı Yerden Devam Et</strong><span data-i18n="extras.resume.desc">Program açıldığında en son dinlediğin şarkıyı kaldığın saniyeden yükler.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="game-mode-toggle" />
+            <div><strong data-i18n="extras.gameMode.name">Ultra Düşük Kaynaklı Oyun Modu</strong><span data-i18n="extras.gameMode.desc">Oyun oynarken arka plan videosunu ve görsel efektleri durdurarak CPU ve RAM kullanımını minimuma indirir.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="background-gpu-saver-toggle" checked />
+            <div><strong data-i18n="extras.backgroundGpuSaver.name">Akıllı Arka Plan GPU Tasarrufu</strong><span data-i18n="extras.backgroundGpuSaver.desc">Pencere başka bir uygulamanın arkasında kaldığında video ve animasyonları duraklatarak GPU tüketimini sıfırlar (Yan ekranda açıkken çalışmaya devam eder). Simge durumunda ve sistem tepsisindeyken bu ayardan bağımsız olarak her şey durur ve bellek boşaltılır; müzik çalmaya devam eder.</span></div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="smart-title-clean-toggle" checked />
+            <div><strong data-i18n="extras.smartTitleClean.name">Akıllı İsim Temizleyici</strong><span data-i18n="extras.smartTitleClean.desc">Yeni indirilen veya eklenen şarkı isimlerindeki [Official Video], (Lyrics), [4K Remastered] gibi gereksiz etiketleri temizler.</span></div>
+          </label>
+          <div class="media-sandbox-status-card" id="media-sandbox-status-card" style="display:flex; flex-direction:column; gap:8px; padding:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:600; font-size:13px; color:#42b8ff;" data-i18n="sandbox.title">Mini Medya Sandbox:</span>
+              <span id="sandbox-badge-status" style="padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600; background:rgba(66,184,255,0.2); color:#42b8ff;" data-i18n="sandbox.badgeActive">Aktif (İzole)</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px; opacity:0.85;">
+              <div><span data-i18n="sandbox.gpuLabel">Donanım Hızlandırma:</span> <strong id="sandbox-gpu-status" style="color:#2ecc71;" data-i18n="sandbox.gpuValue">GPU Aktif (Sıfır Kopyalama)</strong></div>
+              <div><span data-i18n="sandbox.videoLabel">Arka Plan Video:</span> <strong id="sandbox-video-throttle-status" style="color:#2ecc71;" data-i18n="sandbox.videoValue">Görünmezken 0 FPS</strong></div>
+              <div><span data-i18n="sandbox.poolLabel">Web Audio Düğüm Havuzu:</span> <strong id="sandbox-webaudio-pool-status" style="color:#2ecc71;" data-i18n="sandbox.poolValue">Aktif (Sıfır GC)</strong></div>
+              <div><span data-i18n="sandbox.blockedLabel">Engellenen İhlal:</span> <strong id="sandbox-blocked-count" style="color:#42b8ff;">0 adet</strong></div>
+            </div>
+          </div>
+          <div class="plugins-management-card" id="plugins-management-card" style="display:flex; flex-direction:column; gap:10px; padding:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong style="font-size:13px; color:#42b8ff;" data-i18n="plugins.title">Eklenti ve Mod Yöneticisi (Plugin Manager)</strong>
+                <p style="margin:2px 0 0; font-size:11px; opacity:0.8;" data-i18n="plugins.desc">Özel temalar, ekolayzer filtreleri, BPM sayacı ve topluluk eklentilerini kurup yönetin.</p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="plugins-install-btn" class="folder-btn" style="padding:4px 10px; font-size:11px;" data-i18n="plugins.installBtn">+ Eklenti Kur</button>
+                <button type="button" id="plugins-open-dir-btn" class="folder-btn" style="padding:4px 10px; font-size:11px;" data-i18n="plugins.openDirBtn">Klasörü Aç</button>
+              </div>
+            </div>
+            <div id="plugins-list-container" style="display:flex; flex-direction:column; gap:6px; margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="ai" data-keywords="canli soz tanima whisper ai yapay zeka bilinmeyen sarkilar sozler discord">
+          <h3 data-i18n="settings.liveLyrics.title">Canlı Söz Tanıma</h3>
+          <p class="settings-hint" data-i18n="settings.liveLyrics.hint">Sözleri bulunamayan şarkılarda, çalan sesi cihazında (internete göndermeden) anlık olarak dinleyip söylenen sözleri tahmin etmeye çalışır ve Discord durumunda gösterir. İşlemci kullanımını artırır; dizüstü bilgisayarlarda pil tüketimini ve ısınmayı belirgin biçimde yükseltebilir. Varsayılan olarak kapalıdır.</p>
+          <label class="format-option">
+            <input type="checkbox" id="live-lyrics-toggle" />
+            <div><strong data-i18n="settings.liveLyrics.name">Bilinmeyen Şarkılarda Canlı Söz Tanımayı Etkinleştir</strong><span data-i18n="settings.liveLyrics.desc">Yüksek işlemci/pil kullanımına neden olabilir. Yalnızca sözleri veritabanında bulunamayan şarkılarda devreye girer.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="yedekleme backup ice aktar disa aktar kutuphane calma listeleri geri yukle tek tikla tum ayarlar muzikler">
+          <h3 data-i18n="settings.backup.title">Tam Sistem ve Müzik Yedeği</h3>
+          <p class="settings-hint" data-i18n="settings.backup.hint">Kütüphaneni, indirilen tüm müziklerini, çalma listelerini, ses efektlerini, eklentilerini ve ayarlarını tek bir arşivde saklar. Yeni bilgisayara geçerken tek tıkla geri yükleyebilirsiniz.</p>
+          <div class="appearance-row-actions">
+            <button id="backup-export-btn" class="folder-btn" data-i18n="settings.backup.exportButton">Tek Tıkla Tam Yedek Al</button>
+            <button id="backup-import-btn" class="folder-btn" data-i18n="settings.backup.importButton">Tek Tıkla Yedeği Geri Yükle</button>
+          </div>
+          <div id="backup-status" class="reco-status" hidden></div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="guncelleme update otomatik guncelle auto update cloudflare r2 surum kontrol indir yukle">
+          <h3 data-i18n="settings.update.title">Otomatik Güncelleme (Cloudflare R2)</h3>
+          <p class="settings-hint" data-i18n="settings.update.hint">Cloudflare R2 küresel ağı üzerinden en yeni Neptune Music sürümlerini güvenle denetler ve yükler.</p>
+          <label class="format-option">
+            <input type="checkbox" id="auto-update-check-toggle" />
+            <div>
+              <strong data-i18n="settings.update.autoCheckName">Açılışta Güncellemeleri Otomatik Denetle</strong>
+              <span data-i18n="settings.update.autoCheckDesc">Uygulama açıldığında yeni bir sürüm olup olmadığını sessizce denetler.</span>
+            </div>
+          </label>
+          <label class="format-option">
+            <input type="checkbox" id="auto-update-download-toggle" />
+            <div>
+              <strong data-i18n="settings.update.autoDownloadName">Güncellemeleri Arka Planda Otomatik İndir</strong>
+              <span data-i18n="settings.update.autoDownloadDesc">Yeni bir sürüm çıktığında kurulum paketini Cloudflare R2'den arka planda indirir.</span>
+            </div>
+          </label>
+          <div class="appearance-row-actions">
+            <button id="check-update-btn" class="folder-btn" data-i18n="settings.update.checkButton">Şimdi Güncellemeleri Denetle</button>
+            <button id="install-update-btn" class="folder-btn primary-btn" data-i18n="settings.update.installButton" style="display: none;">Şimdi Güncelle ve Yeniden Başlat</button>
+          </div>
+          <div id="update-status-box" class="reco-status" hidden></div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="yt-dlp youtube indirme arac guncelleme download tool update github">
+          <h3 data-i18n="ytdlp.title">yt-dlp (YouTube indirme aracı)</h3>
+          <p class="settings-hint" data-i18n="ytdlp.hint">YouTube değiştikçe eski yt-dlp sürümleri aramayı, indirmeyi ve çalmayı bozabilir. Neptune en yeni sürümü yt-dlp'nin GitHub sayfasından indirir, SHA-256 ile doğrular ve uygulama güncellemesini beklemeden kullanır.</p>
+          <label class="format-option">
+            <input type="checkbox" id="ytdlp-auto-update-toggle" checked />
+            <div>
+              <strong data-i18n="ytdlp.autoName">yt-dlp'yi otomatik güncelle</strong>
+              <span data-i18n="ytdlp.autoDesc">Günde en fazla bir kez denetler, yalnızca daha yeni bir sürüm varsa indirir. Kapalıyken uygulamayla gelen sürüm kullanılır.</span>
+            </div>
+          </label>
+          <div class="appearance-row-actions">
+            <button id="ytdlp-check-btn" class="folder-btn" data-i18n="ytdlp.checkBtn">Şimdi Denetle</button>
+          </div>
+          <div id="ytdlp-state" class="reco-status" style="margin-bottom: 6px;" hidden></div>
+          <div id="ytdlp-status" class="reco-status" style="white-space: pre-line;" hidden></div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="ai" data-keywords="cift dilli sozler ceviriler translation hedef dil kaynak dil ai model">
+          <h3 data-i18n="settings.bilingual.title">Çift Dilli Sözler</h3>
+          <p class="settings-hint" data-i18n="settings.bilingual.hint">Sözlerin dili otomatik algılanır ve seçtiğin hedef dile çevrilir. Çeviriler şarkı ve hedef dil için ayrı ayrı saklanır. Yerel AI modelinin ilk kullanımda bir kere indirilmesi gerekir (~870MB).</p>
+          <label class="format-option">
+            <input type="checkbox" id="bilingual-lyrics-toggle" />
+            <div><strong data-i18n="settings.bilingual.name">Çift Dilli Sözleri Etkinleştir</strong><span data-i18n="settings.bilingual.desc">Her söz satırının altında diğer dildeki çevirisi de gösterilir.</span></div>
+          </label>
+          <div class="appearance-row">
+            <label for="bilingual-source-lang" data-i18n="settings.bilingual.sourceLang">Kaynak Dil</label>
+            <select id="bilingual-source-lang">
+              <option value="auto" data-i18n="settings.bilingual.auto">Otomatik Algıla</option>
+              <option value="tr" data-i18n="settings.bilingual.tr">Türkçe</option>
+              <option value="en" data-i18n="settings.bilingual.en">İngilizce</option>
+              <option value="de" data-i18n="langOpt.de">Almanca</option>
+              <option value="fr" data-i18n="langOpt.fr">Fransızca</option>
+              <option value="es" data-i18n="langOpt.es">İspanyolca</option>
+              <option value="it" data-i18n="langOpt.it">İtalyanca</option>
+              <option value="pt" data-i18n="langOpt.pt">Portekizce</option>
+              <option value="ru" data-i18n="langOpt.ru">Rusça</option>
+              <option value="ja" data-i18n="langOpt.ja">Japonca</option>
+              <option value="ko" data-i18n="langOpt.ko">Korece</option>
+              <option value="ar" data-i18n="langOpt.ar">Arapça</option>
+              <option value="nl" data-i18n="langOpt.nl">Felemenkçe</option>
+              <option value="pl" data-i18n="langOpt.pl">Lehçe</option>
+              <option value="uk" data-i18n="langOpt.uk">Ukraynaca</option>
+              <option value="zh" data-i18n="langOpt.zh">Çince (Basitleştirilmiş)</option>
+              <option value="hi" data-i18n="langOpt.hi">Hintçe</option>
+              <option value="id" data-i18n="langOpt.id">Endonezce</option>
+              <option value="sv" data-i18n="langOpt.sv">İsveççe</option>
+              <option value="el" data-i18n="langOpt.el">Yunanca</option>
+              <option value="hu">Macarca</option>
+            </select>
+          </div>
+          <div class="appearance-row">
+            <label for="bilingual-target-lang" data-i18n="settings.bilingual.targetLang">Hedef Dil</label>
+            <select id="bilingual-target-lang">
+              <option value="auto" data-i18n="settings.bilingual.autoTarget">Otomatik (Türkçeyse çevirme, değilse Türkçeye çevir)</option>
+              <option value="tr" data-i18n="settings.bilingual.tr">Türkçe</option>
+              <option value="en" data-i18n="settings.bilingual.en">İngilizce</option>
+              <option value="de" data-i18n="langOpt.de">Almanca</option>
+              <option value="fr" data-i18n="langOpt.fr">Fransızca</option>
+              <option value="es" data-i18n="langOpt.es">İspanyolca</option>
+              <option value="it" data-i18n="langOpt.it">İtalyanca</option>
+              <option value="pt" data-i18n="langOpt.pt">Portekizce</option>
+              <option value="ru" data-i18n="langOpt.ru">Rusça</option>
+              <option value="ja" data-i18n="langOpt.ja">Japonca</option>
+              <option value="ko" data-i18n="langOpt.ko">Korece</option>
+              <option value="ar" data-i18n="langOpt.ar">Arapça</option>
+              <option value="nl" data-i18n="langOpt.nl">Felemenkçe</option>
+              <option value="pl" data-i18n="langOpt.pl">Lehçe</option>
+              <option value="uk" data-i18n="langOpt.uk">Ukraynaca</option>
+              <option value="zh" data-i18n="langOpt.zh">Çince (Basitleştirilmiş)</option>
+              <option value="hi" data-i18n="langOpt.hi">Hintçe</option>
+              <option value="id" data-i18n="langOpt.id">Endonezce</option>
+              <option value="sv" data-i18n="langOpt.sv">İsveççe</option>
+              <option value="el" data-i18n="langOpt.el">Yunanca</option>
+              <option value="hu" data-i18n="langOpt.hu">Macarca</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="ai" data-keywords="sesli komutlar mikrofon whisper bas konus sarki kontrol ses">
+          <h3 data-i18n="settings.voiceCommands.title">Sesli Komutlar</h3>
+          <p class="settings-hint" data-i18n="settings.voiceCommands.hint">Etkinleştirilirse oynatıcı çubuğunda bir mikrofon düğmesi belirir; basılı tutup "sonraki şarkı", "sesi kıs" gibi komutlar söyleyerek uygulamayı kontrol edebilirsin. Ses, cihazda yerel olarak (internete gönderilmeden) tanınır; ilk kullanımda Whisper modelinin bir kereye mahsus indirilmesi gerekebilir.</p>
+          <label class="format-option">
+            <input type="checkbox" id="voice-commands-toggle" />
+            <div><strong data-i18n="settings.voiceCommands.name">Sesli Komutları Etkinleştir</strong><span data-i18n="settings.voiceCommands.desc">Oynatıcı çubuğuna bas-konuş mikrofon düğmesi ekler.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="ai" data-keywords="ai vokal enstruman ayirici stem karaoke altyapi acapella faz tersleme">
+          <h3 data-i18n="settings.aiStemSplitter.title">AI Vokal ve Enstrüman Ayırıcı</h3>
+          <p class="settings-hint" data-i18n="settings.aiStemSplitter.hint">Şarkıları yerel FFmpeg merkez faz ayrıştırma motoruyla vokal ve altyapı (karaoke) izlerine ayırır. Şarkı kartları menüsüne ayırma seçeneği ekler.</p>
+          <label class="format-option">
+            <input type="checkbox" id="ai-stem-splitter-toggle" />
+            <div><strong data-i18n="settings.aiStemSplitter.name">Stem Ayırıcıyı Etkinleştir</strong><span data-i18n="settings.aiStemSplitter.desc">Şarkıları vokal ve enstrümantal dosyalara ayrıştırma yeteneğini açar.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="beta modu deneysel tanilama ai model yonetimi depolama bakim">
+          <h3 data-i18n="settings.betaCenter.title">Beta Modu</h3>
+          <p class="settings-hint" data-i18n="settings.betaCenter.hint">Deneysel tanılama, AI model yönetimi, indirme geçmişi, depolama kullanımı ve kütüphane bakım araçlarını etkinleştirir.</p>
+          <label class="format-option">
+            <input type="checkbox" id="beta-center-toggle" />
+            <div><strong data-i18n="settings.betaCenter.name">Beta Modunu Etkinleştir</strong><span data-i18n="settings.betaCenter.desc">Kenar çubuğuna ve ayarlara deneysel "Beta Merkezi" özelliklerini ekler.</span></div>
+          </label>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="ai" data-keywords="kurulum rehberi ilk acilis sihirbaz ai gpu cpu model onboarding wizard">
+          <h3 data-i18n="settings.onboardingWizard.title">Yapay Zekâ Donanım ve Ekran Kartı (GPU) Rehberi</h3>
+          <p class="settings-hint" data-i18n="settings.onboardingWizard.hint">Yapay zekâ transkripsiyonu ve çeviriler için sisteminizdeki ekran kartını (en yüksek VRAM'li kart varsayılandır) ve model kalitesini podyum sihirbazında yapılandırın.</p>
+          <div style="margin-top: 10px;">
+            <button type="button" id="btn-reopen-onboarding-wizard" class="btn primary" style="padding: 9px 18px; font-size: 13px; font-weight: 700; border-radius: 10px; cursor: pointer;" data-i18n="settings.onboardingWizard.reopenBtn">Ekran Kartı ve Kurulum Sihirbazını Aç</button>
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="isvec cakisi swiss knife video indirme gif ses donusturucu medya araclari">
+          <h3 data-i18n="settings.swissKnife.title">İsveç Çakısı</h3>
+          <p class="settings-hint" data-i18n="settings.swissKnife.hint">Müzik kütüphanesiyle ilgisi olmayan, ek medya araçlarını (video indirme/sıkıştırma, GIF yapma, ses formatı çevirme ve daha fazlası) kenar çubuğuna ekler.</p>
+          <label class="format-option">
+            <input type="checkbox" id="swiss-knife-toggle" />
+            <div><strong data-i18n="settings.swissKnife.name">İsveç Çakısını Etkinleştir</strong><span data-i18n="settings.swissKnife.desc">Kenar çubuğuna deneysel bir "İsveç Çakısı" sekmesi ekler.</span></div>
+          </label>
+          <div class="appearance-row">
+            <label for="toolkit-icon-color-picker" data-i18n="settings.swissKnife.iconColor">Araç İkon Rengi</label>
+            <input type="color" id="toolkit-icon-color-picker" value="#42b8ff" />
+          </div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="kutuphane doktoru saglik denetimi bozuk dosya 0 bayt eksik sarki dosya kontrolu tamir">
+          <h3 data-i18n="settings.libraryDoctor.title">Kütüphane Doktoru</h3>
+          <p class="settings-hint" data-i18n="settings.libraryDoctor.hint">Müzik kütüphanesindeki silinmiş, taşınmış veya 0 bayt bozuk dosyaları denetler. Etkinleştirildiğinde haftada bir otomatik kontrol yapar veya dilediğin an manuel tarama başlatabilirsin.</p>
+          <label class="format-option">
+            <input type="checkbox" id="setting-library-doctor-toggle" />
+            <div><strong data-i18n="settings.libraryDoctor.name">Otomatik Haftalık Denetim</strong><span data-i18n="settings.libraryDoctor.desc">Uygulama açılışında haftada 1 kez kütüphane dosya bütünlüğünü arka planda kontrol eder.</span></div>
+          </label>
+          <div class="appearance-row" style="margin-top: 10px;">
+            <button id="btn-run-library-doctor" class="folder-btn" style="padding: 7px 16px; font-size: 0.84rem;" data-i18n="settings.libraryDoctor.scanBtn">Kütüphaneyi Şimdi Denetle</button>
+          </div>
+          <div id="library-doctor-result-card" class="library-doctor-result-card" hidden style="margin-top: 12px;"></div>
+        </div>
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="yerel api rest api port erisim anahtari token yerel baglanti">
+          <h3 data-i18n="settings.localApi.title">Yerel API</h3>
+          <p class="settings-hint" data-i18n="settings.localApi.hint">Başka programların (script, akış paneli, web arayüzü vb.) Neptune Music'i kontrol etmesine izin verir. Sunucu yalnızca bu bilgisayardan (127.0.0.1) erişilebilir, ağa açılmaz.</p>
+          <label class="format-option">
+            <input type="checkbox" id="local-api-toggle" />
+            <div><strong data-i18n="settings.localApi.name">Yerel API'yi Etkinleştir</strong><span data-i18n="settings.localApi.desc">Oynatma kontrolü, kütüphane, çalma listeleri, Discord ayarları ve daha fazlası için bir REST API açar.</span></div>
+          </label>
+          <div class="appearance-row">
+            <label for="local-api-port" data-i18n="settings.localApi.port">Port</label>
+            <input type="number" id="local-api-port" min="1" max="65535" step="1" value="1437" />
+          </div>
+          <label class="format-option">
+            <input type="checkbox" id="local-api-token-toggle" />
+            <div><strong data-i18n="settings.localApi.requireToken">Erişim Anahtarı Zorunlu</strong><span data-i18n="settings.localApi.requireTokenDesc">Kapatırsan bu bilgisayardaki her program (ve açık her web sayfası) API'yi anahtarsız kullanabilir.</span></div>
+          </label>
+          <div class="appearance-row">
+            <label data-i18n="settings.localApi.token">Erişim Anahtarı</label>
+            <input type="text" id="local-api-token" readonly />
+          </div>
+          <div class="appearance-row-actions">
+            <button id="local-api-copy-btn" class="folder-btn" data-i18n="settings.localApi.copy">Anahtarı Kopyala</button>
+            <button id="local-api-regen-btn" class="folder-btn" data-i18n="settings.localApi.regenerate">Yeni Anahtar Üret</button>
+          </div>
+          <div id="local-api-status" class="settings-hint"></div>
+        </div>
+
+
+        <div class="settings-panel settings-section" data-category="system" data-keywords="kisayol tuslari hotkeys klavye tus kombinasyonlari medya kontrolleri">
+          <h3 data-i18n="settings.shortcuts.title">Kısayol Tuşları</h3>
+          <p class="settings-hint" data-i18n="settings.shortcuts.hint">Bir kısayolu değiştirmek için "Değiştir"e basıp yeni tuşa bas. Kapat ile kısayolu devre dışı bırakabilirsin.</p>
+          <div id="shortcuts-list" class="shortcuts-list"></div>
+        </div>
+
+        <div class="settings-legal-notice" style="margin-top: 24px; padding: 16px 20px; background: rgba(18, 22, 34, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; font-size: 12px; line-height: 1.6; color: #8c9ba5;">
+          <h4 style="margin: 0 0 8px 0; font-size: 13px; color: #d0d7de; font-weight: 600;" data-i18n="legal.title">Yasal Bilgilendirme ve Hukuki Sorumluluk Reddi</h4>
+          <p style="margin: 0 0 8px 0;" data-i18n="legal.p1"><strong>Bağımsızlık Beyanı:</strong> Neptune Music açık kaynaklı, bağımsız bir masaüstü yazılımıdır. <strong>Spotify AB</strong>, <strong>YouTube LLC</strong>, <strong>Google LLC</strong>, <strong>Alphabet Inc.</strong> veya <strong>Discord Inc.</strong> ile hiçbir resmi, kurumsal, ticari bağı veya sponsorluğu yoktur. İlgili tüm ticari markalar kendi hak sahiplerinin mülkiyetindedir.</p>
+          <p style="margin: 0 0 8px 0;" data-i18n="legal.p2"><strong>İçerik Barındırmama:</strong> Neptune Music sunucularında veya altyapısında hiçbir telif hakkı içeren müzik, video veya medya içeriği barındırılmaz, depolanmaz ve dağıtılmaz. Medya erişimi tamamen kullanıcının kendi yerel diskindeki dosyalardan ya da istemci tarafındaki açık kaynaklı araçlardan sağlanır.</p>
+          <p style="margin: 0;" data-i18n="legal.p3"><strong>Münhasır Son Kullanıcı Sorumluluğu:</strong> Bu yazılım aracılığıyla dinlenen, aranan veya indirilen içeriklerin telif haklarına, yürürlükteki mevzuata ve platform kullanım şartlarına uygunluğunun tüm hukuki ve cezai sorumluluğu münhasıran son kullanıcıya aittir. Geliştiriciler her türlü hak talebinden, tazminattan ve sorumluluktan tamamen muaftır.</p>
+        </div>
+      </section>
+
+      <section class="content" id="view-lyrics" hidden>
+        <div class="view-header">
+          <div class="lyrics-header-left">
+            <h2 data-i18n="lyrics.title">Şarkı Sözleri</h2>
+            <button id="lyrics-tools-toggle-btn" class="folder-btn lyrics-tools-toggle-btn" title="Söz Araçları ve Ayarları" data-i18n-title="lyrics.toolsTitle">
+              <span data-i18n="lyrics.toolsBtn">Söz Araçları</span>
+              <svg class="chevron-icon" viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="view-header-actions">
+            <div class="lyrics-translation-quickbar">
+              <span class="lyrics-trans-label" data-i18n="lyrics.translation">Çeviri:</span>
+              <select id="lyrics-quick-target-lang" class="lyrics-tool-select" title="Çeviri Hedef Dili" data-i18n-title="lyrics.targetLangTitle">
+                <option value="auto" data-i18n="lyrics.autoLang">Otomatik</option>
+                <option value="tr" data-i18n="settings.bilingual.tr">Türkçe</option>
+                <option value="en" data-i18n="settings.bilingual.en">İngilizce</option>
+                <option value="hu" data-i18n="langOpt.hu">Macarca</option>
+                <option value="ru" data-i18n="langOpt.ru">Rusça</option>
+                <option value="de" data-i18n="langOpt.de">Almanca</option>
+                <option value="fr" data-i18n="langOpt.fr">Fransızca</option>
+                <option value="es" data-i18n="langOpt.es">İspanyolca</option>
+                <option value="it" data-i18n="langOpt.it">İtalyanca</option>
+                <option value="ja" data-i18n="langOpt.ja">Japonca</option>
+                <option value="ko" data-i18n="langOpt.ko">Korece</option>
+                <option value="zh" data-i18n="langOpt.zhShort">Çince</option>
+                <option value="ar" data-i18n="langOpt.ar">Arapça</option>
+              </select>
+              <button id="lyrics-retranslate-btn" class="folder-btn lyrics-retranslate-btn" title="Çeviriyi Yeniden Yap / Tekrar Çevir" data-i18n-title="lyrics.retranslateTitle">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                <span data-i18n="lyrics.retranslate">Tekrar Çevir</span>
+              </button>
+            </div>
+            <button id="lyrics-fetch-online-btn" class="folder-btn lyrics-fetch-online-btn" title="Şarkı sözlerini internetten (LRCLIB / NetEase) sıfırdan arayıp ekrana getirir" data-i18n-title="lyrics.fetchOnlineTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="lyrics.fetchOnlineBtn">İnternetten Tekrar Çek</span>
+            </button>
+            <button id="lyrics-quick-ai-btn" class="folder-btn lyrics-quick-ai-btn" title="Yapay zeka (Whisper) ile şarkı sesini analiz edip altyazıları ve sözleri çıkarır" data-i18n-title="lyrics.quickAiTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span data-i18n="lyrics.quickAiBtn">AI ile Altyazıları Al</span>
+            </button>
+            <button id="lyrics-delete-btn" class="folder-btn lyrics-delete-btn" title="Bu şarkının sözlerini ve önbelleğini tamamen siler" data-i18n-title="lyrics.deleteTitle" style="color: #f87171; border-color: rgba(248, 113, 113, 0.35);">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              <span data-i18n="lyrics.deleteBtn">Sözleri Sil</span>
+            </button>
+            <button id="lyrics-sync-editor-btn" class="folder-btn" title="LRC Şarkı Sözü Zamanlayıcı ve Düzenleyici" data-i18n-title="lyrics.lrcTimerTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="lyrics.lrcTimerBtn">LRC Zamanlayıcı</span>
+            </button>
+            <button id="lyrics-export-lrc-btn" class="folder-btn" data-i18n="lyrics.exportLrc" hidden>.lrc İndir</button>
+            <button id="lyrics-export-txt-btn" class="folder-btn" data-i18n="lyrics.exportTxt" hidden>.txt İndir</button>
+          </div>
+        </div>
+
+        <div id="lyrics-tools-panel" class="lyrics-tools-panel" hidden>
+          <div class="lyrics-tools-content">
+            <button id="lyrics-tools-editor-btn" class="lyrics-tool-btn" title="Sözleri canlı boşluk tuşu veya hassas tabloyla zamanlayın" data-i18n-title="lyrics.lrcStudioTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="linejoin"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span data-i18n="lyrics.lrcStudioBtn">LRC Stüdyo Editörü</span>
+            </button>
+            <button id="lyrics-delete-cache-btn" class="lyrics-tool-btn btn-danger" title="Mevcut şarkının önbelleğe alınmış ve kaydedilmiş sözlerini temizler" data-i18n-title="lyrics.deleteCacheTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              <span data-i18n="lyrics.deleteCacheBtn">Sözleri Sil</span>
+            </button>
+            <button id="lyrics-refetch-online-btn" class="lyrics-tool-btn" title="İnternetten sözleri baştan arar" data-i18n-title="lyrics.refetchOnlineTitle">
+              <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+              <span data-i18n="lyrics.refetchOnlineBtn">İnternetten Baştan Ara</span>
+            </button>
+            <div class="lyrics-translation-tool-group">
+              <span class="lyrics-tool-label" data-i18n="lyrics.translationLangLabel">Çeviri Dili:</span>
+              <select id="lyrics-tools-target-lang-select" class="lyrics-tool-select">
+                <option value="auto" data-i18n="lyrics.autoLang">Otomatik</option>
+                <option value="tr" data-i18n="settings.bilingual.tr">Türkçe</option>
+                <option value="en" data-i18n="settings.bilingual.en">İngilizce</option>
+                <option value="hu" data-i18n="langOpt.hu">Macarca</option>
+                <option value="ru" data-i18n="langOpt.ru">Rusça</option>
+                <option value="de" data-i18n="langOpt.de">Almanca</option>
+                <option value="fr" data-i18n="langOpt.fr">Fransızca</option>
+                <option value="es" data-i18n="langOpt.es">İspanyolca</option>
+                <option value="it" data-i18n="langOpt.it">İtalyanca</option>
+                <option value="ja" data-i18n="langOpt.ja">Japonca</option>
+                <option value="ko" data-i18n="langOpt.ko">Korece</option>
+                <option value="zh" data-i18n="langOpt.zhShort">Çince</option>
+                <option value="ar" data-i18n="langOpt.ar">Arapça</option>
+              </select>
+              <button id="lyrics-tools-retranslate-btn" class="lyrics-tool-btn" title="Önbelleği sıfırlayıp seçilen dilde baştan çevirir" data-i18n-title="lyrics.retranslateTitle">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                <span data-i18n="lyrics.retranslate">Tekrar Çevir</span>
+              </button>
+            </div>
+            <div class="lyrics-ai-section">
+              <span class="lyrics-tool-label" data-i18n="lyrics.aiModelLabel">AI Modeli:</span>
+              <select id="lyrics-ai-model-select" class="lyrics-tool-select">
+                <option value="base" data-i18n="lyrics.aiModelBase">Base (Hızlı)</option>
+                <option value="large-v3-turbo" data-i18n="lyrics.aiModelTurbo" selected>Turbo (Dengeli)</option>
+                <option value="large-v3" data-i18n="lyrics.aiModelLarge">Large v3 (Detaylı)</option>
+              </select>
+              <button id="lyrics-ai-retranscribe-btn" class="lyrics-tool-btn btn-primary" title="Seçilen AI modeliyle şarkı sesini analiz edip sözleri yeniden çıkartır" data-i18n-title="lyrics.aiExtractTitle">
+                <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm5.3 6a.75.75 0 0 0-.75.75A4.55 4.55 0 0 1 12 13a4.55 4.55 0 0 1-4.55-4.25.75.75 0 1 0-1.5.1A6.05 6.05 0 0 0 11.25 14.5v2.25H9.5a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5h-1.75V14.5A6.05 6.05 0 0 0 18.05 8.85a.75.75 0 0 0-.75-.85z"/></svg>
+                <span data-i18n="lyrics.aiExtractBtn">AI ile Çıkart</span>
+              </button>
+              <button id="lyrics-tools-fetch-online-btn" class="lyrics-tool-btn btn-secondary lyrics-fetch-online-action" title="Şarkı sözlerini internetten (LRCLIB / NetEase) sıfırdan arayıp ekrana getirir" data-i18n-title="lyrics.fetchOnlineTitle">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-i18n="lyrics.fetchOnlineBtn">İnternetten Tekrar Çek</span>
+              </button>
+              <button id="lyrics-tools-delete-btn" class="lyrics-tool-btn btn-danger lyrics-delete-action" title="Bu şarkının sözlerini ve önbelleğini tamamen siler" data-i18n-title="lyrics.deleteTitle" style="color: #f87171; border-color: rgba(248, 113, 113, 0.35);">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                <span data-i18n="lyrics.deleteBtn">Sözleri Sil</span>
+              </button>
+            </div>
+            <div class="lyrics-sync-offset-group" style="display: inline-flex; align-items: center; gap: 6px;">
+              <span class="lyrics-tool-label" data-i18n="lyrics.syncLabel">Senkron:</span>
+              <button id="lyrics-offset-minus1s-btn" class="lyrics-tool-btn" type="button" title="Sözler erken geliyorsa 0.25 saniye geciktir" data-i18n-title="lyrics.syncDelayTitle">-1s</button>
+              <button id="lyrics-offset-minus-btn" class="lyrics-tool-btn" type="button" title="Sözler erken geliyorsa 0.25 saniye geciktir" data-i18n-title="lyrics.syncDelayTitle">-0.25s</button>
+              <span id="lyrics-offset-value" style="font-size: 12px; font-weight: 700; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums;">0.00s</span>
+              <button id="lyrics-offset-plus-btn" class="lyrics-tool-btn" type="button" title="Sözler geç geliyorsa 0.25 saniye öne al" data-i18n-title="lyrics.syncAdvanceTitle">+0.25s</button>
+              <button id="lyrics-offset-plus1s-btn" class="lyrics-tool-btn" type="button" title="Sözler geç geliyorsa 0.25 saniye öne al" data-i18n-title="lyrics.syncAdvanceTitle">+1s</button>
+              <button id="lyrics-offset-reset-btn" class="lyrics-tool-btn" type="button" data-i18n="lyrics.syncResetBtn">Sıfırla</button>
+            </div>
+          </div>
+          <div id="lyrics-tools-feedback" class="lyrics-tools-feedback" hidden></div>
+        </div>
+        <div id="lyrics-status" class="reco-status" data-i18n="lyrics.noTrack">Çalan bir şarkı yok.</div>
+        <div id="lyrics-ai-progress-wrap" class="lyrics-ai-progress-wrap" hidden style="max-width: 500px; margin: 12px auto; padding: 12px 18px; background: rgba(14, 25, 44, 0.75); border: 1px solid rgba(66, 184, 255, 0.35); border-radius: 12px; backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #e0f2fe;">
+            <span id="lyrics-ai-progress-label" data-i18n="lyrics.aiAnalyzing">Yapay Zekâ ile Sözler Çözümleniyor...</span>
+            <span id="lyrics-ai-progress-pct" style="color: #38bdf8; font-weight: 800; font-variant-numeric: tabular-nums;">%0</span>
+          </div>
+          <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+            <div id="lyrics-ai-progress-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); border-radius: 999px; transition: width 0.25s ease;"></div>
+          </div>
+        </div>
+        <div id="lyrics-empty-ai-box" class="lyrics-empty-ai-box" hidden style="margin: 24px auto; text-align: center; max-width: 520px; padding: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+          <p id="lyrics-empty-ai-msg" style="color: rgba(255,255,255,0.75); font-size: 14px; margin-bottom: 14px; line-height: 1.5;" data-i18n="lyrics.emptyAiMsg">Bu şarkı için çevrimiçi söz bulunamadı. İstersen yapay zekayı kullanarak doğrudan ses dosyasından altyazıları çıkarabilirsin.</p>
+          <div style="display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap;">
+            <button id="lyrics-empty-ai-btn" class="folder-btn primary" style="background: var(--accent, #42b8ff); color: #0b0d10; font-weight: 600; padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 13px;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span data-i18n="lyrics.emptyAiBtn">AI ile Altyazıları Al</span>
+            </button>
+            <button id="lyrics-empty-online-btn" class="folder-btn secondary" style="background: rgba(255,255,255,0.08); color: #fff; font-weight: 600; padding: 9px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 13px;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="lyrics.emptyOnlineBtn">İnternetten Söz Getir</span>
+            </button>
+          </div>
+        </div>
+        <div class="lyrics-stage">
+          <div id="lyrics-bg" class="lyrics-bg"></div>
+          <div class="lyrics-side">
+            <img id="lyrics-cover" class="lyrics-cover" alt="" draggable="false" />
+            <div id="lyrics-side-title" class="lyrics-side-title"></div>
+            <div id="lyrics-side-artist" class="lyrics-side-artist"></div>
+          </div>
+          <div id="lyrics-scroll" class="lyrics-scroll">
+            <div id="lyrics-lines" class="lyrics-lines"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="queue-panel" class="queue-panel" hidden>
+    <div class="queue-panel-header">
+      <div class="queue-header-title-wrap">
+        <h3 data-i18n="queue.title">Sıradaki</h3>
+        <span id="queue-stats-badge" class="queue-stats-badge">0 şarkı</span>
+      </div>
+      <div class="queue-header-actions">
+        <button id="queue-save-playlist-btn" class="queue-header-action-btn" title="Kuyruğu Çalma Listesi Olarak Kaydet" data-i18n-title="queue.savePlaylistTitle">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
+        <button id="queue-clear-btn" class="queue-header-action-btn" title="Kuyruğu Temizle" data-i18n-title="queue.clearTitle">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+        <button id="queue-close-btn" class="carousel-arrow-btn" title="Kapat" data-i18n-title="ui.close">✕</button>
+      </div>
+    </div>
+    <div class="queue-search-bar">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="queue-search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="queue-search-input" class="queue-search-input" placeholder="Kuyrukta ara veya şarkı ekle..." data-i18n-placeholder="queue.searchPlaceholder" />
+    </div>
+    <div id="queue-search-suggestions" class="queue-search-suggestions" hidden></div>
+    <div id="queue-list" class="queue-list"></div>
+    <div id="queue-empty" class="empty-state" hidden data-i18n="queue.empty">Sırada başka şarkı yok.</div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <footer class="player-bar">
+    <canvas id="audio-visualizer-canvas" class="audio-visualizer-canvas"></canvas>
+    <div class="player-track-info">
+      <img id="player-cover" alt="" class="player-cover" draggable="false" />
+      <div class="player-text">
+        <div id="player-title" class="player-title" data-i18n="player.noTrack">Çalan şarkı yok</div>
+        <div id="player-artist" class="player-artist">—</div>
+      </div>
+    </div>
+
+    <div id="beat-stage-slot" class="beat-stage-slot" role="button" tabindex="0" aria-expanded="false" title="Ritim Sahnesi — Genişletilmiş konser sahnesi için tıkla" data-i18n-title="beatStage.slotTitle">
+      <canvas id="beat-stage-compact-canvas" class="beat-stage-compact-canvas" width="152" height="52"></canvas>
+      <span id="beat-stage-bpm-badge" class="beat-stage-bpm-badge">— BPM</span>
+    </div>
+
+    <div class="player-controls">
+      <div class="control-buttons">
+        <button id="shuffle-btn" title="Karışık Çal" data-i18n-title="player.shuffleTitle" class="toggle-btn">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04z"/></svg>
+        </button>
+        <button id="prev-btn" title="Önceki" data-i18n-title="player.prevTitle">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 6h2v12H6z"/><path fill="currentColor" d="M18 6 9 12l9 6z"/></svg>
+        </button>
+        <button id="play-btn" title="Oynat/Durdur" data-i18n-title="player.playTitle">
+          <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="next-btn" title="Sonraki" data-i18n-title="player.nextTitle">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M16 6h2v12h-2z"/><path fill="currentColor" d="M6 6l9 6-9 6z"/></svg>
+        </button>
+        <button id="repeat-btn" title="Tekrar" data-i18n-title="player.repeatTitle" class="toggle-btn">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>
+          <span id="repeat-one-badge" class="repeat-one-badge" hidden>1</span>
+        </button>
+        <button id="mode-8d-btn" title="8D Ses" data-i18n-title="player.8dTitle" class="toggle-btn">8D</button>
+        <button id="ab-loop-btn" title="A-B Bölüm Döngüsü" data-i18n-title="player.abLoopTitle" class="toggle-btn" style="font-size: 11px; font-weight: 700; min-width: 34px;">A-B</button>
+        <div class="playback-speed-wrap" title="Oynatma hızı">
+          <button id="playback-speed-down" class="speed-arrow" aria-label="Hızı azalt">‹</button>
+          <output id="playback-speed-value" aria-live="polite">1×</output>
+          <button id="playback-speed-up" class="speed-arrow" aria-label="Hızı artır">›</button>
+          <button id="playback-speed-ai" class="speed-ai" title="Akıllı hız önerisini uygula" hidden>AI</button>
+        </div>
+      </div>
+      <div class="seek-row">
+        <span id="current-time">0:00</span>
+        <div class="seek-track-wrap">
+          <canvas id="waveform-canvas" class="waveform-canvas"></canvas>
+          <input id="seek-bar" type="range" min="0" max="100" value="0" />
+        </div>
+        <span id="duration-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-row">
+      <div class="player-toggles">
+        <button id="queue-toggle-btn" title="Sıradaki" data-i18n-title="queue.title" class="toggle-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 6h13v2H3zm0 5h13v2H3zm0 5h9v2H3zM19 6v8.18a3 3 0 1 0 2 2.82V8h2V6z"/></svg>
+        </button>
+        <button id="mini-player-btn" title="Mini Oynatıcı" data-i18n-title="miniPlayer.title" class="toggle-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 4h16v10H4zm2 12h6v2H6z"/></svg>
+        </button>
+        <button id="karaoke-btn" title="Karaoke Görünümü" data-i18n-title="karaoke.title" class="toggle-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 9h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg>
+        </button>
+        <button id="voice-command-btn" title="Basılı Tut, Konuş" data-i18n-title="voice.title" class="toggle-btn" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+        </button>
+      </div>
+      <div class="volume-controls">
+        <button id="mute-btn" title="Sesi Kapat" data-i18n-title="mute.title" class="toggle-btn">
+          <svg id="volume-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="vol-cone" d="M3.5 9.5v5h3.8l4.7 4.2V5.3L7.3 9.5H3.5z"/><path class="vol-wave vol-wave-1" d="M13.8 10.2c.6.5 1 1.1 1 1.8s-.4 1.3-1 1.8"/><path class="vol-wave vol-wave-2" d="M16.8 8c1.3 1.1 2.1 2.5 2.1 4s-.8 2.9-2.1 4"/><path class="vol-wave vol-wave-3" d="M19.8 5.8c2 1.8 3.2 3.9 3.2 6.2s-1.2 4.4-3.2 6.2"/><g class="vol-zero-mark" aria-hidden="true"><line x1="15.5" y1="9.5" x2="20.5" y2="14.5"/><line x1="20.5" y1="9.5" x2="15.5" y2="14.5"/></g><g class="vol-max-arrows" aria-hidden="true"><path class="vol-arrow vol-arrow-1" d="M13.5 9.5l2.2 2.5-2.2 2.5"/><path class="vol-arrow vol-arrow-2" d="M16.5 9.5l2.2 2.5-2.2 2.5"/><path class="vol-arrow vol-arrow-3" d="M19.5 9.5l2.2 2.5-2.2 2.5"/></g></svg>
+          <svg id="mute-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M3.5 9.5v5h3.8l4.7 4.2V5.3L7.3 9.5H3.5z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
+        </button>
+        <div class="volume-bar-wrapper">
+          <input id="volume-bar" type="range" min="0" max="100" value="80" />
+          <div class="volume-track-arrows-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div id="discord-watermark" class="discord-watermark" title="Panoya kopyalamak için tıklayın" data-i18n-title="ui.copyToClipboard">discord.gg/6dAdB9UCun</div>
+  </footer>
+
+  <audio id="audio-el"></audio>
+
+  <div id="context-menu" class="context-menu" hidden></div>
+
+  <div id="ear-time-overlay" class="modal-overlay" hidden>
+    <div class="modal-box ear-time-box">
+      <div class="ear-time-header">
+        <h3 data-i18n="earTime.title">Kulak Süresi</h3>
+        <button id="ear-time-close-btn" class="titlebar-btn" title="Kapat" data-i18n-title="ui.close">
+          <svg viewBox="0 0 12 12" width="11" height="11"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+      <div class="ear-time-grid">
+        <div class="ear-time-stat">
+          <span class="ear-time-value" id="ear-time-today">0dk</span>
+          <span class="ear-time-label" data-i18n="earTime.today">Bugün</span>
+        </div>
+        <div class="ear-time-stat">
+          <span class="ear-time-value" id="ear-time-week">0dk</span>
+          <span class="ear-time-label" data-i18n="earTime.week">Bu Hafta</span>
+        </div>
+        <div class="ear-time-stat">
+          <span class="ear-time-value" id="ear-time-month">0dk</span>
+          <span class="ear-time-label" data-i18n="earTime.month">Bu Ay</span>
+        </div>
+        <div class="ear-time-stat">
+          <span class="ear-time-value" id="ear-time-total">0dk</span>
+          <span class="ear-time-label" data-i18n="earTime.total">Toplam</span>
+        </div>
+      </div>
+      <div class="ear-time-list">
+        <div class="ear-time-row">
+          <span data-i18n="earTime.songCount">Dinlenen Şarkı Sayısı</span>
+          <strong id="ear-time-songcount">0</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.avgLength">Ortalama Dinleme Süresi</span>
+          <strong id="ear-time-avg">0sn</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.topFormat">En Çok Kullanılan Format</span>
+          <strong id="ear-time-format">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.topEightD">En Sevilen 8D Stili</span>
+          <strong id="ear-time-eightd">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.topTrack">En Çok Dinlenen Şarkı</span>
+          <strong id="ear-time-toptrack">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.topArtist">En Çok Dinlenen Sanatçı</span>
+          <strong id="ear-time-topartist">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span style="color:#42b8ff; font-weight:600;" data-i18n="earTime.topFx">En Çok Kullanılan FX</span>
+          <strong id="ear-time-topfx" style="color:#42b8ff;">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.avgSpeed">Ortalama Çalma Hızı (Tempo)</span>
+          <strong id="ear-time-speed">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.topEq">En Çok Tercih Edilen Ekolayzer</span>
+          <strong id="ear-time-eq">—</strong>
+        </div>
+        <div class="ear-time-row">
+          <span data-i18n="earTime.eightDRatio">8D Dinleme Oranı</span>
+          <strong id="ear-time-eightd-pct">—</strong>
+        </div>
+      </div>
+      <div class="ear-time-fx-section" style="margin-top:16px;">
+        <h4 style="font-size:13px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;" data-i18n="earTime.fxBreakdownTitle">Ses Efektleri & Hız Analizi</h4>
+        <div id="ear-time-fx-breakdown" class="ear-time-fx-breakdown" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+      <div class="ear-time-top10">
+        <h4 data-i18n="earTime.top10">En Çok Dinlenen 10 Şarkı</h4>
+        <div id="ear-time-top10-list" class="ear-time-top10-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="karaoke-overlay" class="karaoke-overlay" hidden>
+    <div id="karaoke-bg" class="karaoke-bg"></div>
+    <canvas id="karaoke-visualizer" class="karaoke-visualizer"></canvas>
+    <button id="karaoke-close-btn" class="titlebar-btn karaoke-close-btn" title="Kapat" data-i18n-title="ui.close">
+      <svg viewBox="0 0 12 12" width="14" height="14"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+    <div class="karaoke-content">
+      <img id="karaoke-cover" class="karaoke-cover" alt="" draggable="false" />
+      <div id="karaoke-title" class="karaoke-title"></div>
+      <div id="karaoke-artist" class="karaoke-artist"></div>
+      <div class="karaoke-lyrics">
+        <div id="karaoke-line-prev" class="karaoke-line karaoke-line-side"></div>
+        <div id="karaoke-line-current" class="karaoke-line karaoke-line-active"></div>
+        <div id="karaoke-line-next" class="karaoke-line karaoke-line-side"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <div id="modal-message" class="modal-message"></div>
+      <input id="modal-input" type="text" class="modal-input" hidden />
+      <div class="modal-actions">
+        <button id="modal-copy-btn" class="folder-btn" hidden style="margin-right: auto;" data-i18n="modal.copy">Metni Kopyala</button>
+        <button id="modal-cancel-btn" class="folder-btn"></button>
+        <button id="modal-confirm-btn" class="folder-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gelişmiş İlk Açılış Kurulum Rehberi (Onboarding & AI Setup Wizard) -->
+  <div class="onboarding-wizard-overlay" id="neptune-onboarding-wizard" hidden>
+    <div class="wizard-bg-aurora wizard-bg-aurora-1"></div>
+    <div class="wizard-bg-aurora wizard-bg-aurora-2"></div>
+
+    <div class="wizard-container">
+      <div class="wizard-header">
+        <div class="wizard-badge" id="wizard-badge-step">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg>
+          <span id="wizard-step-label">Adım 1 / 4 - Donanım Hızlandırma</span>
+        </div>
+        <h2 class="wizard-title" id="wizard-title">Yapay Zekâ ve Donanım Motoru</h2>
+        <p class="wizard-subtitle" id="wizard-subtitle">Neptune, şarkı sözü transkripsiyonu ve çevirilerini bilgisayarınızda yerel ve çevrimdışı yürütür. Donanımınıza en uygun çalışma modunu seçin.</p>
+        
+        <div class="wizard-steps-indicator" id="wizard-steps-indicator">
+          <div class="wizard-step-dot is-active" data-step="0"></div>
+          <div class="wizard-step-dot" data-step="1"></div>
+          <div class="wizard-step-dot" data-step="2"></div>
+          <div class="wizard-step-dot" data-step="3"></div>
+        </div>
+      </div>
+
+      <!-- 3'lü Merkez Podyum Kart Sahnesi -->
+      <div class="wizard-podium" id="wizard-podium">
+        <!-- JS dinamik olarak 3 kartı doldurur: Sol yan kart, Orta ÖNERİLEN kart (büyük), Sağ yan kart -->
+      </div>
+
+      <!-- Ek Seçenek Kutusu (Adım 2'de model ön yükleme) -->
+      <label class="wizard-extra-option" id="wizard-extra-option-wrap" style="display: none;">
+        <input type="checkbox" id="wizard-extra-preload-check" checked />
+        <span id="wizard-extra-preload-label">Önerilen modelleri hemen arka planda hazırla (İlk çalmada gecikmesiz başlar)</span>
+      </label>
+
+      <!-- Alt Eylemler -->
+      <div class="wizard-actions">
+        <button type="button" class="wizard-btn secondary" id="wizard-prev-btn" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          Geri
+        </button>
+
+        <button type="button" class="wizard-btn skip" id="wizard-skip-btn">
+          Varsayılanlarla Hızlı Başla
+        </button>
+
+        <button type="button" class="wizard-btn primary" id="wizard-next-btn">
+          Devam Et
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Açılışta Giriş Yapma Modalı -->
+  <div class="startup-modal-overlay" id="startup-login-modal" hidden>
+    <div class="startup-modal-box">
+      <div class="startup-modal-header">
+        <svg viewBox="0 0 24 24" class="discord-logo-icon"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <h3 data-i18n="startup.welcomeTitle">Neptune Music'e Hoş Geldiniz</h3>
+      </div>
+      <p class="startup-modal-desc" data-i18n="startup.welcomeDesc">Discord hesabınızı bağlayarak profil resminizi, banner'ınızı ve biyografinizi Neptune Music içerisinde sergileyebilir, paylaştığınız çalma listelerinde adınızı yazar olarak gösterebilirsiniz.</p>
+      <div class="startup-server-warning">
+        <span data-i18n="startup.serverWarning">Önemli: Discord sunucumuzda yoksan giremeyebilirsin.</span>
+        <button type="button" id="startup-modal-join-btn" class="startup-join-link-btn" data-i18n="startup.joinServerBtn">Sunucuya Katıl</button>
+      </div>
+      <div class="startup-modal-actions">
+        <button class="startup-btn primary" id="startup-modal-login-btn" data-i18n="startup.loginBtn">Discord ile Giriş Yap</button>
+        <button class="startup-btn secondary" id="startup-modal-skip-btn" data-i18n="startup.skipBtn">Misafir Olarak Devam Et</button>
+      </div>
+      <label class="startup-modal-checkbox-row">
+        <input type="checkbox" id="startup-modal-dont-ask" />
+        <span data-i18n="startup.dontAskAgain">Açılışta tekrar sorma</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Yüksek Riskli Eklenti Güvenlik Uyarısı (Kırmızı Ekran ve 15s Zorunlu Sayaç) -->
+  <div class="plugin-security-alert-overlay" id="plugin-security-alert-modal" hidden>
+    <style>
+      .plugin-security-alert-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background: radial-gradient(circle at center, rgba(160, 0, 0, 0.96) 0%, rgba(35, 0, 0, 0.98) 100%);
+        backdrop-filter: blur(16px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .plugin-security-alert-overlay[hidden] {
+        display: none !important;
+      }
+      .plugin-security-alert-box {
+        background: #1a0000;
+        border: 2px solid #ff2222;
+        box-shadow: 0 0 60px rgba(255, 0, 0, 0.7), inset 0 0 30px rgba(255, 0, 0, 0.25);
+        border-radius: 12px;
+        max-width: 640px;
+        width: 100%;
+        padding: 28px;
+        color: #fff;
+        animation: pluginAlertGlow 2.5s infinite ease-in-out;
+        box-sizing: border-box;
+      }
+      @keyframes pluginAlertGlow {
+        0% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.5); }
+        50% { box-shadow: 0 0 80px rgba(255, 0, 0, 0.9); }
+        100% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.5); }
+      }
+      .plugin-security-alert-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255, 60, 60, 0.35);
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+      }
+      .plugin-security-alert-header h2 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: #ff4d4d;
+        text-shadow: 0 0 10px rgba(255, 77, 77, 0.8);
+      }
+      .plugin-security-alert-header span {
+        font-size: 12px;
+        color: rgba(255, 200, 200, 0.85);
+      }
+      .plugin-security-alert-body {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #f0f0f0;
+      }
+      .plugin-security-reasons-box {
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 50, 50, 0.4);
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin: 14px 0;
+        max-height: 140px;
+        overflow-y: auto;
+        font-size: 12px;
+        color: #ff9999;
+      }
+      .plugin-security-reasons-box ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .plugin-security-alert-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 14px;
+        margin-top: 24px;
+        border-top: 1px solid rgba(255, 60, 60, 0.35);
+        padding-top: 18px;
+      }
+      .plugin-alert-btn {
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .plugin-alert-btn.reject {
+        background: #252525;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .plugin-alert-btn.reject:hover {
+        background: #383838;
+        border-color: #fff;
+      }
+      .plugin-alert-btn.approve {
+        background: #cc0000;
+        color: #fff;
+        border: 1px solid #ff4444;
+      }
+      .plugin-alert-btn.approve:hover:not(:disabled) {
+        background: #ff1111;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+      }
+      .plugin-alert-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        filter: grayscale(0.6);
+      }
+    </style>
+    <div class="plugin-security-alert-box">
+      <div class="plugin-security-alert-header">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="#ff3333">
+          <path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+        </svg>
+        <div>
+          <h2 data-i18n="plugins.alert.title">KRİTİK GÜVENLİK VE GİZLİLİK TEHDİDİ</h2>
+          <span data-i18n="plugins.alert.subtitle">Yüksek Riskli Eklenti Müdahalesi Tespit Edildi</span>
+        </div>
+      </div>
+      <div class="plugin-security-alert-body">
+        <p><span data-i18n="plugins.alert.pluginLabel">Eklenti:</span> <strong id="plugin-alert-name" style="color:#ff6666;">—</strong></p>
+        <p data-i18n="plugins.alert.intro">Bu eklenti, uygulamanın çekirdek güvenlik protokollerini veya Paylaşım Merkezi yapısını değiştirmeye çalışıyor.</p>
+        <div class="plugin-security-reasons-box" id="plugin-alert-reasons"></div>
+        <p style="font-size:12px; color:rgba(255,200,200,0.85); margin-bottom:0;" data-i18n="plugins.alert.warning">Güvenilmeyen kaynaklardan yüklenen bu tür eklentiler çalma listelerinizi, yerel dosyalarınızı ve sistem bütünlüğünüzü riske atabilir. Neptune Music bu eklentiyi çalıştırmamanızı kesinlikle önerir.</p>
+      </div>
+      <div class="plugin-security-alert-actions">
+        <button type="button" id="plugin-alert-reject-btn" class="plugin-alert-btn reject" data-i18n="plugins.alert.reject">Hemen Reddet ve Engelle (Önerilen)</button>
+        <button type="button" id="plugin-alert-approve-btn" class="plugin-alert-btn approve" disabled>Onayla (15s)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eklenti Ayarları Modalı -->
+  <div class="plugin-settings-overlay" id="plugin-settings-modal" hidden>
+    <style>
+      .plugin-settings-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999990;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .plugin-settings-box {
+        width: 100%;
+        max-width: 520px;
+        background: #18181b;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: pluginModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes pluginModalIn {
+        from { transform: scale(0.96); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      .plugin-settings-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .plugin-settings-header h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .plugin-settings-header span {
+        font-size: 11px;
+        opacity: 0.6;
+        display: block;
+        margin-top: 2px;
+      }
+      .plugin-settings-body {
+        padding: 16px 20px;
+        max-height: 420px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .plugin-setting-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+      }
+      .plugin-setting-row-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .plugin-setting-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #e4e4e7;
+      }
+      .plugin-setting-desc {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.4;
+      }
+      .plugin-setting-control select,
+      .plugin-setting-control input[type="text"] {
+        background: #27272a;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 12px;
+        outline: none;
+      }
+      .plugin-setting-range-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+      .plugin-setting-range-wrap input[type="range"] {
+        flex: 1;
+        accent-color: #10b981;
+      }
+      .plugin-setting-range-val {
+        font-size: 11px;
+        font-weight: 600;
+        color: #34d399;
+        min-width: 42px;
+        text-align: right;
+      }
+      .plugin-settings-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(0, 0, 0, 0.2);
+      }
+    </style>
+    <div class="plugin-settings-box">
+      <div class="plugin-settings-header">
+        <div>
+          <h3 id="plugin-settings-title" data-i18n="plugins.settingsHeader">Eklenti Ayarları</h3>
+          <span id="plugin-settings-desc" data-i18n="plugins.settingsDescDefault">Eklentiye özel yapılandırma seçenekleri</span>
+        </div>
+        <button type="button" id="plugin-settings-close-btn" class="titlebar-btn" title="Kapat" data-i18n-title="ui.close">
+          <svg viewBox="0 0 12 12" width="11" height="11"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+      <div class="plugin-settings-body" id="plugin-settings-body">
+        <form id="plugin-settings-form"></form>
+      </div>
+      <div class="plugin-settings-footer">
+        <button type="button" id="plugin-settings-cancel-btn" class="folder-btn" style="padding:6px 14px; font-size:11px;" data-i18n="plugins.cancel">İptal</button>
+        <button type="button" id="plugin-settings-save-btn" class="folder-btn primary" style="padding:6px 16px; font-size:11px; background:#10b981; color:#fff; border:none; font-weight:600;" data-i18n="plugins.saveSettings">Ayarları Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="obs-guard-modal" class="obs-guard-modal-overlay" hidden>
+    <div class="obs-guard-modal-box" role="dialog" aria-modal="true" aria-labelledby="obs-guard-modal-title">
+      <div class="obs-guard-modal-header">
+        <div class="obs-guard-modal-avatar-wrap">
+          <span class="obs-guard-modal-avatar-ring" aria-hidden="true"></span>
+          <span class="obs-guard-modal-avatar">
+            <img src="./assets/woldan.gif" alt="" draggable="false" />
+          </span>
+        </div>
+        <div class="obs-guard-modal-headings">
+          <h3 id="obs-guard-modal-title" data-i18n="obsGuard.promptTitle">Video Kayıt Aracı Algılandı</h3>
+          <p id="obs-guard-modal-desc" data-i18n="obsGuard.promptMessage">OBS Studio çalışıyor. Videoda gözükelim mi?</p>
+        </div>
+      </div>
+      <div class="obs-guard-modal-actions">
+        <button type="button" id="obs-guard-show-btn" class="obs-guard-btn obs-guard-btn-show" data-i18n="obsGuard.btnShow">Evet, Gözüksün</button>
+        <button type="button" id="obs-guard-hide-btn" class="obs-guard-btn obs-guard-btn-hide" data-i18n="obsGuard.btnHide">Hayır, Gizle</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="beat-stage-popover" class="beat-stage-popover" role="dialog" aria-label="Ritim Sahnesi" hidden>
+    <div class="beat-stage-popover-header">
+      <div class="beat-stage-popover-meta">
+        <span class="beat-stage-popover-title" data-i18n="beatStage.title">Ritim Sahnesi</span>
+        <span id="beat-stage-section-pill" class="beat-stage-section-pill" data-i18n="beatStage.section.idle">HAZIR</span>
+        <span id="beat-stage-genre-pill" class="beat-stage-genre-pill" data-i18n="beatStage.genre.rock">ROCK / METAL</span>
+      </div>
+      <div class="beat-stage-popover-stats">
+        <span id="beat-stage-panel-bpm" class="beat-stage-panel-bpm">— BPM</span>
+        <span id="beat-stage-sync-indicator" class="beat-stage-sync-indicator" title="Senkronizasyon Modu" data-i18n-title="beatStage.syncLiveTitle" data-i18n="beatStage.sync.live">CANLI DSP</span>
+        <button type="button" id="beat-stage-close-btn" class="titlebar-btn beat-stage-close-btn" title="Kapat" data-i18n-title="beatStage.close">
+          <svg viewBox="0 0 12 12" width="11" height="11"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="beat-stage-canvas-wrap">
+      <canvas id="beat-stage-expanded-canvas" class="beat-stage-expanded-canvas" width="400" height="216"></canvas>
+    </div>
+    <div class="beat-stage-popover-footer">
+      <div id="beat-stage-instrument-chips" class="beat-stage-instrument-chips"></div>
+      <div class="beat-stage-style-quick">
+        <select id="beat-stage-quick-style" class="beat-stage-quick-select" aria-label="Sahne Kadrosu ve Stili" data-i18n-aria="beatStage.styleLabel">
+          <option value="auto" data-i18n="beatStage.style.auto">Otomatik (Şarkıya Göre Kadro)</option>
+          <option value="rock" data-i18n="beatStage.style.rock">Rock / Metal (Elektro Gitar, Davul, Bas)</option>
+          <option value="electronic" data-i18n="beatStage.style.electronic">Elektronik (DJ Pikap, Synth, Davul)</option>
+          <option value="hiphop" data-i18n="beatStage.style.hiphop">Hip-Hop / 808 (DJ, Bas, Davul)</option>
+          <option value="acoustic" data-i18n="beatStage.style.acoustic">Akustik / Lo-Fi (Akustik Gitar, Cajon, Bas)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./assets/background-video-stability.js"></script>
+  <script defer src="./assets/search-enhancements.js"></script>
+  <script defer src="./assets/playback-speed.js"></script>
+  <script defer src="./assets/artist-navigation.js"></script>
+  <script defer src="./assets/history-actions.js"></script>
+  <script defer src="./assets/watched-folder.js"></script>
+  <script defer src="./assets/recommendation-feedback.js"></script>
+  <script defer src="./assets/playlist-sync.js"></script>
+  <script defer src="./assets/audio-output.js"></script>
+  <script defer src="./assets/audio-quality.js"></script>
+  <script defer src="./assets/karaoke-words.js"></script>
+  <script defer src="./assets/offline-archive.js"></script>
+  <script defer src="./assets/plugin-engine.js"></script>
+  <script defer src="./assets/lyrics-translation-toolbar.js"></script>
+  <script defer src="./assets/obs-capture-guard.js"></script>
+  <script defer src="./assets/beat-stage-engine.js"></script>
+  <script defer src="./assets/beat-stage-rigs.js"></script>
+  <script defer src="./assets/beat-stage.js"></script>
+  <script defer src="./assets/topbar-quotes.js"></script>
+  <script defer src="./assets/onboarding-wizard.js"></script>
+  </body>
+</html>

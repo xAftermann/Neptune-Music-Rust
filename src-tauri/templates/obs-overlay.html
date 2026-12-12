@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neptune Music — Canlı Yayın Katmanı (OBS Overlay)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      height: 100vh;
+      padding: 16px;
+    }
+    .widget-container {
+      background: rgba(11, 14, 18, 0.88);
+      border: 1px solid rgba(66, 184, 255, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      width: 540px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .widget-container.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .cover-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+    .cover {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      background: #1e242d;
+    }
+    .pulse-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: 14px;
+      border: 2px solid #42b8ff;
+      opacity: 0;
+      animation: pulse 2s infinite ease-out;
+      pointer-events: none;
+    }
+    .playing .pulse-ring {
+      opacity: 0.6;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.98); opacity: 0.8; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+    .info-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge-fx {
+      background: rgba(66, 184, 255, 0.15);
+      border: 1px solid rgba(66, 184, 255, 0.5);
+      color: #42b8ff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .artist {
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lyrics-live {
+      font-size: 11px;
+      font-style: italic;
+      color: #38bdf8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 14px;
+      transition: opacity 0.3s ease;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      width: 0%;
+      transition: width 0.3s linear;
+      border-radius: 2px;
+    }
+    .equalizer-anim {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+    }
+    .eq-bar {
+      width: 3px;
+      background: #42b8ff;
+      border-radius: 2px;
+      height: 3px;
+    }
+    .playing .eq-bar:nth-child(1) { animation: bounce 0.8s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: bounce 0.6s infinite ease-in-out 0.2s; }
+    .playing .eq-bar:nth-child(3) { animation: bounce 1.0s infinite ease-in-out 0.4s; }
+    .playing .eq-bar:nth-child(4) { animation: bounce 0.7s infinite ease-in-out 0.1s; }
+    @keyframes bounce {
+      0%, 100% { height: 3px; }
+      50% { height: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="widget" class="widget-container">
+    <div id="cover-wrap" class="cover-wrap">
+      <img id="cover" class="cover" src="" alt="Album Art" />
+      <div class="pulse-ring"></div>
+    </div>
+    <div class="info-wrap">
+      <div class="top-meta">
+        <span id="badge-fx" class="badge-fx" style="display: none;">NORMAL</span>
+        <div class="equalizer-anim">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+      </div>
+      <div id="title" class="title">Neptune Music</div>
+      <div id="artist" class="artist">—</div>
+      <div id="lyrics" class="lyrics-live"></div>
+      <div class="progress-bar-wrap">
+        <div id="progress" class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const widget = document.getElementById('widget');
+    const cover = document.getElementById('cover');
+    const coverWrap = document.getElementById('cover-wrap');
+    const title = document.getElementById('title');
+    const artist = document.getElementById('artist');
+    const lyrics = document.getElementById('lyrics');
+    const progress = document.getElementById('progress');
+    const badgeFx = document.getElementById('badge-fx');
+
+    let currentLyrics = '';
+
+    function updateState(data) {
+      if (!data || !data.track) {
+        widget.classList.remove('active');
+        return;
+      }
+
+      widget.classList.add('active');
+      const isPlaying = !data.paused && data.playing;
+      coverWrap.classList.toggle('playing', isPlaying);
+
+      title.textContent = data.track.title || 'Bilinmeyen Parça';
+      artist.textContent = data.track.artist || 'Bilinmeyen Sanatçı';
+
+      const coverSrc = data.track.cover || '/api/playback/cover';
+      if (cover.src !== coverSrc) cover.src = coverSrc;
+
+      if (data.duration && data.duration > 0) {
+        const pct = Math.min(100, Math.max(0, (data.position / data.duration) * 100));
+        progress.style.width = pct + '%';
+      } else {
+        progress.style.width = '0%';
+      }
+
+      // FX etiketi
+      if (data.eightD) {
+        badgeFx.textContent = '8D AUDIO';
+        badgeFx.style.display = 'inline-block';
+      } else if (data.fxMode && data.fxMode !== 'normal') {
+        badgeFx.textContent = data.fxMode.toUpperCase();
+        badgeFx.style.display = 'inline-block';
+      } else {
+        badgeFx.style.display = 'none';
+      }
+    }
+
+    async function fetchLiveLyrics() {
+      try {
+        const res = await fetch('/api/lyrics/live');
+        if (res.ok) {
+          const lData = await res.json();
+          if (lData && lData.found && lData.current) {
+            lyrics.textContent = '“ ' + lData.current + ' ”';
+            lyrics.style.opacity = '1';
+          } else {
+            lyrics.textContent = '';
+            lyrics.style.opacity = '0';
+          }
+        }
+      } catch {}
+    }
+
+    function initEvents() {
+      const es = new EventSource('/api/events');
+      es.addEventListener('connected', (e) => updateState(JSON.parse(e.data)));
+      es.addEventListener('track-changed', (e) => updateState(JSON.parse(e.data)));
+      es.addEventListener('playback-changed', (e) => updateState(JSON.parse(e.data)));
+      es.addEventListener('progress', (e) => updateState(JSON.parse(e.data)));
+      es.onerror = () => {
+        setTimeout(initEvents, 5000);
+        es.close();
+      };
+    }
+
+    // İlk durumu çek
+    fetch('/api/playback').then(r => r.json()).then(updateState).catch(() => {});
+    initEvents();
+    setInterval(fetchLiveLyrics, 1200);
+  </script>
+</body>
+</html>
