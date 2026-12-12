@@ -133,8 +133,6 @@ The compiled installer will be output to the `release` directory and copied to y
 
 ## Documentation Links
 - [REST & WebSocket API Guide](API.md)
-- [AI / Vibe Coder Integration Guide](NEPTUNE_API_VIBE_CODER_GUIDE.txt)
-- [Bluetooth Remote Protocol](BLUETOOTH-REMOTE.md)
 - [Legal Disclaimer & Terms](DISCLAIMER.md)
 - [Changelog & Release Notes](CHANGELOG.md)
 
