@@ -2,10 +2,22 @@
 
 ## Sürüm Politikası (Versioning Policy)
 Neptune Music sürüm numaralandırması aşağıdaki standart kurallara göre ilerler:
-- **Mevcut Taban Sürüm:** `R10` (`10.0.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
+- **Mevcut Taban Sürüm:** `R11` (`11.0.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
 - **Büyük Güncelleme (Major Update):** `+v1` (Örn: `v24` -> `v25`) — Temel mimari değişiklikler, köklü API yenilikleri veya büyük sistem entegrasyonları.
 - **Küçük Güncelleme (Minor Update):** `+v0.1` (Örn: `v24.1` -> `v24.2`) — Yeni özellikler, arayüz geliştirmeleri, performans iyileştirmeleri ve hata düzeltmeleri.
 - **Kayıt Standardı:** Her sürüm başlığı altında **Eklenenler** ve **Değiştirilenler / Düzeltilenler** alt başlıklarıyla tüm değişiklikler detaylı olarak listelenir.
+
+---
+
+## R11 (11.0.0) — 2026-12-20
+
+### Eklenenler
+- **Güvenli Otomatik Güncelleme:** Güncelleme bildirimi artık Ed25519 ile imzalı ve imza uygulamaya gömülü açık anahtarla doğrulanıyor; sunucu ele geçirilse bile imzasız ya da değiştirilmiş bildirim reddedilir. İndirme yalnızca güvenilen sunucudan, şifreli bağlantıyla, yönlendirmesiz yapılır; dosya boyutu ve SHA-256 imzalı bildirimle karşılaştırılır ve kurulumdan hemen önce yeniden doğrulanır. Ayarlardaki güncelleme adresi artık yok sayılıyor. Yayın için `scripts/update-publish.js`, sunucu için `scripts/update-server` eklendi.
+
+### Değiştirilenler / Düzeltilenler
+- **Açılışta Boş Pencere Görünmesin:** Ana pencere gizli oluşturuluyordu ama sayfa yüklenir yüklenmez gösteriliyordu; bilgisayar açılışı gibi yavaş anlarda arayüz çizilmeden boş bir pencere görünebiliyordu. Pencere artık arayüzün ilk karesi çizilince (`window:ready`, `dist/renderer/assets/window-ready.js`) gösterilir; sinyal gelmezse sayfa yüklendikten 4 saniye, sayfa hiç yüklenmezse 20 saniye sonra yine de açılır. Arayüz hazır olmadan gelen "göster" istekleri (tepsi, ikinci örnek, yerel API) hazır olana kadar bekletilir. `--hidden` ile açıldığında pencere, biri isteyene kadar hiç gösterilmez.
+- **Ayar Dosyaları Sıfırlanıyordu:** Ayar, istatistik ve geçmiş dosyaları geçici dosyaya yazılıp yeniden adlandırılıyordu ama diske zorla yazılmıyordu; elektrik kesilmesi ya da düzensiz kapanıştan sonra Windows dosyayı sıfır baytla dolu bırakabiliyor, ayarlar ve istatistikler varsayılana dönüyordu. Yazma artık yeniden adlandırmadan önce diske zorlanıyor, yedek dosyası da aynı yoldan yazılıyor.
+- **Discord Durumunda Şarkı Kapağı:** Yerel dosyalardan çalan şarkıların kapağı bilgisayardaki bir yol olduğu için Discord durumunda görünmüyor, yerine Neptune logosu çıkıyordu. Artık yalnızca herkese açık https kapakları gönderiliyor; yerel şarkılar için kapak Deezer araması ile bulunuyor ve bulunamazsa logo gösteriliyor.
 
 ---
 

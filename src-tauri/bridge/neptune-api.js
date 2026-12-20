@@ -444,6 +444,7 @@ const neptuneApi = {
   windowMinimize: () => ipcRenderer.send('window:minimize'),
   windowMaximizeToggle: () => ipcRenderer.send('window:maximizeToggle'),
   windowClose: () => ipcRenderer.send('window:close'),
+  windowReady: () => ipcRenderer.send('window:ready'),
   quitApp: () => ipcRenderer.send('app:quit'),
   onWindowMaximized: (callback) => {
     const listener = (event, isMaximized) => callback(isMaximized);

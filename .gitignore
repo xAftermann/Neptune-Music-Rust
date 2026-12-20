@@ -12,3 +12,4 @@ src-tauri/target/
 src-tauri/.frontend/
 src-tauri/gen/
 src-tauri/resources/
+dist-update/

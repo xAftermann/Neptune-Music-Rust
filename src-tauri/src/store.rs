@@ -76,8 +76,11 @@ impl Store {
             return;
         }
         let tmp = self.backup_path.with_extension("bak.tmp");
-        if std::fs::copy(&self.path, &tmp).is_ok() {
+        let copied = std::fs::read(&self.path).and_then(|bytes| crate::util::write_durable(&tmp, &bytes));
+        if copied.is_ok() {
             let _ = std::fs::rename(&tmp, &self.backup_path);
+        } else {
+            let _ = std::fs::remove_file(&tmp);
         }
     }
 

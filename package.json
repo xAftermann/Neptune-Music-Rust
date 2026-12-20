@@ -1,6 +1,6 @@
 {
   "name": "neptune-music",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "description": "Open-source Windows desktop music player and local library with YouTube playback, Spotify metadata import, 8D audio, lyrics, and offline AI tools. Built with Rust and Tauri.",
   "keywords": [
     "music-player",

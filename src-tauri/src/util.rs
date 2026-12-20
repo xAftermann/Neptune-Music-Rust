@@ -157,6 +157,16 @@ impl<T> IoContext<T> for std::io::Result<T> {
     }
 }
 
+/// Veriyi diske gerçekten yazılmış olarak bırakır. `sync_all` olmadan elektrik kesilmesi ya da
+/// düzensiz kapanıştan sonra NTFS dosyayı sıfır baytla dolu bırakabiliyor; yeniden adlandırma
+/// bu yüzden her zaman diske yazma bittikten sonra yapılır.
+pub fn write_durable(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    let mut file = std::fs::File::create(path)?;
+    file.write_all(bytes)?;
+    file.sync_all()
+}
+
 /// Windows'ta başka bir süreç dosyayı kısa süreliğine kilitleyebildiği için
 /// (ör. virüs tarayıcı) yeniden adlandırma birkaç kez denenir.
 pub fn atomic_write(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
@@ -168,7 +178,7 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
         path.extension().and_then(|e| e.to_str()).unwrap_or("dat"),
         uuid::Uuid::new_v4().simple()
     ));
-    std::fs::write(&tmp, bytes)?;
+    write_durable(&tmp, bytes)?;
     let mut last = None;
     for attempt in 0..8u64 {
         match std::fs::rename(&tmp, path) {
@@ -289,5 +299,33 @@ mod channel_artist_tests {
         assert_eq!(clean_channel_artist("Özlem Özdil – Topic "), "Özlem Özdil");
         assert_eq!(clean_channel_artist("Topic"), "Topic");
         assert_eq!(clean_channel_artist("Hot Topic Band"), "Hot Topic Band");
+    }
+}
+
+#[cfg(test)]
+mod durable_write_tests {
+    use super::*;
+
+    #[test]
+    fn atomic_write_dosyayi_eksiksiz_yazar_ve_gecici_dosya_birakmaz() {
+        let dir = std::env::temp_dir().join(format!("nm-durable-{}", uuid::Uuid::new_v4().simple()));
+        let path = dir.join("ayar.json");
+        atomic_write(&path, b"{\"a\":1}").unwrap();
+        atomic_write(&path, b"{\"a\":2}").unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), b"{\"a\":2}");
+        let kalan = std::fs::read_dir(&dir).unwrap().count();
+        assert_eq!(kalan, 1, "gecici dosya kalmamali");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn write_durable_ustune_yazar() {
+        let dir = std::env::temp_dir().join(format!("nm-durable-{}", uuid::Uuid::new_v4().simple()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("x.bin");
+        write_durable(&path, b"uzun uzun veri").unwrap();
+        write_durable(&path, b"kisa").unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), b"kisa");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

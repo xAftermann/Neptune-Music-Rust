@@ -17,6 +17,14 @@ const BROWSER_ARGS: &str = "--autoplay-policy=no-user-gesture-required --disable
 
 static IS_QUITTING: AtomicBool = AtomicBool::new(false);
 static START_HIDDEN: AtomicBool = AtomicBool::new(false);
+/// Arayüz ilk karesini çizdi (ya da bekleme süresi doldu); ana pencere bundan önce hiçbir yoldan gösterilmez.
+static MAIN_READY: AtomicBool = AtomicBool::new(false);
+/// Arayüz hazır olmadan gelen "göster" istekleri (tepsi, ikinci örnek, yerel API) hazır olunca uygulanır.
+static SHOW_AFTER_READY: AtomicBool = AtomicBool::new(false);
+/// Sayfa yüklendikten sonra `window:ready` gelmezse pencere yine de gösterilir.
+const READY_AFTER_LOAD: std::time::Duration = std::time::Duration::from_secs(4);
+/// Sayfa hiç yüklenemese bile tepsiden açılan pencere boş kalmasın diye en uzun bekleme.
+const READY_AFTER_CREATE: std::time::Duration = std::time::Duration::from_secs(20);
 static LOCAL_STORAGE_SEED: LazyLock<Mutex<Option<String>>> = LazyLock::new(|| Mutex::new(None));
 
 pub fn set_start_hidden(hidden: bool) {
@@ -266,15 +274,15 @@ pub fn create_main_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let bounds = settings::get("windowBounds");
     let width = bounds.get("width").and_then(J::as_f64).filter(|w| *w >= 900.0).unwrap_or(1200.0);
     let height = bounds.get("height").and_then(J::as_f64).filter(|h| *h >= 600.0).unwrap_or(800.0);
-    let mut b = builder(app, MAIN, "index.html").inner_size(width, height).min_inner_size(900.0, 600.0).visible(false).background_color(tauri::webview::Color(0, 0, 0, 255)).on_page_load(|win, payload| {
+    let mut b = builder(app, MAIN, "index.html").inner_size(width, height).min_inner_size(900.0, 600.0).visible(false).background_color(tauri::webview::Color(0, 0, 0, 255)).on_page_load(|_win, payload| {
         if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
             crate::startup::mark("arayüz yüklendi");
-            if let Some(splash) = events::window(SPLASH) {
-                let _ = splash.destroy();
-            }
-            if !START_HIDDEN.load(Ordering::SeqCst) {
-                let _ = win.show();
-            }
+            // Pencereyi sayfa yüklenir yüklenmez değil, arayüz ilk karesini çizince (`window:ready`) göstermek
+            // için beklenir; sinyal gelmezse bu zamanlayıcı pencereyi yine de açar.
+            tauri::async_runtime::spawn(async {
+                tokio::time::sleep(READY_AFTER_LOAD).await;
+                main_ready();
+            });
         }
     });
     if let (Some(x), Some(y)) = (bounds.get("x").and_then(J::as_f64), bounds.get("y").and_then(J::as_f64)) {
@@ -283,6 +291,10 @@ pub fn create_main_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         }
     }
     let win = b.build()?;
+    tauri::async_runtime::spawn(async {
+        tokio::time::sleep(READY_AFTER_CREATE).await;
+        main_ready();
+    });
     attach_crash_guard(&win);
     crate::file_drop::attach(&win);
     crate::thumbbar::attach(&win);
@@ -341,7 +353,31 @@ fn queue_save_bounds() {
     });
 }
 
+/// Ana pencerenin ilk gösterimi. Arayüz ilk karesini çizince (`window:ready`) ya da bekleme süresi dolunca
+/// bir kez çalışır. `--hidden` ile açıldıysa ve bu sırada kimse pencere istemediyse pencere hiç gösterilmez.
+pub fn main_ready() {
+    if MAIN_READY.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    crate::startup::mark("arayüz hazır");
+    if let Some(splash) = events::window(SPLASH) {
+        let _ = splash.destroy();
+    }
+    let requested = SHOW_AFTER_READY.swap(false, Ordering::SeqCst);
+    if START_HIDDEN.load(Ordering::SeqCst) && !requested {
+        return;
+    }
+    if let Some(win) = events::window(MAIN) {
+        let _ = win.show();
+    }
+}
+
 pub fn show_main() {
+    if !MAIN_READY.load(Ordering::SeqCst) {
+        // Arayüz henüz çizilmedi: şimdi gösterilen pencere boş görünürdü. İstek hazır olunca uygulanır.
+        SHOW_AFTER_READY.store(true, Ordering::SeqCst);
+        return;
+    }
     if let Some(win) = events::window(MAIN) {
         if win.is_minimized().unwrap_or(false) {
             let _ = win.unminimize();

@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-ISC-brightgreen" alt="License" /></a>
 </p>
 
-> Rust + Tauri 2 rewrite of [Neptune Music](https://github.com/xAftermann/Neptune-Music). Version R10 (10.0.0).
+> Rust + Tauri 2 rewrite of [Neptune Music](https://github.com/xAftermann/Neptune-Music). Version R11 (11.0.0).
 
 Neptune Music is a modern, open-source, local-first desktop music player and audio powerhouse for Windows. Designed as a free, privacy-respecting alternative to Spotify and YouTube Music, it unites local audio management, YouTube streaming and downloads, Spotify playlist metadata import, real-time DSP audio effects, on-device AI lyrics generation, a zero-trust media sandbox, and a local REST/WebSocket API into a single desktop application.
 

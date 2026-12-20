@@ -321,9 +321,65 @@ pub mod updater {
         payload
     }
 
-    fn effective_url() -> String {
-        let custom = crate::settings::get("updateChannelUrl");
-        custom.as_str().filter(|u| u.starts_with("http")).unwrap_or(crate::settings::DEFAULT_UPDATE_URL).to_string()
+    /// Ayarlardaki `updateChannelUrl` bilerek yok sayılır: yerel API ya da bir eklenti bu ayarı değiştirip
+    /// güncellemeyi başka bir sunucuya yönlendirebilirdi.
+    fn effective_url() -> &'static str {
+        crate::settings::DEFAULT_UPDATE_URL
+    }
+
+    /// İmzalanan metin. Alanlar sabit sırada ve satır sonuyla ayrılır, böylece JSON biçimine bağımlı olmaz.
+    pub fn signed_message(version: &str, url: &str, sha256: &str, size: u64, release_date: &str) -> String {
+        format!("neptune-update-v1\n{version}\n{url}\n{}\n{size}\n{release_date}", sha256.to_ascii_lowercase())
+    }
+
+    const MAX_UPDATE_BYTES: u64 = 600 * 1024 * 1024;
+
+    /// Bildirimin imzasını, sunucunun ele geçirilmiş olması durumunda bile kabul edilmeyecek şekilde denetler.
+    pub fn verify_manifest_with(public_key_b64: &str, host: &str, m: &J) -> Result<()> {
+        use base64::Engine;
+        use ed25519_dalek::{Signature, Verifier, VerifyingKey};
+        let b64 = base64::engine::general_purpose::STANDARD;
+        let key_bytes: [u8; 32] = b64.decode(public_key_b64).ok().and_then(|b| b.try_into().ok()).ok_or_else(|| anyhow!("Güncelleme açık anahtarı geçersiz."))?;
+        let key = VerifyingKey::from_bytes(&key_bytes).map_err(|_| anyhow!("Güncelleme açık anahtarı geçersiz."))?;
+        let sig_bytes: [u8; 64] = opt_text(m, "signature").and_then(|s| b64.decode(s).ok()).and_then(|b| b.try_into().ok()).ok_or_else(|| anyhow!("Güncelleme bildiriminde geçerli bir imza yok; güvenlik için reddedildi."))?;
+        let url = text(m, "url");
+        let sha = text(m, "sha256");
+        let size = m.get("size").and_then(J::as_u64).unwrap_or(0);
+        if !is_sha256_hex(sha) || size == 0 || size > MAX_UPDATE_BYTES {
+            bail!("Güncelleme bildirimindeki karma ya da boyut geçersiz.");
+        }
+        let message = signed_message(text(m, "version"), url, sha, size, text(m, "releaseDate"));
+        key.verify(message.as_bytes(), &Signature::from_bytes(&sig_bytes)).map_err(|_| anyhow!("Güncelleme imzası doğrulanamadı; bildirim reddedildi."))?;
+        // İmza geçerli olsa bile indirme yalnızca kendi sunucumuzdan ve şifreli bağlantıyla yapılır.
+        let parsed = reqwest::Url::parse(url).map_err(|_| anyhow!("Güncelleme bağlantısı geçersiz."))?;
+        if parsed.scheme() != "https" || parsed.host_str() != Some(host) || parsed.username() != "" || parsed.port().is_some() {
+            bail!("Güncelleme bağlantısı güvenilen sunucuda değil; reddedildi.");
+        }
+        Ok(())
+    }
+
+    fn verify_manifest(m: &J) -> Result<()> {
+        verify_manifest_with(crate::settings::UPDATE_PUBLIC_KEY, crate::settings::UPDATE_HOST, m)
+    }
+
+    fn update_client() -> Result<reqwest::Client> {
+        // Yönlendirme kapalı: imzalı bağlantı başka bir adrese saptırılamaz.
+        Ok(reqwest::Client::builder().redirect(reqwest::redirect::Policy::none()).user_agent(format!("NeptuneMusic/{}", crate::APP_VERSION)).build()?)
+    }
+
+    fn file_sha256(path: &std::path::Path) -> Result<String> {
+        use std::io::Read;
+        let mut file = std::fs::File::open(path)?;
+        let mut hasher = Sha256::new();
+        let mut buf = vec![0u8; 1 << 16];
+        loop {
+            let n = file.read(&mut buf)?;
+            if n == 0 {
+                break;
+            }
+            hasher.update(&buf[..n]);
+        }
+        Ok(hex::encode(hasher.finalize()))
     }
 
     pub async fn check(force: bool) -> J {
@@ -338,11 +394,16 @@ pub mod updater {
         }
         notify(json!({}));
         let manifest: Result<J> = async {
-            let resp = crate::net::client().get(effective_url()).timeout(std::time::Duration::from_secs(12)).send().await.map_err(|e| anyhow!("Güncelleme sunucusuna bağlanılamadı: {e}"))?;
+            let resp = update_client()?.get(effective_url()).timeout(std::time::Duration::from_secs(12)).send().await.map_err(|e| anyhow!("Güncelleme sunucusuna bağlanılamadı: {e}"))?;
             if !resp.status().is_success() {
                 bail!("HTTP {}: Güncelleme sunucusuna erişilemedi.", resp.status().as_u16());
             }
-            resp.json::<J>().await.map_err(|_| anyhow!("Güncelleme yanıtı geçerli bir JSON değil."))
+            let m = resp.json::<J>().await.map_err(|_| anyhow!("Güncelleme yanıtı geçerli bir JSON değil."))?;
+            // Eski sürümde imzasız bildirim kabul edilirdi; artık yalnızca imzası doğrulanan bildirim işlenir.
+            if !text(&m, "version").is_empty() && compare_versions(text(&m, "version"), crate::APP_VERSION) == std::cmp::Ordering::Greater {
+                verify_manifest(&m)?;
+            }
+            Ok(m)
         }
         .await;
         match manifest {
@@ -391,7 +452,7 @@ pub mod updater {
     }
 
     pub async fn download() -> Result<J> {
-        let (url, version, sha) = {
+        let (url, version, sha, expected_size) = {
             let mut s = STATE.lock();
             let url = opt_text(&s.update_info, "url").ok_or_else(|| anyhow!("İndirilecek güncelleme bulunamadı."))?;
             // Karması bilinmeyen ya da şifresiz bağlantıdan gelen kurulum dosyası çalıştırılmaz.
@@ -407,7 +468,7 @@ pub mod updater {
             s.downloading = true;
             s.status = "downloading";
             s.last_error = None;
-            (url, text(&s.update_info, "version").to_string(), opt_text(&s.update_info, "sha256"))
+            (url, text(&s.update_info, "version").to_string(), opt_text(&s.update_info, "sha256"), s.update_info.get("size").and_then(J::as_u64).unwrap_or(0))
         };
         notify(json!({}));
         let dir = std::env::temp_dir().join("neptune-update");
@@ -417,11 +478,14 @@ pub mod updater {
         let target = dir.join(&name);
         let part = dir.join(format!("{name}.part"));
         let result: Result<()> = async {
-            let resp = crate::net::client().get(&url).send().await?;
+            let resp = update_client()?.get(&url).send().await?;
             if !resp.status().is_success() {
                 bail!("HTTP {}: Kurulum dosyası indirilemedi.", resp.status().as_u16());
             }
             let total = resp.content_length().unwrap_or(0);
+            if total > MAX_UPDATE_BYTES || (expected_size > 0 && total > 0 && total != expected_size) {
+                bail!("Sunucunun bildirdiği dosya boyutu imzalı bildirimle uyuşmuyor; indirilmedi.");
+            }
             let mut out = tokio::fs::File::create(&part).await?;
             let mut stream = resp.bytes_stream();
             let mut hasher = Sha256::new();
@@ -443,6 +507,9 @@ pub mod updater {
             tokio::io::AsyncWriteExt::flush(&mut out).await?;
             drop(out);
             events::main("updater:progress", json!({"percent": 100, "transferred": transferred, "total": if total > 0 { total } else { transferred }, "speed": 0}));
+            if expected_size > 0 && transferred != expected_size {
+                bail!("İndirilen kurulum dosyasının boyutu bildirimle uyuşmuyor; dosya silindi.");
+            }
             if let Some(expected) = sha {
                 if !hex::encode(hasher.finalize()).eq_ignore_ascii_case(&expected) {
                     bail!("İndirilen kurulum dosyasının SHA-256 karması eşleşmedi; dosya silindi.");
@@ -479,7 +546,17 @@ pub mod updater {
     }
 
     pub fn quit_and_install() -> Result<J> {
-        let path = STATE.lock().downloaded.clone().filter(|p| p.exists()).ok_or_else(|| anyhow!("Kurulacak güncelleme dosyası henüz indirilmedi."))?;
+        let (path, expected) = {
+            let s = STATE.lock();
+            (s.downloaded.clone().filter(|p| p.exists()), opt_text(&s.update_info, "sha256"))
+        };
+        let path = path.ok_or_else(|| anyhow!("Kurulacak güncelleme dosyası henüz indirilmedi."))?;
+        // Geçici klasörde bekleyen dosya araya girilerek değiştirilmiş olabilir; çalıştırmadan hemen önce yeniden doğrulanır.
+        let expected = expected.filter(|e| is_sha256_hex(e)).ok_or_else(|| anyhow!("Güncelleme karması bulunamadı; kurulum yapılmadı."))?;
+        if !file_sha256(&path)?.eq_ignore_ascii_case(&expected) {
+            let _ = std::fs::remove_file(&path);
+            bail!("Kurulum dosyası indirildikten sonra değişmiş; silindi ve kurulmadı.");
+        }
         // /R: sessiz kurulum bitince uygulamayı yeniden açar.
         std::process::Command::new(path).args(["/S", "/R"]).spawn()?;
         crate::windows::quit_app();
@@ -963,5 +1040,52 @@ mod tests {
         let out = diagnostics::redact(&json!({"token": "0123456789abcdef0123456789abcdef", "x": 1}));
         assert!(out.contains("[REDACTED]"));
         assert!(!out.contains("0123456789abcdef0123456789abcdef"));
+    }
+
+    fn imzali_bildirim(seed: u8) -> (String, J) {
+        use base64::Engine;
+        use ed25519_dalek::{Signer, SigningKey};
+        let b64 = base64::engine::general_purpose::STANDARD;
+        let key = SigningKey::from_bytes(&[seed; 32]);
+        let sha = "ab".repeat(32);
+        let url = "https://guncelleme.ornek.test/NeptuneMusicR11.exe";
+        let message = updater::signed_message("11.0.0", url, &sha, 1234, "2026-12-20");
+        let signature = b64.encode(key.sign(message.as_bytes()).to_bytes());
+        let public = b64.encode(key.verifying_key().to_bytes());
+        (public, json!({"version": "11.0.0", "url": url, "sha256": sha, "size": 1234, "releaseDate": "2026-12-20", "signature": signature}))
+    }
+
+    #[test]
+    fn guncelleme_bildirimi_gecerli_imzayla_kabul_edilir() {
+        let (public, m) = imzali_bildirim(7);
+        assert!(updater::verify_manifest_with(&public, "guncelleme.ornek.test", &m).is_ok());
+    }
+
+    #[test]
+    fn guncelleme_bildirimi_degistirilirse_reddedilir() {
+        let (public, m) = imzali_bildirim(7);
+        for (alan, deger) in [("url", json!("https://guncelleme.ornek.test/kotu.exe")), ("sha256", json!("cd".repeat(32))), ("size", json!(99)), ("version", json!("99.0.0")), ("releaseDate", json!("2030-01-01"))] {
+            let mut bozuk = m.clone();
+            bozuk[alan] = deger;
+            assert!(updater::verify_manifest_with(&public, "guncelleme.ornek.test", &bozuk).is_err(), "{alan} değişince reddedilmeli");
+        }
+    }
+
+    #[test]
+    fn guncelleme_bildirimi_baska_anahtarla_ya_da_imzasiz_reddedilir() {
+        let (_, m) = imzali_bildirim(7);
+        let (baska_anahtar, _) = imzali_bildirim(9);
+        assert!(updater::verify_manifest_with(&baska_anahtar, "guncelleme.ornek.test", &m).is_err());
+        let (public, mut imzasiz) = imzali_bildirim(7);
+        imzasiz.as_object_mut().unwrap().remove("signature");
+        assert!(updater::verify_manifest_with(&public, "guncelleme.ornek.test", &imzasiz).is_err());
+        imzasiz["signature"] = json!("bozuk");
+        assert!(updater::verify_manifest_with(&public, "guncelleme.ornek.test", &imzasiz).is_err());
+    }
+
+    #[test]
+    fn imzali_bile_olsa_baska_sunucudan_indirme_reddedilir() {
+        let (public, m) = imzali_bildirim(7);
+        assert!(updater::verify_manifest_with(&public, "baska-sunucu.test", &m).is_err());
     }
 }

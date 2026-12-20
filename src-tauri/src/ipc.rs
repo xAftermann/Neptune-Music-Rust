@@ -587,6 +587,12 @@ pub async fn dispatch(channel: &str, args: Vec<J>, label: &str) -> Result<J> {
             Ok(J::Null)
         }
         "window:getOcclusionState" => Ok(windows::get_occlusion_state()),
+        "window:ready" => {
+            if label == events::MAIN {
+                windows::main_ready();
+            }
+            Ok(J::Null)
+        }
         "app:quit" => {
             windows::quit_app();
             Ok(J::Null)

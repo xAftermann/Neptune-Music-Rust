@@ -45,6 +45,33 @@ struct State {
 static STATE: LazyLock<Mutex<State>> = LazyLock::new(|| Mutex::new(State { rate: 1.0, last_line_index: -2, ..Default::default() }));
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 static LYRICS_GENERATION: AtomicU64 = AtomicU64::new(0);
+/// Yerel şarkılar için bulunan herkese açık kapak adresleri (anahtar: "başlık|sanatçı"). Bulunamayanlar da saklanır.
+static COVER_LOOKUP: LazyLock<Mutex<std::collections::HashMap<String, Option<String>>>> = LazyLock::new(Default::default);
+
+/// Discord yalnızca herkese açık https görsellerini gösterir; yerel dosya yolu, `file:` ya da `data:` adresleri
+/// gönderilirse kapak boş kalır.
+pub fn public_cover(cover: Option<&str>) -> Option<String> {
+    cover.map(str::trim).filter(|c| c.len() >= 12 && c.len() <= 256 && c.get(..8).map(|p| p.eq_ignore_ascii_case("https://")).unwrap_or(false)).map(str::to_string)
+}
+
+pub fn deezer_cover_from(body: &J) -> Option<String> {
+    let album = body.pointer("/data/0/album")?;
+    ["cover_xl", "cover_big", "cover_medium"].iter().find_map(|k| album.get(*k).and_then(J::as_str)).filter(|c| c.starts_with("https://")).map(str::to_string)
+}
+
+async fn lookup_cover(title: &str, artist: &str) -> Option<String> {
+    let queries = [format!("artist:\"{artist}\" track:\"{title}\""), format!("{artist} {title}")];
+    for q in queries.iter().filter(|q| !q.trim().is_empty()) {
+        let resp = crate::net::client().get("https://api.deezer.com/search").query(&[("q", q.as_str()), ("limit", "1")]).timeout(std::time::Duration::from_secs(8)).send().await.ok()?;
+        if !resp.status().is_success() {
+            continue;
+        }
+        if let Some(found) = resp.json::<J>().await.ok().as_ref().and_then(deezer_cover_from) {
+            return Some(found);
+        }
+    }
+    None
+}
 
 fn slice128(value: &str) -> String {
     String::from_utf16_lossy(&value.encode_utf16().take(128).collect::<Vec<_>>())
@@ -357,12 +384,35 @@ pub fn now_playing(info: J) {
     let duration = info.get("duration").and_then(J::as_f64).unwrap_or(0.0);
     let rate = info.get("playbackRate").and_then(J::as_f64).filter(|r| (0.5..=2.0).contains(r)).unwrap_or(1.0);
     let now = now_ms() as f64 / 1000.0;
+    let needs_lookup = public_cover(opt_text(&info, "cover").as_deref()).is_none() && !COVER_LOOKUP.lock().contains_key(&key);
+    if needs_lookup {
+        COVER_LOOKUP.lock().insert(key.clone(), None);
+        let (lookup_key, lookup_title, lookup_artist) = (key.clone(), title.clone(), artist.clone());
+        tauri::async_runtime::spawn(async move {
+            let found = lookup_cover(&lookup_title, &lookup_artist).await;
+            if found.is_none() {
+                return;
+            }
+            COVER_LOOKUP.lock().insert(lookup_key.clone(), found.clone());
+            let still_current = {
+                let mut st = STATE.lock();
+                let same = st.current_key.as_deref() == Some(lookup_key.as_str());
+                if same {
+                    st.large_image = found;
+                }
+                same
+            };
+            if still_current {
+                push_current_state();
+            }
+        });
+    }
     let changed = {
         let mut st = STATE.lock();
         let changed = st.current_key.as_deref() != Some(key.as_str());
         st.song = title.clone();
         st.artist = artist.clone();
-        st.large_image = opt_text(&info, "cover");
+        st.large_image = public_cover(opt_text(&info, "cover").as_deref()).or_else(|| COVER_LOOKUP.lock().get(&key).cloned().flatten());
         st.large_text = build_large_text(&title, &artist, text(&info, "playlistName"), flag(&s, "discordShowApp"), flag(&s, "discordShowPlaylist"));
         st.rate = rate;
         st.start_ts = now - current / rate;
@@ -775,5 +825,23 @@ mod tests {
         let q = gateway::build_presence(&json!({"songName": "A", "startTs": 10.0, "isPaused": true}));
         assert_eq!(q["status"], "idle");
         assert!(q["activities"][0].get("timestamps").is_none());
+    }
+
+    #[test]
+    fn discord_yalnizca_herkese_acik_https_kapagi_gonderilir() {
+        assert_eq!(public_cover(Some("https://i.ytimg.com/vi/x/hq.jpg")).as_deref(), Some("https://i.ytimg.com/vi/x/hq.jpg"));
+        assert_eq!(public_cover(Some("C:\\Muzik\\kapak.jpg")), None);
+        assert_eq!(public_cover(Some("file:///C:/covers/a.jpg")), None);
+        assert_eq!(public_cover(Some("data:image/jpeg;base64,AAAA")), None);
+        assert_eq!(public_cover(Some("http://ornek.test/a.jpg")), None);
+        assert_eq!(public_cover(None), None);
+    }
+
+    #[test]
+    fn deezer_yanitindan_kapak_secilir() {
+        let body = json!({"data": [{"album": {"cover_big": "https://c/big.jpg", "cover_xl": "https://c/xl.jpg"}}]});
+        assert_eq!(deezer_cover_from(&body).as_deref(), Some("https://c/xl.jpg"));
+        assert_eq!(deezer_cover_from(&json!({"data": []})), None);
+        assert_eq!(deezer_cover_from(&json!({"data": [{"album": {"cover_xl": "http://c/x.jpg"}}]})), None);
     }
 }

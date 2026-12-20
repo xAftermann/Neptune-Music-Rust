@@ -19,7 +19,13 @@ const STYLES_8D: [&str; 5] = ["pure", "echo", "hall", "deep", "fast"];
 const QUALITIES: [&str; 6] = ["best", "320k", "256k", "192k", "128k", "lossless"];
 const SHORTCUT_ACTIONS: [&str; 13] = ["playPause", "next", "prev", "volumeUp", "volumeDown", "mute", "favorite", "sleepTimer", "shuffle", "repeat", "miniPlayer", "karaoke", "voiceCommand"];
 const APPEARANCE_KEYS: [&str; 12] = ["accentColor", "toolkitIconColor", "titleBarColor", "sidebarColor", "sidebarOpacity", "sidebarWidth", "sidebarFontSize", "playerBarColor", "playerBarOpacity", "playerBarVisible", "lyricsPanelOpacity", "themePreset"];
-pub const DEFAULT_UPDATE_URL: &str = "https://pub-007342be1d9a49f2901b1ffbbb15fade.r2.dev/updates/latest.json";
+/// Güncelleme bildiriminin tek geçerli adresi. Bu adres ve
+/// `UPDATE_HOST` birlikte değiştirilir; bildirim ayrıca imza ile doğrulanır.
+pub const DEFAULT_UPDATE_URL: &str = "https://updates.neptuneclient.pro/latest.json";
+/// İndirme bağlantısı yalnızca bu sunucuda olabilir.
+pub const UPDATE_HOST: &str = "updates.neptuneclient.pro";
+/// Güncelleme imzalarını doğrulayan Ed25519 açık anahtarı (base64). Özel anahtar yalnızca yayıncıdadır.
+pub const UPDATE_PUBLIC_KEY: &str = "7F0eKxJ5nqkMMljxQTz+C/Qg3KLHBHUDpVMIE4TsOl4=";
 
 pub fn resolve_system_default_language(raw: Option<&str>) -> &'static str {
     let locale = raw.map(str::to_string).or_else(sys_locale::get_locale).unwrap_or_default().trim().to_lowercase();
