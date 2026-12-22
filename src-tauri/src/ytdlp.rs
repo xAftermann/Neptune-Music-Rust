@@ -15,7 +15,40 @@ static PROGRESS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[download\]\s+
 static SPEED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)at\s+([^\s]+/s)").unwrap());
 static ETA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)ETA\s+([\d:]+)").unwrap());
 static YOUTUBE_PAGE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(https?://)?(www\.)?(youtube\.com|youtu\.be)/.+").unwrap());
-static FORBIDDEN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)403|forbidden").unwrap());
+static RETRY_CLIENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)403|forbidden|requested format is not available").unwrap());
+
+/// Sırayla denenecek YouTube istemcileri. İlki boş: seçimi yt-dlp yapar, böylece YouTube bir
+/// istemciyi bozduğunda yt-dlp güncellemesi sorunu kendiliğinden giderir. Diğerleri yedektir.
+const CLIENTS: [Option<&str>; 3] = [None, Some("youtube:player_client=android_vr,web"), Some("youtube:player_client=android")];
+
+fn client_flags(flags: &[String], client: Option<&str>) -> Vec<String> {
+    let mut out = flags.to_vec();
+    if let Some(client) = client {
+        out.extend(["--extractor-args".to_string(), client.to_string()]);
+    }
+    out
+}
+
+/// İstemciye bağlı bir hata (403, format yok) alınırsa işi sıradaki istemciyle yineler.
+/// Hepsi başarısız olursa ilk (asıl) hata döner.
+async fn with_client_fallback<T, F, Fut>(mut run: F) -> Result<T>
+where
+    F: FnMut(Option<&'static str>) -> Fut,
+    Fut: std::future::Future<Output = Result<T>>,
+{
+    let mut first = None;
+    for client in CLIENTS {
+        match run(client).await {
+            Ok(value) => return Ok(value),
+            Err(e) if RETRY_CLIENT.is_match(&e.to_string()) => {
+                log::warn!("[ytdlp] {} istemcisi başarısız: {e}", client.unwrap_or("varsayılan"));
+                first.get_or_insert(e);
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    Err(first.unwrap_or_else(|| anyhow!("YouTube akışı alınamadı.")))
+}
 
 /// Çalışan bir yt-dlp sürecini durdurmak için tutamaç. yt-dlp.exe alt süreç açtığı için
 /// durdurma tüm süreç ağacına uygulanır.
@@ -190,18 +223,15 @@ fn split_dash(title: &str, artist: String) -> (String, String) {
 }
 
 pub async fn get_stream_source(url: &str) -> Result<J> {
-    let flags = |format: &str, client: &str| {
-        let mut f = s(&["--dump-single-json", "--no-playlist", "--no-warnings", "--skip-download"]);
-        f.extend(["--format".to_string(), format.to_string(), "--extractor-args".to_string(), client.to_string()]);
-        f
-    };
-    let info = match run_json(url, &flags("bestaudio[ext=m4a][acodec^=mp4a]/bestaudio[ext=m4a]/bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio/best", "youtube:player_client=android_vr,web"), 120, false).await {
-        Ok(info) => info,
-        Err(e) if FORBIDDEN.is_match(&e.to_string()) => {
-            run_json(url, &flags("bestaudio[ext=m4a][acodec^=mp4a]/bestaudio[ext=m4a]/bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio", "youtube:player_client=android"), 120, false).await?
-        }
-        Err(e) => return Err(e),
-    };
+    let mut flags = s(&["--dump-single-json", "--no-playlist", "--no-warnings", "--skip-download"]);
+    flags.extend(s(&["--format", "bestaudio[ext=m4a][acodec^=mp4a]/bestaudio[ext=m4a]/bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio"]));
+    // m3u8 akışı oynatıcıda çalmaz; doğrudan https ses dosyası tercih edilir.
+    flags.extend(s(&["--format-sort", "proto:https"]));
+    let info = with_client_fallback(|client| {
+        let flags = client_flags(&flags, client);
+        async move { run_json(url, &flags, 120, false).await }
+    })
+    .await?;
     let data = first_entry(info);
     let stream_url = opt_text(&data, "url").ok_or_else(|| anyhow!("Şarkı için oynatılabilir akış bulunamadı."))?;
     let acodec = text(&data, "acodec");
@@ -232,9 +262,9 @@ pub async fn download_audio(url: &str, out_dir: &Path, base_name: &str, format: 
     let template = out_dir.join(format!("{base_name}.%(ext)s"));
     let quality = options.download_quality.clone().unwrap_or_else(|| "best".into());
     let audio_quality = if ["320k", "256k", "192k", "128k"].contains(&quality.as_str()) { quality.clone() } else { "0".to_string() };
-    let build = |fmt: &str, client: &str| {
+    let build = |fmt: &str| {
         let mut f = vec![
-            "--extract-audio".to_string(), "--audio-format".to_string(), audio_format.to_string(), "--audio-quality".to_string(), audio_quality.clone(), "--format".to_string(), fmt.to_string(), "--extractor-args".to_string(), client.to_string(),
+            "--extract-audio".to_string(), "--audio-format".to_string(), audio_format.to_string(), "--audio-quality".to_string(), audio_quality.clone(), "--format".to_string(), fmt.to_string(),
             "--output".to_string(), path_string(&template), "--ffmpeg-location".to_string(), path_string(&paths::ffmpeg()), "--no-playlist".to_string(), "--no-warnings".to_string(), "--prefer-free-formats".to_string(), "--newline".to_string(),
             "--concurrent-fragments".to_string(), "8".to_string(), "--retries".to_string(), "3".to_string(), "--fragment-retries".to_string(), "3".to_string(), "--continue".to_string(), "--part".to_string(),
         ];
@@ -245,17 +275,14 @@ pub async fn download_audio(url: &str, out_dir: &Path, base_name: &str, format: 
         }
         f
     };
-    let (first_format, first_client) = if options.stream_safe {
-        ("bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio/best", "youtube:player_client=android_vr,web")
-    } else {
-        ("bestaudio/best", "youtube:player_client=android")
-    };
-    if let Err(e) = run_with_progress(url, &build(first_format, first_client), handle.as_ref(), progress.as_ref()).await {
-        if !FORBIDDEN.is_match(&e.to_string()) {
-            return Err(e);
-        }
-        run_with_progress(url, &build("bestaudio/best", "youtube:player_client=android"), handle.as_ref(), progress.as_ref()).await?;
-    }
+    let format = if options.stream_safe { "bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio/best" } else { "bestaudio/best" };
+    let flags = build(format);
+    with_client_fallback(|client| {
+        let flags = client_flags(&flags, client);
+        let (handle, progress) = (handle.as_ref(), progress.as_ref());
+        async move { run_with_progress(url, &flags, handle, progress).await }
+    })
+    .await?;
     let file = out_dir.join(format!("{base_name}.{audio_format}"));
     verify_downloaded_audio(&file).await?;
     Ok(path_string(&file))
@@ -267,9 +294,14 @@ pub async fn download_background_video(url: &str, out_dir: &Path, base_name: &st
     let format = format!("bestvideo[height<={height}][fps<=30]/best[height<={height}][fps<=30]");
     let flags = vec![
         "--format".to_string(), format, "--output".to_string(), path_string(&template), "--no-playlist".to_string(), "--no-warnings".to_string(), "--newline".to_string(), "--retries".to_string(), "3".to_string(), "--fragment-retries".to_string(),
-        "3".to_string(), "--continue".to_string(), "--part".to_string(), "--extractor-args".to_string(), "youtube:player_client=android".to_string(),
+        "3".to_string(), "--continue".to_string(), "--part".to_string(),
     ];
-    run_with_progress(url, &flags, handle.as_ref(), progress.as_ref()).await?;
+    with_client_fallback(|client| {
+        let flags = client_flags(&flags, client);
+        let (handle, progress) = (handle.as_ref(), progress.as_ref());
+        async move { run_with_progress(url, &flags, handle, progress).await }
+    })
+    .await?;
     let prefix = format!("{base_name}_background.");
     let mut newest: Option<(std::time::SystemTime, std::path::PathBuf)> = None;
     for entry in std::fs::read_dir(out_dir)?.flatten() {
@@ -657,6 +689,32 @@ pub fn waveform_peaks(pcm: &[u8], buckets: usize) -> Vec<J> {
             crate::util::num(crate::util::js_round(max as f64 / 32768.0 * 100.0) / 100.0)
         })
         .collect()
+}
+
+#[cfg(test)]
+mod client_tests {
+    use super::*;
+
+    #[test]
+    fn format_hatasinda_siradaki_istemci_denenir() {
+        let rt = tokio::runtime::Builder::new_current_thread().build().unwrap();
+        let mut seen = Vec::new();
+        let result = rt.block_on(with_client_fallback(|client| {
+            seen.push(client);
+            let ok = client.is_some();
+            async move { if ok { Ok(1) } else { Err(anyhow!("ERROR: [youtube] x: Requested format is not available.")) } }
+        }));
+        assert_eq!(result.unwrap(), 1);
+        assert_eq!(seen, vec![CLIENTS[0], CLIENTS[1]]);
+
+        let mut calls = 0;
+        let failed: Result<()> = rt.block_on(with_client_fallback(|_| {
+            calls += 1;
+            async { Err(anyhow!("Video unavailable")) }
+        }));
+        assert!(failed.is_err());
+        assert_eq!(calls, 1, "istemciyle ilgisi olmayan hata yinelenmez");
+    }
 }
 
 #[cfg(test)]

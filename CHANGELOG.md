@@ -2,10 +2,17 @@
 
 ## Sürüm Politikası (Versioning Policy)
 Neptune Music sürüm numaralandırması aşağıdaki standart kurallara göre ilerler:
-- **Mevcut Taban Sürüm:** `R11.1` (`11.1.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
+- **Mevcut Taban Sürüm:** `R11.2` (`11.2.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
 - **Büyük Güncelleme (Major Update):** `+v1` (Örn: `v24` -> `v25`) — Temel mimari değişiklikler, köklü API yenilikleri veya büyük sistem entegrasyonları.
 - **Küçük Güncelleme (Minor Update):** `+v0.1` (Örn: `v24.1` -> `v24.2`) — Yeni özellikler, arayüz geliştirmeleri, performans iyileştirmeleri ve hata düzeltmeleri.
 - **Kayıt Standardı:** Her sürüm başlığı altında **Eklenenler** ve **Değiştirilenler / Düzeltilenler** alt başlıklarıyla tüm değişiklikler detaylı olarak listelenir.
+
+---
+
+## R11.2 (11.2.0) — 2026-12-23
+
+### Düzeltilenler
+- **"Requested format is not available" Hatası:** YouTube bazı istemcilere ses dosyası vermeyi bıraktığı için şarkı indirme, anında çalma ve arka plan videosu başarısız olabiliyordu. Artık istemciyi yt-dlp seçiyor; hata alınırsa yedek istemciler sırayla deneniyor.
 
 ---
 
