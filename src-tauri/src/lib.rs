@@ -241,8 +241,7 @@ pub fn run() {
             records::download_history::mark_interrupted();
             startup::mark("veri ve eklentiler hazır");
             if !hidden {
-                windows::create_splash(app.handle());
-                startup::mark("açılış ekranı istendi");
+                windows::queue_splash(app.handle());
             }
             let handle = app.handle().clone();
             // Medya araçları denetimi (yt-dlp, node, ffmpeg çalıştırılır; yaklaşık 1,2 sn) pencere açılışını

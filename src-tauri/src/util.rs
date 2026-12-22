@@ -194,8 +194,7 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 }
 
 /// JSON.stringify(value, null, '\t') ile aynı girinti; eski sürümle uyumlu dosya üretir.
-pub fn to_tab_json(value: &J) -> Vec<u8> {
-    use serde::Serialize;
+pub fn to_tab_json<T: serde::Serialize>(value: &T) -> Vec<u8> {
     let mut out = Vec::with_capacity(1024);
     let fmt = serde_json::ser::PrettyFormatter::with_indent(b"\t");
     let mut ser = serde_json::Serializer::with_formatter(&mut out, fmt);

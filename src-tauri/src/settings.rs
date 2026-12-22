@@ -67,9 +67,12 @@ pub fn defaults() -> J {
 
 pub struct Settings {
     pub store: Store,
+    cached: J,
+    /// Önbelleğin kurulduğu andaki depo ve kart listesi sayaçları.
+    cached_for: Option<(u64, u64)>,
 }
 
-static SETTINGS: LazyLock<Mutex<Settings>> = LazyLock::new(|| Mutex::new(Settings { store: Store::open_safe("settings", defaults()) }));
+static SETTINGS: LazyLock<Mutex<Settings>> = LazyLock::new(|| Mutex::new(Settings::new(Store::open_safe("settings", defaults()))));
 
 fn hex_token() -> String {
     use rand::RngCore;
@@ -100,6 +103,23 @@ pub fn normalize_playback_rate(value: f64) -> f64 {
 }
 
 impl Settings {
+    fn new(store: Store) -> Self {
+        Self { store, cached: J::Null, cached_for: None }
+    }
+
+    /// Güncel ayarlar. Yaklaşık 120 alanlık liste yalnızca depo ya da kart listesi değişince yeniden
+    /// kurulur; tek bir ayarı okumak (saniyede defalarca olur) artık listeyi baştan üretmez.
+    fn current(&mut self) -> &J {
+        let key = |s: &Self| Some((s.store.revision(), crate::gpu::generation()));
+        if self.cached_for.is_none() || self.cached_for != key(self) {
+            self.migrate();
+            self.cached = self.snapshot();
+            // Anahtar sonra alınır: taşıma ve ilk kart algılaması sayaçları ilerletir.
+            self.cached_for = key(self);
+        }
+        &self.cached
+    }
+
     fn g(&self, key: &str) -> J {
         self.store.get_or_null(key)
     }
@@ -411,16 +431,15 @@ fn number_of(value: &J, key: &str) -> Option<f64> {
 
 pub fn get_all() -> J {
     let mut guard = SETTINGS.lock();
-    guard.migrate();
-    guard.snapshot()
+    guard.current().clone()
 }
 
 pub fn get(key: &str) -> J {
-    get_all().get(key).cloned().unwrap_or(J::Null)
+    SETTINGS.lock().current().get(key).cloned().unwrap_or(J::Null)
 }
 
 pub fn get_flag(key: &str) -> bool {
-    flag(&get_all(), key)
+    flag(SETTINGS.lock().current(), key)
 }
 
 /// Şifreli olmayan ham anahtar okuma (ör. yalnızca dosyada duran eski alanlar).
@@ -431,8 +450,7 @@ pub fn raw_get(key: &str) -> J {
 pub fn update(patch: &J) -> J {
     let mut guard = SETTINGS.lock();
     guard.apply(patch);
-    guard.migrate();
-    guard.snapshot()
+    guard.current().clone()
 }
 
 pub fn set_background(path: J, kind: J) -> J {
@@ -440,8 +458,7 @@ pub fn set_background(path: J, kind: J) -> J {
     guard.store.put("backgroundPath", path);
     guard.store.put("backgroundType", kind);
     guard.store.commit();
-    guard.migrate();
-    guard.snapshot()
+    guard.current().clone()
 }
 
 pub fn reset_background() -> J {
@@ -451,8 +468,7 @@ pub fn reset_background() -> J {
     let builtin = guard.store.default_of("builtinBackground");
     guard.store.put("builtinBackground", builtin);
     guard.store.commit();
-    guard.migrate();
-    guard.snapshot()
+    guard.current().clone()
 }
 
 pub fn reset_appearance() -> J {
@@ -464,8 +480,7 @@ pub fn reset_appearance() -> J {
     guard.store.put("backgroundPath", J::Null);
     guard.store.put("backgroundType", J::Null);
     guard.store.commit();
-    guard.migrate();
-    guard.snapshot()
+    guard.current().clone()
 }
 
 pub fn regenerate_api_token() -> String {
@@ -557,7 +572,7 @@ mod tests {
 
     fn fresh() -> Settings {
         let dir = std::env::temp_dir().join(format!("neptune-settings-{}", uuid::Uuid::new_v4()));
-        Settings { store: Store::open_in(&dir, "settings", defaults(), true) }
+        Settings::new(Store::open_in(&dir, "settings", defaults(), true))
     }
 
     #[test]
@@ -594,6 +609,22 @@ mod tests {
         let mut s = fresh();
         s.apply(&json!({"trackVideoDownload": true}));
         assert_eq!(s.g("trackVideoAutoDownload"), json!(true));
+    }
+
+    #[test]
+    fn onbellek_degisiklikten_sonra_yenilenir() {
+        let mut s = fresh();
+        let first = s.current().clone();
+        assert_eq!(first, s.snapshot());
+        let key = s.cached_for;
+        s.current();
+        assert_eq!(s.cached_for, key);
+        s.apply(&json!({"backgroundGpuSaver": false}));
+        assert_eq!(s.current()["backgroundGpuSaver"], json!(false));
+        s.store.put("backgroundPath", json!("C:/a.png"));
+        assert_eq!(s.current()["backgroundPath"], json!("C:/a.png"));
+        let cached = s.current().clone();
+        assert_eq!(cached, s.snapshot());
     }
 
     #[test]

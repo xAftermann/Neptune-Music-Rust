@@ -75,3 +75,52 @@ test('Pencere ve arka plan WebView2 rengi uygulama temasıyla aynı siyahtır', 
   assert.match(windows, /\.visible\(false\)\.background_color\(tauri::webview::Color\(0, 0, 0, 255\)\)/);
   assert.match(windows, /SetDefaultBackgroundColor\(COREWEBVIEW2_COLOR \{ A: 255, R: 0, G: 0, B: 0 \}\)/);
 });
+
+// Sayfanın load olayı internetteki kapaklar ve arka plan videosu inene kadar gelmez.
+function runReadyScript({ firstScreen, frames = true }) {
+  const vm = require('node:vm');
+  const timers = [];
+  const listeners = {};
+  let sent = 0;
+  const window = { neptune: { windowReady: () => { sent += 1; } }, addEventListener() {}, __neptuneFirstScreen: firstScreen };
+  vm.runInNewContext(readyScript, {
+    window,
+    document: { readyState: 'interactive', addEventListener: (name, fn) => { listeners[name] = fn; } },
+    setTimeout: (fn, ms) => { timers.push({ fn, ms }); },
+    requestAnimationFrame: (fn) => { if (frames) fn(); },
+    Promise
+  });
+  const flush = async (limit) => {
+    for (let i = 0; i < 5; i += 1) await null;
+    for (const t of timers.splice(0)) { if (t.ms <= limit) t.fn(); else timers.push(t); }
+    for (let i = 0; i < 5; i += 1) await null;
+  };
+  return { listeners, flush, sent: () => sent };
+}
+
+test('Pencere internet kaynakları beklenmeden, ayarlar ve kitaplık gelince gösterilir', async () => {
+  let resolve;
+  const env = runReadyScript({ firstScreen: new Promise((r) => { resolve = r; }) });
+  assert.equal(env.listeners.load, undefined);
+  env.listeners.DOMContentLoaded();
+  await env.flush(1000);
+  assert.equal(env.sent(), 0);
+  resolve();
+  await env.flush(0);
+  await env.flush(0);
+  assert.equal(env.sent(), 1);
+});
+
+test('İlk ekran gecikse ya da kare üretilmese bile sinyal gider ve yalnızca bir kez gider', async () => {
+  const env = runReadyScript({ firstScreen: new Promise(() => {}), frames: false });
+  env.listeners.DOMContentLoaded();
+  await env.flush(1500);
+  await env.flush(400);
+  await env.flush(9999);
+  assert.equal(env.sent(), 1);
+});
+
+test('index.html arka plan videosunu ayarlar okunmadan indirmeye başlamaz', () => {
+  const tag = indexHtml.match(/<video id="bg-video"[^>]*>/)[0];
+  assert.doesNotMatch(tag, /\ssrc=/);
+});

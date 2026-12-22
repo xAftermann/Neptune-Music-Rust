@@ -269,18 +269,20 @@
     const blocked = document.getElementById('sandbox-blocked-count');
 
     const tr = (key, fallback, vars) => (typeof window.__neptuneT === 'function' ? window.__neptuneT(key, vars) : fallback);
-    if (badge) badge.textContent = tr('sandbox.statusActive', 'Aktif (İzole)');
-    if (gpu) gpu.textContent = tr('sandbox.gpuActive', 'GPU Aktif (Sıfır Kopyalama)');
+    // Aynı metni yeniden yazmak her turda boşuna DOM değişikliği üretiyordu.
+    const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+    if (badge) write(badge, tr('sandbox.statusActive', 'Aktif (İzole)'));
+    if (gpu) write(gpu, tr('sandbox.gpuActive', 'GPU Aktif (Sıfır Kopyalama)'));
     if (throttle) {
-      throttle.textContent = sandboxMetrics.videoThrottling.state === 'suspended_0fps'
+      write(throttle, sandboxMetrics.videoThrottling.state === 'suspended_0fps'
         ? tr('sandbox.videoSuspended', 'Askıya Alındı (0 FPS)')
-        : tr('sandbox.videoIdle', 'Görünmezken 0 FPS');
+        : tr('sandbox.videoIdle', 'Görünmezken 0 FPS'));
     }
     if (pool) {
-      pool.textContent = tr('sandbox.poolActive', `Aktif (${sandboxMetrics.poolStats.buffersReused} yeniden kullanım)`, { n: sandboxMetrics.poolStats.buffersReused });
+      write(pool, tr('sandbox.poolActive', `Aktif (${sandboxMetrics.poolStats.buffersReused} yeniden kullanım)`, { n: sandboxMetrics.poolStats.buffersReused }));
     }
     if (blocked) {
-      blocked.textContent = tr('sandbox.blockedCount', `${sandboxMetrics.validations.blocked} adet`, { n: sandboxMetrics.validations.blocked });
+      write(blocked, tr('sandbox.blockedCount', `${sandboxMetrics.validations.blocked} adet`, { n: sandboxMetrics.validations.blocked }));
     }
   }
 

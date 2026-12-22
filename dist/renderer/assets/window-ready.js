@@ -16,15 +16,23 @@
     }
   }
 
-  function afterLoad() {
+  function afterDraw() {
     // Gizli pencerede kare üretilmeyebilir; zamanlayıcı bu durumda sinyali yine de gönderir.
-    setTimeout(send, 1200);
-    requestAnimationFrame(() => requestAnimationFrame(send));
+    setTimeout(send, 400);
+    // Kare geri çağrısı boyamadan önce çalışır; ardından gelen ilk görev ise boyamadan sonradır.
+    requestAnimationFrame(() => setTimeout(send, 0));
+  }
+
+  // Sayfanın load olayı beklenmez: o olay internetteki kapaklar ve arka plan videosu inene kadar gelmez,
+  // yavaş bağlantıda pencere saniyelerce açılmazdı. Ayarların ve kitaplığın ekrana gelmesi yeterlidir.
+  function afterParsed() {
+    const cap = new Promise((resolve) => { setTimeout(resolve, 1500); });
+    Promise.race([Promise.resolve(window.__neptuneFirstScreen).catch(() => {}), cap]).then(afterDraw);
   }
 
   if (document.readyState === 'complete') {
-    afterLoad();
+    afterParsed();
   } else {
-    window.addEventListener('load', afterLoad, { once: true });
+    document.addEventListener('DOMContentLoaded', afterParsed, { once: true });
   }
 })();

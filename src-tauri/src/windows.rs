@@ -253,7 +253,35 @@ pub fn save_window_bounds() {
     }
 }
 
-pub fn create_splash(app: &AppHandle) {
+/// Açılış ekranı yalnızca arayüz bu süre içinde hazır olmazsa gösterilir; hızlı açılışta fazladan bir
+/// pencere oluşturmak hem ana pencereyi geciktiriyor hem de ekranda yanıp sönüyordu.
+const SPLASH_AFTER: std::time::Duration = std::time::Duration::from_millis(1200);
+
+pub fn queue_splash(app: &AppHandle) {
+    let handle = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(SPLASH_AFTER).await;
+        let main = handle.clone();
+        let _ = handle.run_on_main_thread(move || {
+            // Hazır olma sinyali de pencere işlemlerini ana iş parçacığına bıraktığı için denetim burada yapılır.
+            if !MAIN_READY.load(Ordering::SeqCst) {
+                create_splash(&main);
+                crate::startup::mark("açılış ekranı istendi");
+                if MAIN_READY.load(Ordering::SeqCst) {
+                    close_splash();
+                }
+            }
+        });
+    });
+}
+
+fn close_splash() {
+    if let Some(splash) = events::window(SPLASH) {
+        let _ = splash.destroy();
+    }
+}
+
+fn create_splash(app: &AppHandle) {
     let result = builder(app, SPLASH, "splash.html").inner_size(360.0, 220.0).resizable(false).center().background_color(tauri::webview::Color(0, 0, 0, 255)).build();
     if let Err(e) = result {
         log::warn!("[splash] pencere açılamadı: {e}");
@@ -360,9 +388,7 @@ pub fn main_ready() {
         return;
     }
     crate::startup::mark("arayüz hazır");
-    if let Some(splash) = events::window(SPLASH) {
-        let _ = splash.destroy();
-    }
+    close_splash();
     let requested = SHOW_AFTER_READY.swap(false, Ordering::SeqCst);
     if START_HIDDEN.load(Ordering::SeqCst) && !requested {
         return;

@@ -2,10 +2,21 @@
 
 ## Sürüm Politikası (Versioning Policy)
 Neptune Music sürüm numaralandırması aşağıdaki standart kurallara göre ilerler:
-- **Mevcut Taban Sürüm:** `R11` (`11.0.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
+- **Mevcut Taban Sürüm:** `R11.1` (`11.1.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
 - **Büyük Güncelleme (Major Update):** `+v1` (Örn: `v24` -> `v25`) — Temel mimari değişiklikler, köklü API yenilikleri veya büyük sistem entegrasyonları.
 - **Küçük Güncelleme (Minor Update):** `+v0.1` (Örn: `v24.1` -> `v24.2`) — Yeni özellikler, arayüz geliştirmeleri, performans iyileştirmeleri ve hata düzeltmeleri.
 - **Kayıt Standardı:** Her sürüm başlığı altında **Eklenenler** ve **Değiştirilenler / Düzeltilenler** alt başlıklarıyla tüm değişiklikler detaylı olarak listelenir.
+
+---
+
+## R11.1 (11.1.0) — 2026-12-22
+
+### Değiştirilenler / Düzeltilenler
+- **Açılış Yaklaşık Dört Kat Hızlandı:** Pencere, internetteki kapaklar ve arka plan videosu inene kadar bekletiliyordu; yavaş bağlantıda açılış saniyelerce uzuyordu. Artık ayarlar ve kitaplık ekrana gelince açılır (ölçüm: 2,1-2,9 saniyeden 0,6-0,8 saniyeye; 3000 şarkılık kitaplıkta yaklaşık 1 saniye). Açılış ekranı yalnızca arayüz 1,2 saniyede hazır olmazsa gösterilir.
+- **Gereksiz Video İndirme:** Uygulama her açılışta, başka bir arka plan seçili olsa bile varsayılan arka plan videosunu da internetten yüklemeye başlıyordu. Artık yalnızca seçili arka plan yüklenir, bilgisayara inmişse doğrudan oradan açılır.
+- **Şarkı Sözü Ekranı:** Söz ekranı her karede bütün kelimeleri yeniden yazıyordu. Artık yalnızca değişen kelime güncellenir, müzik duraklatılınca döngü durur (betik yükü saniyede 75 ms'den 13 ms'ye, duraklatılmışken 39 ms'den 2 ms'ye indi).
+- **Ayarlar ve Disk:** Tek bir ayarı okumak yaklaşık 120 ayarlık listeyi baştan kuruyordu; liste artık yalnızca bir ayar değişince yenilenir. İçeriği değişmeyen veri dosyası yeniden yazılmaz, yedek dosyası ana dosyayı tekrar okumadan yazılır. Ana dosya eskisi gibi diske zorlanarak yazılır.
+- **Boşa Çalışan Zamanlayıcılar:** Ayar kartlarını eklemek için sonsuza dek yoklama yapan zamanlayıcılar durduruldu, liste yenilenirken kartların defalarca taranması önlendi, süs animasyonlarının stil hesapları birleştirildi. Listelerdeki kapaklar ekrana gelince yüklenir.
 
 ---
 

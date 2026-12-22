@@ -166,5 +166,9 @@
   } else {
     add();
   }
-  setInterval(add, 1000);
+  // Kart eklenince yoklama biter.
+  const timer = setInterval(() => {
+    add();
+    if (document.getElementById('smart-rule-card')) clearInterval(timer);
+  }, 1000);
 })();

@@ -165,6 +165,24 @@ test('Odak dışında ve stil duraklattığında süs animasyonu ilerlemez', () 
   assert.ok(animation.currentTime > frozenAt && animation.currentTime < frozenAt + 800);
 });
 
+test('Bir adımda bütün stiller zamanlar yazılmadan önce okunur', () => {
+  const env = createWindow();
+  const order = [];
+  env.window.getComputedStyle = () => { order.push('oku'); return { animationPlayState: 'running' }; };
+  for (let i = 0; i < 3; i += 1) {
+    const animation = createAnimation();
+    const pause = animation.pause;
+    animation.pause = function wrapped() {
+      pause.call(this);
+      let value = this.currentTime;
+      Object.defineProperty(this, 'currentTime', { configurable: true, get: () => value, set: (next) => { value = next; order.push('yaz'); } });
+    };
+    env.animations.push(animation);
+  }
+  env.window.__neptuneFrameBudget.stepAnimations();
+  assert.deepEqual(order, ['oku', 'oku', 'oku', 'yaz', 'yaz', 'yaz']);
+});
+
 test('Betik diğer betiklerden önce yüklenir', () => {
   const html = fs.readFileSync(path.join(assets, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);

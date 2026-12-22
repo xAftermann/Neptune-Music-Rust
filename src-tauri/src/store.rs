@@ -3,8 +3,27 @@
 //! yedek de bozuksa arşivlenip varsayılanlarla yeniden başlar.
 use crate::paths;
 use crate::util::{atomic_write, now_ms, to_tab_json, J};
+use parking_lot::Mutex;
 use serde_json::{Map, Value};
+use std::hash::Hasher;
 use std::path::{Path, PathBuf};
+use std::time::SystemTime;
+
+/// Diske en son yazılan içeriğin izi. Dosya o zamandan beri dışarıdan değişmediyse aynı içerik
+/// ikinci kez yazılmaz.
+#[derive(PartialEq, Clone, Copy)]
+struct Written {
+    hash: u64,
+    len: u64,
+    modified: Option<SystemTime>,
+}
+
+fn written_state(path: &Path, bytes: &[u8]) -> Option<Written> {
+    let meta = std::fs::metadata(path).ok()?;
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    hasher.write(bytes);
+    (meta.len() == bytes.len() as u64).then(|| Written { hash: hasher.finish(), len: meta.len(), modified: meta.modified().ok() })
+}
 
 pub struct Store {
     pub path: PathBuf,
@@ -12,11 +31,16 @@ pub struct Store {
     data: Map<String, Value>,
     defaults: Map<String, Value>,
     keep_backup: bool,
+    revision: u64,
+    written: Mutex<Option<Written>>,
 }
 
 fn read_valid(path: &Path) -> Option<Map<String, Value>> {
-    let text = std::fs::read(path).ok()?;
-    let text = String::from_utf8_lossy(&text);
+    parse_valid(&std::fs::read(path).ok()?)
+}
+
+fn parse_valid(bytes: &[u8]) -> Option<Map<String, Value>> {
+    let text = String::from_utf8_lossy(bytes);
     let trimmed = text.trim().trim_start_matches('\u{feff}');
     if trimmed.is_empty() {
         return None;
@@ -66,17 +90,30 @@ impl Store {
                 data.insert(k, v);
             }
         }
-        let store = Self { path, backup_path, data, defaults, keep_backup };
-        store.save_backup();
+        let store = Self { path, backup_path, data, defaults, keep_backup, revision: 0, written: Mutex::new(None) };
+        store.refresh_backup();
         store
     }
 
-    fn save_backup(&self) {
-        if !self.keep_backup || read_valid(&self.path).is_none() {
+    /// Açılışta yedek, geçerli ana dosyayla eşitlenir ve diske kesin yazılır. Zaten aynıysa dokunulmaz.
+    fn refresh_backup(&self) {
+        if !self.keep_backup {
+            return;
+        }
+        let Ok(bytes) = std::fs::read(&self.path) else { return };
+        if std::fs::read(&self.backup_path).map(|old| old == bytes).unwrap_or(false) || parse_valid(&bytes).is_none() {
+            return;
+        }
+        self.save_backup(&bytes, true);
+    }
+
+    /// Ana dosya bu noktada diske kesin yazılmıştır; olağan yazımlarda yedek için ayrıca beklenmez.
+    fn save_backup(&self, bytes: &[u8], durable: bool) {
+        if !self.keep_backup {
             return;
         }
         let tmp = self.backup_path.with_extension("bak.tmp");
-        let copied = std::fs::read(&self.path).and_then(|bytes| crate::util::write_durable(&tmp, &bytes));
+        let copied = if durable { crate::util::write_durable(&tmp, bytes) } else { std::fs::write(&tmp, bytes) };
         if copied.is_ok() {
             let _ = std::fs::rename(&tmp, &self.backup_path);
         } else {
@@ -106,17 +143,31 @@ impl Store {
 
     /// Belleği günceller, diske yazmaz; toplu değişikliklerde commit ile tek yazım yapılır.
     pub fn put(&mut self, key: &str, value: J) {
+        self.revision += 1;
         self.data.insert(key.to_string(), value);
     }
 
+    /// Bellekteki veri her değiştiğinde artar; veriden türetilen önbellekler bununla geçersiz kılınır.
+    pub fn revision(&self) -> u64 {
+        self.revision
+    }
+
     pub fn remove_key(&mut self, key: &str) {
+        self.revision += 1;
         self.data.remove(key);
     }
 
     pub fn commit(&self) {
-        let bytes = to_tab_json(&J::Object(self.data.clone()));
+        let bytes = to_tab_json(&self.data);
+        let mut written = self.written.lock();
+        if written.is_some() && *written == written_state(&self.path, &bytes) {
+            return;
+        }
         match atomic_write(&self.path, &bytes) {
-            Ok(()) => self.save_backup(),
+            Ok(()) => {
+                *written = written_state(&self.path, &bytes);
+                self.save_backup(&bytes, false);
+            }
             Err(e) => log::error!("[Store] {} yazılamadı: {e}", self.path.display()),
         }
     }
@@ -127,6 +178,7 @@ impl Store {
     }
 
     pub fn replace_all(&mut self, map: Map<String, Value>) {
+        self.revision += 1;
         self.data = map;
         self.commit();
     }
@@ -167,6 +219,36 @@ mod tests {
             .unwrap()
             .any(|e| e.unwrap().file_name().to_string_lossy().contains(".corrupt-"));
         assert!(archived);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn yedek_her_yazimda_ana_dosyayla_ayni_kalir() {
+        let dir = temp();
+        let mut store = Store::open_in(&dir, "lib", json!({"n": 0}), true);
+        for n in 1..4 {
+            store.set("n", json!(n));
+            assert_eq!(std::fs::read(dir.join("lib.json")).unwrap(), std::fs::read(dir.join("lib.json.bak")).unwrap());
+        }
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn degismeyen_icerik_yeniden_yazilmaz_ama_disaridan_degisen_dosya_duzelir() {
+        let dir = temp();
+        let path = dir.join("s.json");
+        let mut store = Store::open_in(&dir, "s", json!({"a": 1}), false);
+        store.set("a", json!(2));
+        let first = std::fs::metadata(&path).unwrap().modified().unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        store.set("a", json!(2));
+        assert_eq!(std::fs::metadata(&path).unwrap().modified().unwrap(), first);
+        std::fs::write(&path, "{}").unwrap();
+        store.set("a", json!(2));
+        assert_eq!(read_valid(&path).unwrap()["a"], json!(2));
+        std::fs::remove_file(&path).unwrap();
+        store.commit();
+        assert!(path.exists());
         let _ = std::fs::remove_dir_all(dir);
     }
 

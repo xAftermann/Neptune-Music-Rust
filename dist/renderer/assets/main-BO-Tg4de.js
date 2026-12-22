@@ -5036,7 +5036,7 @@ async function jr() {
             (e, t) => `
         <div class="ear-time-top10-row">
           <span class="ear-time-top10-rank">${t + 1}</span>
-          <img src="${e.cover || E}" draggable="false" />
+          <img src="${e.cover || E}" loading="lazy" decoding="async" draggable="false" />
           <div class="ear-time-top10-text">
             <div class="t-title">${B(e.title)}</div>
             <div class="t-artist">${B(e.artist || ``)}</div>
@@ -5456,8 +5456,8 @@ function Gr(e, t) {
     .filter(Boolean)
     .slice(0, 4);
   return n.length >= 4
-    ? `<div class="collage-cover">${n.map((e) => `<img src="${e}" draggable="false" />`).join(``)}</div>`
-    : `<img src="${t || n[0] || E}" draggable="false" />`;
+    ? `<div class="collage-cover">${n.map((e) => `<img src="${e}" loading="lazy" decoding="async" draggable="false" />`).join(``)}</div>`
+    : `<img src="${t || n[0] || E}" loading="lazy" decoding="async" draggable="false" />`;
 }
 async function H() {
   ((D = await window.neptune.getLibrary()), Rr());
@@ -6077,10 +6077,13 @@ function ai() {
     (ve.textContent = e.title || ``),
     (ye.textContent = e.artist || ``));
 }
-function oi() {
+// light: kare döngüsünden gelen çağrı. Etkin satır değişmediyse satırlara dokunulmaz; tam geçiş yine de
+// saniyede birkaç kez timeupdate ile yapılır, böylece dışarıdan yenilenen satırlar da düzelir.
+function oi(light) {
   if (!K || !S.duration) return;
   let curMs = getEffectiveLyricsTimeMs();
   let e = ei(K, curMs);
+  if (light === !0 && e === Yr) return;
   let isActiveSinging = e >= 0;
   if (
     e !== Yr &&
@@ -6099,6 +6102,7 @@ function oi() {
     t.classList.toggle(`sung`, n < e);
     if (!isAct) {
       t.querySelectorAll(`.w`).forEach((w) => {
+        w.__fill = void 0;
         w.classList.remove(`current-word`);
         if (n < e) {
           w.classList.add(`sung-word`);
@@ -6173,7 +6177,16 @@ function ci() {
 
   o.forEach((wEl, idx) => {
     let wInfo = words[idx];
-    if (!wInfo || typeof wInfo.startMs !== 'number' || typeof wInfo.endMs !== 'number') {
+    let timed = wInfo && typeof wInfo.startMs === 'number' && typeof wInfo.endMs === 'number';
+    // Kelimenin durumu: -1 henüz söylenmedi, 100 bitti, arası söyleniyor. Değişmeyen kelimeye yazılmaz.
+    let fill = !timed || curMs >= wInfo.endMs
+      ? 100
+      : curMs < wInfo.startMs
+        ? -1
+        : Math.min(99.9, Math.round(((curMs - wInfo.startMs) / Math.max(wInfo.endMs - wInfo.startMs, 40)) * 1000) / 10);
+    if (wEl.__fill === fill) return;
+    wEl.__fill = fill;
+    if (!timed) {
       wEl.style.setProperty(`--fill`, `100`);
       wEl.classList.remove(`current-word`);
       wEl.classList.add(`sung-word`);
@@ -6204,15 +6217,22 @@ function li() {
       return;
     }
     try {
-      oi();
+      oi(!0);
       ci();
     } catch (err) {
       console.warn('[lyrics] sync frame error:', err);
+    }
+    // Duraklatılmışken söz ilerlemez; döngü durur, çalma başlayınca aşağıdaki dinleyici yeniden başlatır.
+    if (S.paused) {
+      si = null;
+      return;
     }
     si = requestAnimationFrame(e);
   };
   si = requestAnimationFrame(e);
 }
+S.addEventListener(`play`, () => { pe.hidden || li(); });
+S.addEventListener(`seeked`, () => { pe.hidden || li(); });
 function ui() {
   (si !== null && cancelAnimationFrame(si), (si = null));
 }
@@ -6233,7 +6253,7 @@ function pi() {
       let n = document.createElement(`div`);
       ((n.className = `queue-row` + (t === A ? ` active` : ``)),
         (n.innerHTML = `
-      <img src="${e.cover || E}" draggable="false" />
+      <img src="${e.cover || E}" loading="lazy" decoding="async" draggable="false" />
       <div class="queue-row-text">
         <div class="t-title">${B(e.title)}</div>
         <div class="t-artist">${B(e.artist)}</div>
@@ -7902,7 +7922,7 @@ function ka() {
     e.forEach((e) => {
       let t = ra(e),
         r = e.cover ? window.neptune.toFileUrl(e.cover) : null,
-        i = r ? `<img src="${r}" draggable="false" />` : Gr(t),
+        i = r ? `<img src="${r}" loading="lazy" decoding="async" draggable="false" />` : Gr(t),
         a = document.createElement(`div`);
       ((a.className = `track-card`),
         (a.innerHTML = `
@@ -8139,7 +8159,7 @@ function Pa(e) {
       ((t.className = `track-card`),
         (t.innerHTML = `
       <div class="card-cover">
-        <img src="${e.thumbnail || E}" draggable="false" />
+        <img src="${e.thumbnail || E}" loading="lazy" decoding="async" draggable="false" />
       </div>
       <div class="t-title">${B(e.title)}</div>
       <div class="t-artist">${B(e.channel)}</div>
@@ -8521,7 +8541,7 @@ async function po() {
   let l = e.backgroundVideo !== !1;
   ((h.checked = l),
     vo(e.builtinBackground || `default`),
-    yo(e, l),
+    __firstBackground(),
     (yt.checked = e.uiSounds === !0));
   let ee = e.cornerRadius || `normal`;
   (dt.forEach((e) => {
@@ -8587,6 +8607,13 @@ var _o = {
   video14: `https://pub-007342be1d9a49f2901b1ffbbb15fade.r2.dev/background14.mp4`,
   video15: `https://pub-007342be1d9a49f2901b1ffbbb15fade.r2.dev/background15.mp4`,
 };
+// Bilgisayara indirilmiş video varsa ilk açılışta doğrudan o kullanılır; adresler öğrenilmeden kaynak
+// atanırsa aynı video önce internetten yüklenmeye başlıyordu.
+async function __firstBackground() {
+  const urls = await Promise.resolve(window.neptune.getAllBackgroundVideoUrls?.()).catch(() => null);
+  if (urls && typeof urls === `object`) window.__neptuneBackgroundUrls = { ...(window.__neptuneBackgroundUrls || {}), ...urls };
+  if (c.dataset.trackVideo !== `1`) yo($, h.checked);
+}
 function vo(e) {
   mt.textContent = n(`appearance.bgBuiltin.${e}.name`);
 }
@@ -9080,9 +9107,12 @@ async function Ao() {
     S.currentTime > 0 &&
     window.neptune.setResumeState(e.id, S.currentTime, F, U);
 }),
-  Promise.all([H(), Z()]).then(() => Ao()),
-  po(),
-  Z(),
+  (() => {
+    const lists = Promise.all([H(), Z()]);
+    // Pencere, ayarlar ve kitaplık ekrana gelince gösterilir (window-ready.js bunu bekler).
+    window.__neptuneFirstScreen = Promise.allSettled([po(), lists]);
+    lists.then(() => Ao());
+  })(),
   ea(),
   wi());
 

@@ -110,8 +110,15 @@
     }, true);
 
     const contentContainer = document.querySelector('.content') || document.body;
+    // Liste yeniden çizilirken yüzlerce değişiklik art arda gelir; kartlar kare başına bir kez taranır.
+    let cardsQueued = false;
     const cardsObserver = new MutationObserver(() => {
-      updateActiveCards(!audio.paused);
+      if (cardsQueued) return;
+      cardsQueued = true;
+      requestAnimationFrame(() => {
+        cardsQueued = false;
+        updateActiveCards(!audio.paused);
+      });
     });
     cardsObserver.observe(contentContainer, { childList: true, subtree: true });
 

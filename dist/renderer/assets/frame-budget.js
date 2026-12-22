@@ -89,8 +89,10 @@
   // Çalışan bir sonsuz animasyon her ekran yenilemesinde kare ürettirir. Duraklatılıp zamanı buradan
   // ilerletilir; böylece görünüm aynı kalır, kare sayısı ANIMATION_FPS ile sınırlanır.
   const governed = new Map();
+  let advancing = false;
 
   function stepAnimations() {
+    advancing = false;
     if (typeof doc.getAnimations !== 'function') return;
     const current = doc.getAnimations();
     const now = win.performance.now();
@@ -104,6 +106,9 @@
     if (governed.size === 0) return;
     const alive = new Set(current);
     const moving = mode() === 'focused';
+    // Önce bütün stiller okunur, sonra zamanlar yazılır. Okuma ile yazma iç içe olunca her animasyon
+    // sayfanın stilini yeniden hesaplattırıyordu.
+    const steps = [];
     for (const [animation, state] of governed) {
       // Sınıfı ya da öğesi kalkan animasyonu tarayıcı iptal eder; takipten çıkarılır.
       if (!alive.has(animation)) {
@@ -112,13 +117,15 @@
       }
       // Stil dosyasının duraklattığı animasyon (ör. çalma durunca) ilerletilmez.
       const target = animation.effect?.target;
-      const stylePaused = target && win.getComputedStyle(target, animation.effect.pseudoElement || null).animationPlayState === 'paused';
+      const stylePaused = moving && target && win.getComputedStyle(target, animation.effect.pseudoElement || null).animationPlayState === 'paused';
       if (moving && !stylePaused) {
         state.elapsed += now - state.seenAt;
-        animation.currentTime = state.elapsed;
+        steps.push([animation, state.elapsed]);
       }
       state.seenAt = now;
     }
+    for (const [animation, time] of steps) animation.currentTime = time;
+    advancing = steps.length > 0;
   }
 
   function animationLoop() {
@@ -127,8 +134,8 @@
     } catch (error) {
       console.warn('[frame-budget] animasyon adımı atlandı:', error?.message || error);
     }
-    const busy = governed.size > 0 && mode() === 'focused';
-    win.setTimeout(animationLoop, busy ? 1000 / ANIMATION_FPS : IDLE_CHECK_MS);
+    // Hepsi duraklatılmışsa (ör. müzik durunca) ilerletilecek bir şey yoktur; seyrek yoklama yeter.
+    win.setTimeout(animationLoop, advancing ? 1000 / ANIMATION_FPS : IDLE_CHECK_MS);
   }
 
   win.addEventListener('focus', () => { focused = true; rearm(); });

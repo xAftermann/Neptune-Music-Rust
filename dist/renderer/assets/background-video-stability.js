@@ -14,6 +14,11 @@
   const stabilize = () => {
     const source = video.getAttribute('src') || '';
     if (!source || source === activeSource || switching) return;
+    // İlk kaynakta kapatılacak eski video yoktur; baştan yükletmek indirmeyi iki kez başlatırdı.
+    if (!activeSource) {
+      activeSource = source;
+      return;
+    }
     activeSource = source;
     switching = true;
     video.pause();

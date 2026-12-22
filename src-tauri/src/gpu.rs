@@ -5,9 +5,16 @@
 use crate::util::{js_round, J};
 use parking_lot::Mutex;
 use serde_json::json;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::LazyLock;
 
 static CACHE: LazyLock<Mutex<Option<Vec<J>>>> = LazyLock::new(|| Mutex::new(None));
+static GENERATION: AtomicU64 = AtomicU64::new(0);
+
+/// Kart listesi her değiştiğinde artar; ayarların önbelleği varsayılan kartı buna göre yeniler.
+pub fn generation() -> u64 {
+    GENERATION.load(Ordering::SeqCst)
+}
 
 /// Ayarlarda kart numarasının DXGI sırasına göre kaydedildiğini gösteren sürüm.
 pub const GPU_INDEX_VERSION: i64 = 2;
@@ -94,7 +101,10 @@ pub fn detect_gpus(force: bool) -> Vec<J> {
         }
     }
     let list = build_gpu_list(&query_devices());
-    *cache = Some(list.clone());
+    if cache.as_ref() != Some(&list) {
+        *cache = Some(list.clone());
+        GENERATION.fetch_add(1, Ordering::SeqCst);
+    }
     list
 }
 
