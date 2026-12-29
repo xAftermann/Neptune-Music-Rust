@@ -6,7 +6,7 @@ use regex::Regex;
 use serde_json::json;
 use std::path::Path;
 use std::process::Stdio;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, LazyLock};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, BufReader};
 use tokio::process::Command;
@@ -16,6 +16,23 @@ static SPEED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)at\s+(
 static ETA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)(?-u:\b)ETA\s+([\d:]+)").unwrap());
 static YOUTUBE_PAGE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(https?://)?(www\.)?(youtube\.com|youtu\.be)/.+").unwrap());
 static RETRY_CLIENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)403|forbidden|requested format is not available").unwrap());
+
+static TLS_ERROR: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\[SSL[:\]]|_ssl\.c|SSL routines").unwrap());
+
+/// Bu oturumda TLS hatası tarayıcı taklidiyle aşıldıysa sonraki çağrılar doğrudan onu kullanır.
+static IMPERSONATE: AtomicBool = AtomicBool::new(false);
+
+/// DPI aşma araçları, antivirüsün HTTPS taraması ya da servis sağlayıcı, yt-dlp'nin Python TLS
+/// bağlantısını bozabiliyor ("[SSL: INVALID_SESSION_ID]"). `--impersonate` indirmeyi tarayıcı
+/// parmak izli ayrı bir TLS kütüphanesine geçirir. Sertifika hataları bilerek yinelenmez.
+fn tls_retry_flags(flags: &[String], error: &str) -> Option<Vec<String>> {
+    if !TLS_ERROR.is_match(error) || error.contains("CERTIFICATE_VERIFY") || flags.iter().any(|f| f == "--impersonate") {
+        return None;
+    }
+    let mut out = flags.to_vec();
+    out.extend(["--impersonate".to_string(), "chrome".to_string()]);
+    Some(out)
+}
 
 /// Sırayla denenecek YouTube istemcileri. İlki boş: seçimi yt-dlp yapar, böylece YouTube bir
 /// istemciyi bozduğunda yt-dlp güncellemesi sorunu kendiliğinden giderir. Diğerleri yedektir.
@@ -31,7 +48,7 @@ fn client_flags(flags: &[String], client: Option<&str>) -> Vec<String> {
 
 /// İstemciye bağlı bir hata (403, format yok) alınırsa işi sıradaki istemciyle yineler.
 /// Hepsi başarısız olursa ilk (asıl) hata döner.
-async fn with_client_fallback<T, F, Fut>(mut run: F) -> Result<T>
+async fn with_client_fallback<T, F, Fut>(handle: Option<&ProcessHandle>, mut run: F) -> Result<T>
 where
     F: FnMut(Option<&'static str>) -> Fut,
     Fut: std::future::Future<Output = Result<T>>,
@@ -40,7 +57,7 @@ where
     for client in CLIENTS {
         match run(client).await {
             Ok(value) => return Ok(value),
-            Err(e) if RETRY_CLIENT.is_match(&e.to_string()) => {
+            Err(e) if RETRY_CLIENT.is_match(&e.to_string()) && !handle.is_some_and(ProcessHandle::killed) => {
                 log::warn!("[ytdlp] {} istemcisi başarısız: {e}", client.unwrap_or("varsayılan"));
                 first.get_or_insert(e);
             }
@@ -53,7 +70,7 @@ where
 /// Çalışan bir yt-dlp sürecini durdurmak için tutamaç. yt-dlp.exe alt süreç açtığı için
 /// durdurma tüm süreç ağacına uygulanır.
 #[derive(Clone, Default)]
-pub struct ProcessHandle(Arc<AtomicU32>);
+pub struct ProcessHandle(Arc<AtomicU32>, Arc<AtomicBool>);
 
 impl ProcessHandle {
     pub fn set(&self, pid: u32) {
@@ -64,7 +81,13 @@ impl ProcessHandle {
         self.0.store(0, Ordering::SeqCst);
     }
 
+    /// Kullanıcı durdurduysa iş başka bir ayarla yeniden başlatılmaz.
+    pub fn killed(&self) -> bool {
+        self.1.load(Ordering::SeqCst)
+    }
+
     pub fn kill(&self) {
+        self.1.store(true, Ordering::SeqCst);
         let pid = self.0.swap(0, Ordering::SeqCst);
         if pid != 0 {
             kill_tree(pid);
@@ -90,6 +113,9 @@ fn base_command(url: &str, flags: &[String], force_ipv4: bool) -> Command {
     }
     cmd.arg("--js-runtimes").arg(format!("node:{}", paths::js_runtime().display()));
     cmd.args(flags);
+    if IMPERSONATE.load(Ordering::Relaxed) && !flags.iter().any(|f| f == "--impersonate") {
+        cmd.arg("--impersonate").arg("chrome");
+    }
     hide_console(&mut cmd);
     cmd
 }
@@ -101,6 +127,18 @@ pub fn s(values: &[&str]) -> Vec<String> {
 /// yt-dlp'yi çalıştırıp stdout JSON'unu döndürür. Bazı sonuçlar kaldırılmış olsa da
 /// geçerli JSON yazılmışsa `tolerate_failure` ile o çıktı kullanılır.
 pub async fn run_json(url: &str, flags: &[String], timeout_secs: u64, tolerate_failure: bool) -> Result<J> {
+    let error = match run_json_once(url, flags, timeout_secs, tolerate_failure).await {
+        Ok(value) => return Ok(value),
+        Err(e) => e,
+    };
+    let Some(retry) = tls_retry_flags(flags, &error.to_string()) else { return Err(error) };
+    log::warn!("[ytdlp] TLS hatası, tarayıcı taklidiyle yineleniyor: {error}");
+    let value = run_json_once(url, &retry, timeout_secs, tolerate_failure).await?;
+    IMPERSONATE.store(true, Ordering::Relaxed);
+    Ok(value)
+}
+
+async fn run_json_once(url: &str, flags: &[String], timeout_secs: u64, tolerate_failure: bool) -> Result<J> {
     let mut cmd = base_command(url, flags, crate::net::youtube_needs_ipv4().await);
     cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).stdin(Stdio::null());
     let mut child = cmd.spawn().map_err(|e| anyhow!("yt-dlp not found: {e}"))?;
@@ -134,6 +172,21 @@ pub async fn run_json(url: &str, flags: &[String], timeout_secs: u64, tolerate_f
 
 /// Süreç satır satır ilerleme yazarken izler; hata çıktısını hata mesajına taşır.
 async fn run_with_progress(url: &str, flags: &[String], handle: Option<&ProcessHandle>, progress: Option<&Progress>) -> Result<()> {
+    let error = match run_with_progress_once(url, flags, handle, progress).await {
+        Ok(()) => return Ok(()),
+        Err(e) => e,
+    };
+    let Some(retry) = tls_retry_flags(flags, &error.to_string()) else { return Err(error) };
+    if handle.is_some_and(ProcessHandle::killed) {
+        return Err(error);
+    }
+    log::warn!("[ytdlp] TLS hatası, tarayıcı taklidiyle yineleniyor: {error}");
+    run_with_progress_once(url, &retry, handle, progress).await?;
+    IMPERSONATE.store(true, Ordering::Relaxed);
+    Ok(())
+}
+
+async fn run_with_progress_once(url: &str, flags: &[String], handle: Option<&ProcessHandle>, progress: Option<&Progress>) -> Result<()> {
     let mut cmd = base_command(url, flags, crate::net::youtube_needs_ipv4().await);
     cmd.stdout(Stdio::piped()).stderr(Stdio::piped()).stdin(Stdio::null());
     let mut child = cmd.spawn().map_err(|e| anyhow!("yt-dlp not found: {e}"))?;
@@ -227,7 +280,7 @@ pub async fn get_stream_source(url: &str) -> Result<J> {
     flags.extend(s(&["--format", "bestaudio[ext=m4a][acodec^=mp4a]/bestaudio[ext=m4a]/bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio"]));
     // m3u8 akışı oynatıcıda çalmaz; doğrudan https ses dosyası tercih edilir.
     flags.extend(s(&["--format-sort", "proto:https"]));
-    let info = with_client_fallback(|client| {
+    let info = with_client_fallback(None, |client| {
         let flags = client_flags(&flags, client);
         async move { run_json(url, &flags, 120, false).await }
     })
@@ -277,7 +330,7 @@ pub async fn download_audio(url: &str, out_dir: &Path, base_name: &str, format: 
     };
     let format = if options.stream_safe { "bestaudio[acodec^=opus]/bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio/best" } else { "bestaudio/best" };
     let flags = build(format);
-    with_client_fallback(|client| {
+    with_client_fallback(handle.as_ref(), |client| {
         let flags = client_flags(&flags, client);
         let (handle, progress) = (handle.as_ref(), progress.as_ref());
         async move { run_with_progress(url, &flags, handle, progress).await }
@@ -296,7 +349,7 @@ pub async fn download_background_video(url: &str, out_dir: &Path, base_name: &st
         "--format".to_string(), format, "--output".to_string(), path_string(&template), "--no-playlist".to_string(), "--no-warnings".to_string(), "--newline".to_string(), "--retries".to_string(), "3".to_string(), "--fragment-retries".to_string(),
         "3".to_string(), "--continue".to_string(), "--part".to_string(),
     ];
-    with_client_fallback(|client| {
+    with_client_fallback(handle.as_ref(), |client| {
         let flags = client_flags(&flags, client);
         let (handle, progress) = (handle.as_ref(), progress.as_ref());
         async move { run_with_progress(url, &flags, handle, progress).await }
@@ -699,7 +752,7 @@ mod client_tests {
     fn format_hatasinda_siradaki_istemci_denenir() {
         let rt = tokio::runtime::Builder::new_current_thread().build().unwrap();
         let mut seen = Vec::new();
-        let result = rt.block_on(with_client_fallback(|client| {
+        let result = rt.block_on(with_client_fallback(None, |client| {
             seen.push(client);
             let ok = client.is_some();
             async move { if ok { Ok(1) } else { Err(anyhow!("ERROR: [youtube] x: Requested format is not available.")) } }
@@ -708,12 +761,33 @@ mod client_tests {
         assert_eq!(seen, vec![CLIENTS[0], CLIENTS[1]]);
 
         let mut calls = 0;
-        let failed: Result<()> = rt.block_on(with_client_fallback(|_| {
+        let failed: Result<()> = rt.block_on(with_client_fallback(None, |_| {
             calls += 1;
             async { Err(anyhow!("Video unavailable")) }
         }));
         assert!(failed.is_err());
         assert_eq!(calls, 1, "istemciyle ilgisi olmayan hata yinelenmez");
+
+        let handle = ProcessHandle::default();
+        handle.kill();
+        let mut calls = 0;
+        let stopped: Result<()> = rt.block_on(with_client_fallback(Some(&handle), |_| {
+            calls += 1;
+            async { Err(anyhow!("HTTP Error 403: Forbidden")) }
+        }));
+        assert!(stopped.is_err());
+        assert_eq!(calls, 1, "durdurulan indirme yeniden başlatılmaz");
+    }
+
+    #[test]
+    fn tls_hatasi_tarayici_taklidiyle_bir_kez_yinelenir() {
+        let flags = s(&["--format", "bestaudio/best"]);
+        let error = "ERROR: \n[download] Got error: [SSL: INVALID_SESSION_ID] invalid session id (_ssl.c:1087). Giving up after 3 retries";
+        let retry = tls_retry_flags(&flags, error).unwrap();
+        assert_eq!(&retry[2..], ["--impersonate", "chrome"]);
+        assert!(tls_retry_flags(&retry, error).is_none(), "ikinci kez yinelenmez");
+        assert!(tls_retry_flags(&flags, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:1007)").is_none());
+        assert!(tls_retry_flags(&flags, "Video unavailable").is_none());
     }
 }
 
