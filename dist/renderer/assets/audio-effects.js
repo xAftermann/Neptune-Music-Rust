@@ -208,13 +208,16 @@
       preMasterNode = ctx.createGain();
       fxOutputNode = ctx.createGain();
 
+      // Sınırlayıcılı ortak çıkış (output-limiter.js); yoksa doğrudan ses kartı.
+      const out = window.__neptuneAudioOut || ctx.destination;
+
       try {
-        nodes.gainNode.disconnect(ctx.destination);
+        nodes.gainNode.disconnect(out);
       } catch (e) {
         // In case not directly connected
       }
       nodes.gainNode.connect(fxInputNode);
-      fxOutputNode.connect(ctx.destination);
+      fxOutputNode.connect(out);
 
       // --- Dry Path with Bass Boost ---
       bassFilter = ctx.createBiquadFilter();
@@ -403,14 +406,14 @@
 
       if (stereoPannerNode) {
         fxOutputNode.connect(stereoPannerNode);
-        stereoPannerNode.connect(ctx.destination);
+        stereoPannerNode.connect(out);
       } else {
-        fxOutputNode.connect(ctx.destination);
+        fxOutputNode.connect(out);
       }
 
       fxOutputNode.connect(stereoWidenerDelay);
       stereoWidenerDelay.connect(stereoWidenerGain);
-      stereoWidenerGain.connect(ctx.destination);
+      stereoWidenerGain.connect(out);
 
       if (nodes) {
         nodes.preMasterNode = preMasterNode;

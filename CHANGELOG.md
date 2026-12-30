@@ -2,10 +2,17 @@
 
 ## Sürüm Politikası (Versioning Policy)
 Neptune Music sürüm numaralandırması aşağıdaki standart kurallara göre ilerler:
-- **Mevcut Taban Sürüm:** `R11.3` (`11.3.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
+- **Mevcut Taban Sürüm:** `R11.4` (`11.4.0`) — numaralandırma `v27.0` yerine 5.0.0'dan devam eder; aşağıdaki `v27.0` başlığı önceki numaralandırmadır.
 - **Büyük Güncelleme (Major Update):** `+v1` (Örn: `v24` -> `v25`) — Temel mimari değişiklikler, köklü API yenilikleri veya büyük sistem entegrasyonları.
 - **Küçük Güncelleme (Minor Update):** `+v0.1` (Örn: `v24.1` -> `v24.2`) — Yeni özellikler, arayüz geliştirmeleri, performans iyileştirmeleri ve hata düzeltmeleri.
 - **Kayıt Standardı:** Her sürüm başlığı altında **Eklenenler** ve **Değiştirilenler / Düzeltilenler** alt başlıklarıyla tüm değişiklikler detaylı olarak listelenir.
+
+---
+
+## R11.4 (11.4.0) — 2026-12-30
+
+### Düzeltilenler
+- **Bas Yükseltmede Bozulma:** Ekolayzer ya da Bass Boost açıkken güçlü baslar ses kartında kırpılıp patlıyordu. Çıkışa bir sınırlayıcı eklendi: taşacak tepelerde ses yumuşakça kısılır, eşik altındaki ses değişmez.
 
 ---
 

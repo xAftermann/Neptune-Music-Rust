@@ -4851,7 +4851,7 @@ function yr(e) {
   for (let e = 0; e < n.length - 1; e++) n[e].connect(n[e + 1]);
   return (
     n[n.length - 1].connect(r),
-    r.connect(R.destination),
+    r.connect(window.__neptuneCreateOutput?.(R) || R.destination),
     r.connect(i),
     { source: t, filters: n, gainNode: r, analyser: i }
   );
